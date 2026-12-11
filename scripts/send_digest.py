@@ -14,6 +14,7 @@ import html
 import json
 import os
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -144,7 +145,8 @@ def send_via_resend(subject: str, html_body: str) -> None:
 
     active_emails = [c["email"] for c in contacts if not c.get("unsubscribed")]
     print(f"Found {len(active_emails)} active subscribers in Resend Audience.")
-    for to_email in active_emails:
+    sent, failed = 0, 0
+    for idx, to_email in enumerate(active_emails):
         payload = json.dumps({
             "from": from_email,
             "to": [to_email],
@@ -157,11 +159,21 @@ def send_via_resend(subject: str, html_body: str) -> None:
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
+                "User-Agent": "BreakoutScout/1.0",
             },
             method="POST",
         )
-        with urllib.request.urlopen(send_req, timeout=20) as r:
-            print(f"Sent to {to_email}: HTTP {r.status}")
+        try:
+            with urllib.request.urlopen(send_req, timeout=20) as r:
+                sent += 1
+                print(f"[{idx + 1}/{len(active_emails)}] Sent to {to_email}: HTTP {r.status}")
+        except Exception as exc:
+            failed += 1
+            print(f"[{idx + 1}/{len(active_emails)}] Failed for {to_email}: {exc}", file=sys.stderr)
+        # Respect Resend free-tier 2 req/sec rate limit
+        if idx + 1 < len(active_emails):
+            time.sleep(0.6)
+    print(f"Batch complete: sent={sent}, failed={failed}")
 
 
 def main() -> int:

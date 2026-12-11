@@ -281,7 +281,11 @@ export function BreakoutScoutApp({
     setSource(next);
     setSelectedNiche("ALL");
     setSelectedFormat("ALL");
-    if (next === "bilibili") setRegionMode("all");
+    setDigestNiche("ALL");
+    if (next === "bilibili") {
+      setRegionMode("all");
+      setEmailOnly(false);
+    }
     trackEvent("source_switched", { source: next });
   };
 
@@ -324,14 +328,10 @@ export function BreakoutScoutApp({
     return { total, unsigned, emails, maxOutlier };
   }, [sourcePool]);
 
-  const scopedCreators = useMemo(
-    () => (scope === "top30" ? sourcePool.slice(0, 30) : sourcePool),
-    [sourcePool, scope]
-  );
-
-  const filtered = useMemo(() => {
+  // Filter & sort the FULL pool first, then apply Top 30 scope cap (so search/niche never drops #31+)
+  const matchedAll = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = scopedCreators.filter((c) => {
+    const list = sourcePool.filter((c) => {
       const nicheLabel = lang === "zh" && c.nicheZh ? c.nicheZh : c.niche;
       if (selectedNiche !== "ALL" && nicheLabel !== selectedNiche) return false;
       if (selectedFormat !== "ALL" && c.format !== selectedFormat) return false;
@@ -350,7 +350,12 @@ export function BreakoutScoutApp({
       if (sortMode === "subs_asc") return a.subscribers - b.subscribers;
       return b.outlierScore - a.outlierScore || b.breakoutViews - a.breakoutViews;
     });
-  }, [scopedCreators, lang, selectedNiche, selectedFormat, regionMode, sortMode, unsignedOnly, emailOnly, minOutlier, query]);
+  }, [sourcePool, lang, selectedNiche, selectedFormat, regionMode, sortMode, unsignedOnly, emailOnly, minOutlier, query]);
+
+  const filtered = useMemo(
+    () => (scope === "top30" ? matchedAll.slice(0, 30) : matchedAll),
+    [matchedAll, scope]
+  );
 
   const openDossier = (c: CreatorRecord) => {
     setActiveCreator(c);
@@ -542,6 +547,8 @@ export function BreakoutScoutApp({
                 setLang(next);
                 setSelectedNiche("ALL");
                 setSelectedFormat("ALL");
+                setDigestNiche("ALL");
+                setEmailOnly(false);
                 setSource(next === "en" ? "youtube" : "bilibili");
                 trackEvent("lang_switched", { lang: next });
               }}
@@ -669,6 +676,10 @@ export function BreakoutScoutApp({
                 setSource("bilibili");
                 setSelectedNiche("AI 短剧 & 创作");
                 setSelectedFormat("ALL");
+                setEmailOnly(false);
+                setMinOutlier(0);
+                setQuery("");
+                setScope("all");
               }}
               className="rounded-full border border-pink-500/40 bg-background px-3 py-1 text-xs font-bold text-pink-700 hover:bg-pink-500 hover:text-white dark:text-pink-300"
             >
@@ -1224,8 +1235,8 @@ export function BreakoutScoutApp({
           </section>
         )}
 
-        {/* Expand Button when in Top 30 */}
-        {scope === "top30" && sourcePool.length > 30 && (
+        {/* Expand Button when more than 30 matched items exist */}
+        {scope === "top30" && matchedAll.length > 30 && (
           <div className="mt-8 text-center">
             <Button
               type="button"
@@ -1235,8 +1246,8 @@ export function BreakoutScoutApp({
               onClick={() => setScope("all")}
             >
               {lang === "zh"
-                ? `展开当前平台全部 ${sourcePool.length} 位黑马（免费）`
-                : `Show All ${sourcePool.length} Rising Creators (Free)`}
+                ? `展开全部 ${matchedAll.length} 位匹配黑马（免费）`
+                : `Show All ${matchedAll.length} Matching Creators (Free)`}
               <ArrowRight data-icon="inline-end" />
             </Button>
           </div>
@@ -1492,7 +1503,7 @@ export function BreakoutScoutApp({
                             <div
                               key={pt.id}
                               className="flex h-full flex-1 flex-col items-center justify-end gap-1"
-                              title={`${pt.title} — ${fmtNum(pt.views)} views`}
+                              title={`${pt.publishedAt || "Upload"} · ${fmtNum(pt.views)} views`}
                             >
                               <div
                                 className={`w-full rounded-t-md ${

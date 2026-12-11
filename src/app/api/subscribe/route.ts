@@ -1,13 +1,33 @@
 import { NextResponse } from "next/server";
-import { buildTodayDigestEmail } from "@/lib/digest";
+import { buildTodayDigestEmail, escapeHtml } from "@/lib/digest";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const POSTHOG_KEY =
   process.env.NEXT_PUBLIC_POSTHOG_KEY ||
   "phc_wuxeoVZSA3twTB3ddU3UYkeCtrNi8eLyspp3ybBCTduc";
-const OWNER_BACKUP_EMAIL = (
-  process.env.DIGEST_OWNER_EMAIL || "irvingwang@qq.com"
-).trim();
+
+// Lightweight per-instance IP rate limiter (max 5 requests per 10 minutes per IP)
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX_HITS = 5;
+const ipHits = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const prev = (ipHits.get(ip) || []).filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (prev.length >= RATE_MAX_HITS) {
+    ipHits.set(ip, prev);
+    return true;
+  }
+  prev.push(now);
+  ipHits.set(ip, prev);
+  if (ipHits.size > 2000) {
+    // Periodic bound cleanup
+    for (const [k, v] of ipHits.entries()) {
+      if (v.every((ts) => now - ts >= RATE_WINDOW_MS)) ipHits.delete(k);
+    }
+  }
+  return false;
+}
 
 async function persistToPostHogServer(
   email: string,
@@ -49,10 +69,34 @@ export async function POST(request: Request) {
       email?: string;
       niche?: string;
       lang?: string;
+      website?: string; // Honeypot field — must stay empty
     };
+
+    // Silent drop for bot submissions filling the hidden honeypot field
+    if (typeof body.website === "string" && body.website.trim().length > 0) {
+      return NextResponse.json({
+        ok: true,
+        deliveryMode: "honeypot_dropped",
+        message: "You're in!",
+      });
+    }
+
+    const clientIp = (
+      request.headers.get("x-forwarded-for")?.split(",")[0] ||
+      request.headers.get("x-real-ip") ||
+      "unknown"
+    ).trim();
+
+    if (isRateLimited(clientIp)) {
+      return NextResponse.json(
+        { ok: false, error: "Too many signup attempts. Please try again in a few minutes." },
+        { status: 429 }
+      );
+    }
+
     const email = (body.email || "").trim().toLowerCase();
     const niche = (body.niche || "ALL").trim().slice(0, 64);
-    const lang = body.lang === "zh" ? "zh" : "en";
+    const lang: "en" | "zh" = body.lang === "zh" ? "zh" : "en";
 
     if (!EMAIL_RE.test(email) || email.length > 160) {
       return NextResponse.json(
@@ -66,6 +110,7 @@ export async function POST(request: Request) {
     const fromEmail = (
       process.env.RESEND_FROM_EMAIL || "BreakoutScout <onboarding@resend.dev>"
     ).trim();
+    const ownerBackupEmail = (process.env.DIGEST_OWNER_EMAIL || "").trim();
 
     // 1. Always persist server-side to PostHog People DB (immune to browser ad-blockers)
     const posthogSaved = await persistToPostHogServer(email, niche, lang);
@@ -96,8 +141,8 @@ export async function POST(request: Request) {
         audienceSynced = contactRes.ok;
       }
 
-      // 3. Immediately send TODAY'S Top 10 US Breakout Creators digest to the subscriber
-      const digest = buildTodayDigestEmail(niche);
+      // 3. Immediately send TODAY'S Top 10 Breakout Creators digest in user's chosen language
+      const digest = buildTodayDigestEmail(niche, lang);
       const sendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -117,8 +162,10 @@ export async function POST(request: Request) {
       } else {
         const errText = await sendRes.text().catch(() => "");
         resendError = `HTTP ${sendRes.status}: ${errText.slice(0, 160)}`;
-        // 4. Fail-safe backup: email subscriber lead to owner inbox (always allowed by Resend even pre-domain)
-        if (OWNER_BACKUP_EMAIL && email !== OWNER_BACKUP_EMAIL) {
+        // 4. Optional owner-inbox backup if DIGEST_OWNER_EMAIL is set in Vercel Env Vars
+        if (ownerBackupEmail && email !== ownerBackupEmail) {
+          const safeEmail = escapeHtml(email);
+          const safeNiche = escapeHtml(niche);
           const notifyRes = await fetch("https://api.resend.com/emails", {
             method: "POST",
             headers: {
@@ -126,10 +173,10 @@ export async function POST(request: Request) {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              from: "BreakoutScout Leads <onboarding@resend.dev>",
-              to: [OWNER_BACKUP_EMAIL],
+              from: fromEmail,
+              to: [ownerBackupEmail],
               subject: `[BreakoutScout Lead] ${email} (${niche})`,
-              html: `<p><strong>New BreakoutScout Daily Digest Subscriber</strong></p><ul><li>Email: <code>${email}</code></li><li>Niche: ${niche}</li><li>Lang: ${lang}</li><li>PostHog Saved: ${posthogSaved}</li><li>Time: ${new Date().toISOString()}</li></ul>`,
+              html: `<p><strong>New BreakoutScout Daily Digest Subscriber</strong></p><ul><li>Email: <code>${safeEmail}</code></li><li>Niche: ${safeNiche}</li><li>Lang: ${lang}</li><li>PostHog Saved: ${posthogSaved}</li><li>Time: ${new Date().toISOString()}</li></ul>`,
             }),
           });
           ownerNotified = notifyRes.ok;

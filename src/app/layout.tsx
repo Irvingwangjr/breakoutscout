@@ -7,27 +7,33 @@ const SITE_URL = "https://breakoutscout.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "BreakoutScout — Rising Unsigned Creator & Viral Outlier Radar",
+    default: "BreakoutScout — 100% Free Rising YouTube Creator & Viral Outlier Radar",
     template: "%s | BreakoutScout",
   },
   description:
-    "Spot 5k–85k rising creators hitting 5x–50x breakout videos before agencies sign them. Live Outlier Scores, unsigned agency signals, public business emails, and hook teardowns for MCNs, UGC agencies, and DTC brands.",
+    "100% free daily radar scanning YouTube for 3k–120k unsigned creators hitting 10x–500x outlier views. Includes 12-video trajectories, direct public emails, full CSV export, and a free daily email digest.",
   alternates: { canonical: "/" },
   keywords: [
     "rising creator scouting tool",
     "unsigned YouTube creators",
     "viral outlier video tracker",
     "UGC agency creator discovery",
-    "Modash alternative for rising creators",
+    "free Modash alternative for rising creators",
     "BreakoutScout",
   ],
   openGraph: {
-    title: "BreakoutScout — Rising Unsigned Creator & Outlier Radar",
+    title: "BreakoutScout — 100% Free Daily Rising YouTube Creator Radar",
     description:
-      "Find 5k–85k high-velocity creators with 10x breakout videos before big agencies sign them. Starting at $49/mo.",
+      "Spot 3k–120k unsigned YouTube creators hitting 10x–500x outlier views before agencies sign them. 100% free — direct emails, full CSV export, and daily digest.",
     url: SITE_URL,
     siteName: "BreakoutScout",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BreakoutScout — 100% Free Daily Rising YouTube Creator Radar",
+    description:
+      "Daily scan of 3k–120k unsigned YouTube creators hitting 10x–500x outlier views. 100% free with direct emails & full CSV.",
   },
 };
 
@@ -39,12 +45,13 @@ const JSON_LD = {
   operatingSystem: "Web",
   url: SITE_URL,
   description:
-    "B2B Rising Creator & Viral Outlier Intelligence SaaS tracking 5k–85k creators with breakout video multiples (Outlier Score), unsigned agency detection, and public business email extraction.",
-  offers: [
-    { "@type": "Offer", name: "Daily Radar Free", price: "0", priceCurrency: "USD" },
-    { "@type": "Offer", name: "Today's Full CSV Pack", price: "9", priceCurrency: "USD" },
-    { "@type": "Offer", name: "Early Bird Pro", price: "19", priceCurrency: "USD" },
-  ],
+    "100% free daily rising creator & viral outlier radar tracking 3k–120k YouTube channels with exact same-format Outlier Scores, unsigned agency detection, direct public emails, and full CSV export.",
+  offers: {
+    "@type": "Offer",
+    name: "100% Free Daily Radar & Email Digest",
+    price: "0",
+    priceCurrency: "USD",
+  },
 };
 
 export default function RootLayout({
