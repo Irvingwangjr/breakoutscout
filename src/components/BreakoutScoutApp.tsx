@@ -50,6 +50,19 @@ type SortMode = "outlier" | "views" | "subs_asc";
 
 const TIER1_COUNTRIES = new Set(["US", "GB", "CA", "AU", "NZ", "IE", "DE", "FR", "NL", "SE"]);
 
+function proxyImageUrl(url: string): string {
+  if (!url) return "";
+  try {
+    const u = new URL(url);
+    if (u.hostname.endsWith(".hdslb.com")) {
+      return `/api/img?url=${encodeURIComponent(url)}`;
+    }
+  } catch {
+    // fallback
+  }
+  return url;
+}
+
 function fmtNum(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
   if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
@@ -108,13 +121,13 @@ Best,
 
 const COPY = {
   en: {
-    dailyPill: "Daily Multi-Platform Edition",
-    heroTitle: "Today's Rising Creators & Viral Outliers.",
+    dailyPill: "Daily Automated YouTube Radar",
+    heroTitle: "Spot 3k–120k rising YouTube creators before agencies sign them.",
     heroSub:
-      "Daily automated snapshots across YouTube & Bilibili. Browse 100% free: cover thumbnails, 12-video view trajectories, coin/save quality signals, unsigned detection, and 1-click outreach pitches.",
-    sourceAll: "All Sources",
+      "Updated daily via YouTube Data API v3. Browse 100% free: cover thumbnails, 12-video view trajectories, exact Outlier Scores (views ÷ same-format median), unsigned signals, and 5 free sample direct emails.",
+    sourceAll: "YouTube Global",
     sourceYT: "YouTube Global",
-    sourceBili: "Bilibili (CN)",
+    sourceBili: "Bilibili",
     statTop: "Ranked Today",
     statUnsigned: "Unsigned Signals",
     statEmails: "Public Emails",
@@ -182,11 +195,11 @@ const COPY = {
     footerCopy: "BreakoutScout · Daily YouTube + Bilibili Radar · Updated 06:00 UTC",
   },
   zh: {
-    dailyPill: "每日双平台自动榜单",
-    heroTitle: "今日 YouTube + B站 飙升黑马与爆款雷达。",
+    dailyPill: "每日爆款选题与黑马雷达",
+    heroTitle: "今日 B站 + YouTube 小号爆款选题与黑马雷达。",
     heroSub:
-      "每天定时由 GitHub Actions 自动更新：YouTube 英文爆款已全量译为顺口中文，B站直出高粉播比黑马 UP 主与投币/收藏含金量。全站封面墙、走势图与建联话术 100% 免费畅刷。",
-    sourceAll: "全部平台",
+      "每天定时自动抓取：追踪 B站低粉百万播放黑马（含 AI 短剧风口与三连含金量）与 YouTube 全球爆款（全量中文译题 + 12 期走势图），全站 100% 免费畅刷。",
+    sourceAll: "双平台混看",
     sourceYT: "YouTube 全球（中文译题）",
     sourceBili: "B站 Bilibili 黑马",
     statTop: "当前入榜",
@@ -266,7 +279,7 @@ export function BreakoutScoutApp({
 }) {
   const [lang, setLang] = useState<Lang>("zh");
   const [isDark, setIsDark] = useState(false);
-  const [source, setSource] = useState<SourceMode>("all");
+  const [source, setSource] = useState<SourceMode>("bilibili");
   const [scope, setScope] = useState<ScopeMode>("top30");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [selectedNiche, setSelectedNiche] = useState<string>("ALL");
@@ -295,6 +308,11 @@ export function BreakoutScoutApp({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Enforce clean EN/ZH dual-track positioning:
+  // EN mode -> pure YouTube overseas B2B creator scouting (hide Bilibili)
+  // ZH mode -> Bilibili + YouTube Chinese-translated trend radar
+  const effectiveSource: SourceMode = lang === "en" ? "youtube" : source;
+
   // Reset platform-specific sub-filters cleanly when switching Source tab
   const switchSource = (next: SourceMode) => {
     setSource(next);
@@ -304,16 +322,24 @@ export function BreakoutScoutApp({
     trackEvent("source_switched", { source: next });
   };
 
-  // Combined pool based on active Source tab
+  // Combined pool based on effective Source tab
   const sourcePool = useMemo(() => {
-    if (source === "youtube") return youtube.creators;
-    if (source === "bilibili") return bilibili.creators;
-    // "all": merge both platforms sorted by pure Outlier / 粉播比 descending and re-rank cleanly
-    const merged = [...youtube.creators, ...bilibili.creators].sort(
-      (a, b) => b.outlierScore - a.outlierScore || b.breakoutViews - a.breakoutViews
-    );
-    return merged.map((c, idx) => ({ ...c, rank: idx + 1 }));
-  }, [source, youtube.creators, bilibili.creators]);
+    if (effectiveSource === "youtube") return youtube.creators;
+    if (effectiveSource === "bilibili") return bilibili.creators;
+    // "all": interleave Top YouTube & Top Bilibili fairly instead of letting 粉播比 crush 中位数倍数
+    const interleaved: CreatorRecord[] = [];
+    const maxLen = Math.max(youtube.creators.length, bilibili.creators.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (i < bilibili.creators.length) interleaved.push(bilibili.creators[i]);
+      if (i < youtube.creators.length) interleaved.push(youtube.creators[i]);
+    }
+    return interleaved.map((c, idx) => ({ ...c, rank: idx + 1 }));
+  }, [effectiveSource, youtube.creators, bilibili.creators]);
+
+  const biliAiTrendCreators = useMemo(
+    () => bilibili.creators.filter((c) => c.niche === "AI 短剧 & 创作"),
+    [bilibili.creators]
+  );
 
   const activeNiches = useMemo(() => {
     const counts = new Map<string, number>();
@@ -472,9 +498,9 @@ export function BreakoutScoutApp({
   };
 
   const formatOptions =
-    source === "bilibili"
+    effectiveSource === "bilibili"
       ? ["ALL", "短视频", "中长视频"]
-      : source === "youtube"
+      : effectiveSource === "youtube"
       ? ["ALL", "Shorts", "Long-Form"]
       : ["ALL", "Shorts", "Long-Form", "短视频", "中长视频"];
 
@@ -503,7 +529,9 @@ export function BreakoutScoutApp({
               className="hidden rounded-full border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 sm:inline-flex"
             >
               <span className="mr-1.5 size-1.5 rounded-full bg-emerald-500" />
-              {youtube.editionDate} · YT {youtube.totalCreators} + B站 {bilibili.totalCreators}
+              {lang === "en"
+                ? `${youtube.editionDate} · ${youtube.totalCreators} Rising Creators`
+                : `${youtube.editionDate} · B站 ${bilibili.totalCreators} + YT ${youtube.totalCreators}`}
             </Badge>
           </div>
 
@@ -536,10 +564,13 @@ export function BreakoutScoutApp({
               onClick={() => {
                 const next = lang === "zh" ? "en" : "zh";
                 setLang(next);
+                setSelectedNiche("ALL");
+                setSelectedFormat("ALL");
+                if (next === "en") setSource("youtube");
                 trackEvent("lang_switched", { lang: next });
               }}
             >
-              {lang === "zh" ? "EN" : "中文"}
+              {lang === "zh" ? "EN (US/EU B2B)" : "中文选题版"}
             </Button>
             <Button
               size="sm"
@@ -589,64 +620,103 @@ export function BreakoutScoutApp({
           </div>
         </section>
 
+        {/* ZH-ONLY TODAY'S BREAKOUT WIND SIGNAL (AI 短剧百万破圈风口) */}
+        {lang === "zh" && biliAiTrendCreators.length > 0 && (
+          <section className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-pink-500/30 bg-gradient-to-r from-pink-500/[0.08] via-orange-500/[0.06] to-transparent px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#FB7299] px-2.5 py-0.5 font-bold text-white">
+                <Sparkles className="size-3" />
+                今日风口信号
+              </span>
+              <span className="font-semibold text-foreground">
+                今日发现 <strong>{biliAiTrendCreators.length} 位</strong> B站 1–4 万粉小号靠「AI 短剧 / AIGC」破百万播放
+                （如 {biliAiTrendCreators.slice(0, 2).map((c) => `${c.name} ${fmtNumZh(c.breakoutViews)}`).join("、")}）
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setSource("bilibili");
+                setSelectedNiche("AI 短剧 & 创作");
+                setSelectedFormat("ALL");
+              }}
+              className="rounded-full border border-pink-500/40 bg-background px-3 py-1 text-xs font-bold text-pink-700 hover:bg-pink-500 hover:text-white dark:text-pink-300"
+            >
+              一键只看 AI 短剧黑马 →
+            </button>
+          </section>
+        )}
+
         {/* DEDICATED SOURCE / PLATFORM SWITCHER BAR */}
-        <section className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3 shadow-xs">
+        <section className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3 shadow-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => switchSource("all")}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
-                source === "all"
-                  ? "bg-foreground text-background shadow-sm"
-                  : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
-            >
-              <Globe className="size-3.5" />
-              <span>{t.sourceAll}</span>
-              <span className="rounded-full bg-black/15 px-1.5 py-0.5 font-mono text-[10px] dark:bg-white/15">
-                {youtube.totalCreators + bilibili.totalCreators}
-              </span>
-            </button>
+            {lang === "zh" ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => switchSource("bilibili")}
+                  className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold transition-all ${
+                    effectiveSource === "bilibili"
+                      ? "border-pink-500/50 bg-[#FB7299] text-white shadow-sm"
+                      : "border-border bg-background text-foreground hover:border-pink-400/60"
+                  }`}
+                >
+                  <Tv className="size-3.5" />
+                  <span>{t.sourceBili}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                      effectiveSource === "bilibili" ? "bg-white/20 text-white" : "bg-pink-500/12 text-pink-600 dark:text-pink-300"
+                    }`}
+                  >
+                    {bilibili.totalCreators}
+                  </span>
+                </button>
 
-            <button
-              type="button"
-              onClick={() => switchSource("youtube")}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold transition-all ${
-                source === "youtube"
-                  ? "border-red-500/50 bg-red-600 text-white shadow-sm"
-                  : "border-border bg-background text-foreground hover:border-red-400/50"
-              }`}
-            >
-              <Play className="size-3.5 fill-current" />
-              <span>{t.sourceYT}</span>
-              <span
-                className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
-                  source === "youtube" ? "bg-white/20 text-white" : "bg-red-500/12 text-red-600 dark:text-red-300"
-                }`}
-              >
-                {youtube.totalCreators}
-              </span>
-            </button>
+                <button
+                  type="button"
+                  onClick={() => switchSource("youtube")}
+                  className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold transition-all ${
+                    effectiveSource === "youtube"
+                      ? "border-red-500/50 bg-red-600 text-white shadow-sm"
+                      : "border-border bg-background text-foreground hover:border-red-400/50"
+                  }`}
+                >
+                  <Play className="size-3.5 fill-current" />
+                  <span>{t.sourceYT}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                      effectiveSource === "youtube" ? "bg-white/20 text-white" : "bg-red-500/12 text-red-600 dark:text-red-300"
+                    }`}
+                  >
+                    {youtube.totalCreators}
+                  </span>
+                </button>
 
-            <button
-              type="button"
-              onClick={() => switchSource("bilibili")}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold transition-all ${
-                source === "bilibili"
-                  ? "border-pink-500/50 bg-[#FB7299] text-white shadow-sm"
-                  : "border-border bg-background text-foreground hover:border-pink-400/60"
-              }`}
-            >
-              <Tv className="size-3.5" />
-              <span>{t.sourceBili}</span>
-              <span
-                className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
-                  source === "bilibili" ? "bg-white/20 text-white" : "bg-pink-500/12 text-pink-600 dark:text-pink-300"
-                }`}
-              >
-                {bilibili.totalCreators}
-              </span>
-            </button>
+                <button
+                  type="button"
+                  onClick={() => switchSource("all")}
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
+                    effectiveSource === "all"
+                      ? "bg-foreground text-background shadow-sm"
+                      : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
+                  }`}
+                >
+                  <Globe className="size-3.5" />
+                  <span>{t.sourceAll}</span>
+                  <span className="rounded-full bg-black/15 px-1.5 py-0.5 font-mono text-[10px] dark:bg-white/15">
+                    {youtube.totalCreators + bilibili.totalCreators}
+                  </span>
+                </button>
+              </>
+            ) : (
+              <div className="inline-flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-600 px-4 py-2 text-xs font-bold text-white shadow-sm">
+                <Play className="size-3.5 fill-current" />
+                <span>YouTube Global Rising Creators</span>
+                <span className="rounded-full bg-white/20 px-1.5 py-0.5 font-mono text-[10px]">
+                  {youtube.totalCreators}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Right side: Scope + View Mode */}
@@ -736,7 +806,7 @@ export function BreakoutScoutApp({
               </button>
             ))}
 
-            {source !== "bilibili" && (
+            {effectiveSource !== "bilibili" && (
               <button
                 type="button"
                 onClick={() => setRegionMode((r) => (r === "all" ? "tier1" : "all"))}
@@ -858,14 +928,14 @@ export function BreakoutScoutApp({
                   className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-lg"
                 >
                   <div>
-                    {/* Cover Thumbnail */}
-                    <div className="relative aspect-video overflow-hidden bg-slate-900">
+                    {/* Cover Thumbnail (Eager loaded via Edge-cached /api/img proxy for Bilibili = zero black boxes!) */}
+                    <div className="relative aspect-video overflow-hidden bg-muted">
                       {c.breakoutVideo.thumbnail && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
-                          src={c.breakoutVideo.thumbnail}
+                          src={proxyImageUrl(c.breakoutVideo.thumbnail)}
                           alt={primaryTitle}
-                          loading="lazy"
+                          loading="eager"
                           referrerPolicy="no-referrer"
                           className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
                         />
@@ -894,14 +964,14 @@ export function BreakoutScoutApp({
                         </span>
                       </div>
 
-                      {/* Top-Right: Outlier / 粉播比 Flame Badge */}
+                      {/* Top-Right: Explicit Formula Label (中位数 X× vs 粉播比 X×) */}
                       <span
-                        className={`absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-xs font-extrabold text-white shadow-md ${
-                          c.outlierScore >= 20 ? "bg-orange-600" : "bg-amber-600"
+                        className={`absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[11px] font-extrabold text-white shadow-md ${
+                          isBili ? "bg-[#FB7299]" : c.outlierScore >= 20 ? "bg-orange-600" : "bg-amber-600"
                         }`}
                       >
                         <Flame className="size-3" />
-                        {c.outlierScore}×
+                        {isBili ? `粉播 ${c.outlierScore}×` : lang === "zh" ? `中位 ${c.outlierScore}×` : `${c.outlierScore}×`}
                       </span>
 
                       {/* Bottom Cover Overlay */}
@@ -937,7 +1007,7 @@ export function BreakoutScoutApp({
                           {c.avatar && (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
-                              src={c.avatar}
+                              src={proxyImageUrl(c.avatar)}
                               alt={c.name}
                               width={28}
                               height={28}
@@ -1081,7 +1151,7 @@ export function BreakoutScoutApp({
                             {c.avatar && (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img
-                                src={c.avatar}
+                                src={proxyImageUrl(c.avatar)}
                                 alt={c.name}
                                 width={30}
                                 height={30}
@@ -1275,7 +1345,7 @@ export function BreakoutScoutApp({
                 {activeCreator.avatar && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={activeCreator.avatar}
+                    src={proxyImageUrl(activeCreator.avatar)}
                     alt={activeCreator.name}
                     referrerPolicy="no-referrer"
                     className="size-12 rounded-full border border-border object-cover"
@@ -1326,7 +1396,7 @@ export function BreakoutScoutApp({
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={activeCreator.breakoutVideo.thumbnail}
+                src={proxyImageUrl(activeCreator.breakoutVideo.thumbnail)}
                 alt={activeCreator.breakoutVideo.title}
                 referrerPolicy="no-referrer"
                 className="aspect-video w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105"

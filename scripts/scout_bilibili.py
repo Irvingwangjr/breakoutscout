@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 BreakoutScout — Bilibili Public Dark-Horse Creator Radar.
-Uses Bilibili's unauthenticated public Popular & Weekly Series APIs + public UP card API
-to spot rising 3k–180k follower UP主 achieving high views-to-follower breakouts (>= 3x).
+Filters out Blue-V enterprise/game-publisher official accounts and PV/TGA trailers,
+cleanly maps Bilibili partitions (with dedicated AI 短剧 & AIGC trend detection),
+and spots rising 2k–200k personal UP主 hitting >= 2.5x views-to-follower breakouts.
 """
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -26,40 +27,20 @@ EMAIL_RE = re.compile(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}")
 PERSONAL_DOMAINS = {"qq.com", "163.com", "126.com", "foxmail.com", "gmail.com", "outlook.com", "icloud.com", "sina.com", "yeah.net"}
 AGENCY_KEYWORDS = ("mcn", "商务请加", "商务合作v", "机构", "经纪", "传媒", "文化传媒", "studio", "agency", "mgmt@")
 
-NICHE_MAP = {
-    "科技": "AI & 科技数码",
-    "数码": "AI & 科技数码",
-    "计算机技术": "AI & 科技数码",
-    "软件应用": "AI & 科技数码",
-    "极客DIY": "AI & 科技数码",
-    "人工智能": "AI & 科技数码",
-    "知识": "知识 & 财经商业",
-    "科学科普": "知识 & 财经商业",
-    "社科·法律·心理": "知识 & 财经商业",
-    "人文历史": "知识 & 财经商业",
-    "财经商业": "知识 & 财经商业",
-    "野生技术协会": "AI & 科技数码",
-    "美食": "美食 & 生活日常",
-    "美食制作": "美食 & 生活日常",
-    "美食侦探": "美食 & 生活日常",
-    "美食测评": "美食 & 生活日常",
-    "生活": "美食 & 生活日常",
-    "日常": "美食 & 生活日常",
-    "搞笑": "美食 & 生活日常",
-    "出行": "美食 & 生活日常",
-    "家居房产": "家居 & 效率",
-    "运动": "运动健身",
-    "健身": "运动健身",
-    "时尚": "时尚美妆",
-    "美妆护肤": "时尚美妆",
-    "穿搭": "时尚美妆",
-    "单机游戏": "游戏 & 二次元",
-    "电子竞技": "游戏 & 二次元",
-    "手机游戏": "游戏 & 二次元",
-    "网络游戏": "游戏 & 二次元",
-    "影视杂谈": "影视 & 泛娱乐",
-    "动画": "游戏 & 二次元",
-}
+# Filter out game publishers / official PR trailers / announcements
+OFFICIAL_TITLE_RE = re.compile(
+    r"(首曝\s*PV|实机PV|实机演示|宣传片|概念PV|定档PV|TGA|官方账号|官方发布|前瞻特别节目|公测开启|全球预约|版本PV|开机测试.*PV)",
+    re.IGNORECASE,
+)
+OFFICIAL_NAME_RE = re.compile(
+    r"(官方|工作室官号|发行|游戏官方|手游|服务器|电视台|日报|新闻|融媒|卫视|官微|网警|消防|公安)",
+    re.IGNORECASE,
+)
+
+AI_TREND_RE = re.compile(
+    r"(aigc|ai短剧|ai动画|ai视频|ai制作|ai整活|ai月月|ai全民制作人|sora|seedance|可灵|即梦|runway|midjourney|【b站ai)",
+    re.IGNORECASE,
+)
 
 
 def bili_get(url: str) -> dict:
@@ -68,13 +49,29 @@ def bili_get(url: str) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def map_niche(tname: str) -> str:
-    if not tname:
-        return "综合热门"
-    for k, v in NICHE_MAP.items():
-        if k in tname:
-            return v
-    return tname
+def map_clean_niche(tname: str, title: str, owner_name: str) -> str:
+    combined = f"{title} {owner_name}"
+    if AI_TREND_RE.search(combined):
+        return "AI 短剧 & 创作"
+    if any(k in title for k in ("我的世界", "Minecraft", "射击游戏", "桌面前线", "黑神话", "原神", "绝区零")):
+        return "游戏 & 二次元"
+    if any(k in tname for k in ("美食",)):
+        return "美食探店"
+    if any(k in tname for k in ("科技", "数码", "计算机", "软件", "极客", "人工智能", "野生技术")):
+        return "科技 & 数码"
+    if any(k in tname for k in ("知识", "科学", "科普", "社科", "人文", "历史", "财经", "商业")):
+        return "知识 & 商业"
+    if any(k in tname for k in ("游戏", "电竞", "单机", "手游", "动画", "鬼畜", "二次元", "MAD")):
+        return "游戏 & 二次元"
+    if any(k in tname for k in ("影视", "短片", "剧评", "预告")):
+        return "影视 & 短片"
+    if any(k in tname for k in ("时尚", "美妆", "穿搭", "护肤")):
+        return "时尚美妆"
+    if any(k in tname for k in ("运动", "健身", "体育")):
+        return "运动健身"
+    if any(k in tname for k in ("日常", "搞笑", "生活", "出行", "动物", "家居")):
+        return "生活 & 搞笑"
+    return "综合黑马"
 
 
 def detect_bili_agency(sign: str, desc: str):
@@ -95,16 +92,18 @@ def detect_bili_agency(sign: str, desc: str):
     return "likely_unsigned", None
 
 
-def classify_bili_hook(title: str, ratio: float, tname: str) -> tuple[str, str]:
+def classify_bili_hook(title: str, ratio: float, niche: str, tname: str) -> tuple[str, str]:
+    if niche == "AI 短剧 & 创作":
+        return "AI 创作风口", f"小粉号借 AI 短剧/AIGC 叙事在 B站破圈，跑出 {ratio}× 粉播比，属于当下极具红利的低成本内容风口。"
     if any(k in title for k in ("测评", "实测", "横评", "对比", "值得买", "避坑", "拆解")):
         return "硬核测评 / 避坑", f"高决策意图测评选题，在「{tname}」分区跑出 {ratio}× 粉播比，天然契合品牌带货与商单植入。"
     if any(k in title for k in ("合集", "全流程", "保姆级", "教程", "攻略", "从0", "一文", "一口气")):
-        return "干货合集 / 教程", f"高收藏复看型干货内容，撬动 {ratio}× 粉丝量级播放，长尾搜索与推荐流量极强。"
-    if any(k in title for k in ("挑战", "尝试", "体验", "花", "天", "万", "元")):
-        return "挑战 / 真实体验", f"强反差/成本数字钩子拉高点击率，跑出 {ratio}× 破圈播放。"
+        return "干货合集 / 教程", f"高收藏复看型干货内容，撬动 {ratio}× 粉丝量级播放，长尾推荐流量极强。"
+    if any(k in title for k in ("挑战", "尝试", "体验", "假如", "花", "天", "万", "元")):
+        return "假设挑战 / 奇观", f"强反差/假设情景钩子拉满好奇心，以小博大跑出 {ratio}× 破圈播放。"
     if any(k in title for k in ("为什么", "真相", "居然", "千万别", "不要", "揭秘")):
         return "反常识 / 悬念钩子", f"强悬念与痛点反问标题，触发算法高完播与评论讨论（{ratio}× 粉播比）。"
-    return "高热破圈爆款", f"在「{tname}」分区以小博大跑出 {ratio}× 粉播比，具备强爆发潜力。"
+    return "高热破圈爆款", f"在「{tname}」分区以小博大跑出 {ratio}× 粉播比，具备强起号势能。"
 
 
 def main():
@@ -112,7 +111,6 @@ def main():
     raw_items: dict[str, dict] = {}
 
     print("=== Step 1: Fetching Bilibili Public Popular + Latest Weekly Series ===")
-    # Fetch 5 pages of Popular (50 × 5 = 250 trending videos)
     for pn in range(1, 6):
         try:
             res = bili_get(f"https://api.bilibili.com/x/web-interface/popular?ps=50&pn={pn}")
@@ -124,11 +122,10 @@ def main():
         except Exception as e:
             print(f"  [warn] popular pn={pn}: {e}")
 
-    # Also fetch latest 2 Weekly Series ("每周必看") for high-quality breakout creators
     try:
         ser = bili_get("https://api.bilibili.com/x/web-interface/popular/series/list")
         if ser.get("code") == 0:
-            nums = [s["number"] for s in ser.get("data", {}).get("list", [])[:2]]
+            nums = [s["number"] for s in ser.get("data", {}).get("list", [])[:3]]
             for num in nums:
                 try:
                     wres = bili_get(f"https://api.bilibili.com/x/web-interface/popular/series/one?number={num}")
@@ -144,7 +141,6 @@ def main():
 
     print(f"Collected {len(raw_items)} unique Bilibili trending videos")
 
-    # Group best video per UP主 (deduplicate by mid)
     best_by_mid: dict[int, dict] = {}
     for it in raw_items.values():
         mid = it.get("owner", {}).get("mid")
@@ -155,7 +151,7 @@ def main():
             best_by_mid[mid] = it
 
     mids = list(best_by_mid.keys())
-    print(f"=== Step 2: Fetching public creator cards for {len(mids)} UP主 (gentle parallel) ===")
+    print(f"=== Step 2: Fetching public UP cards for {len(mids)} candidates ===")
     cards: dict[int, dict] = {}
 
     def fetch_card(mid: int):
@@ -174,15 +170,25 @@ def main():
             except Exception:
                 pass
 
-    print(f"Fetched {len(cards)} Bilibili UP cards")
-
     records = []
+    skipped_official = 0
     for mid, it in best_by_mid.items():
         card_data = cards.get(mid)
         if not card_data:
             continue
+
+        # 1. Filter out Blue-V official enterprise/organization/media accounts (role 3, 4, 5, 6)
+        card_obj = card_data.get("card", {}) or {}
+        official = card_obj.get("Official", {}) or {}
+        official_role = int(official.get("role", 0) or 0)
+        owner_name = it.get("owner", {}).get("name", f"UP_{mid}")
+        title = it.get("title", "")
+
+        if official_role in (3, 4, 5, 6) or OFFICIAL_TITLE_RE.search(title) or OFFICIAL_NAME_RE.search(owner_name):
+            skipped_official += 1
+            continue
+
         follower = int(card_data.get("follower", 0))
-        # Target rising/mid-tail dark-horse UP主: 2k – 200k followers
         if not (2_000 <= follower <= 200_000):
             continue
 
@@ -198,14 +204,16 @@ def main():
             continue
 
         eng_rate = round(((likes + coins + favs + replies) / max(views, 1)) * 100, 2)
-        sign = card_data.get("card", {}).get("sign", "") or ""
+        if eng_rate < 0.4:
+            continue
+
+        sign = card_obj.get("sign", "") or ""
         desc = it.get("desc", "") or ""
         agency_status, public_email = detect_bili_agency(sign, desc)
 
         tname = it.get("tname", "综合")
-        niche = map_niche(tname)
-        title = it.get("title", "")
-        hook_archetype, hook_insight = classify_bili_hook(title, ratio, tname)
+        niche = map_clean_niche(tname, title, owner_name)
+        hook_archetype, hook_insight = classify_bili_hook(title, ratio, niche, tname)
 
         pic = (it.get("pic") or "").replace("http://", "https://")
         face = (it.get("owner", {}).get("face") or "").replace("http://", "https://")
@@ -217,19 +225,20 @@ def main():
         records.append(
             {
                 "id": f"bili_{mid}",
-                "name": it.get("owner", {}).get("name", f"UP_{mid}"),
+                "name": owner_name,
                 "handle": f"UID:{mid}",
                 "channelUrl": f"https://space.bilibili.com/{mid}",
                 "avatar": face,
                 "niche": niche,
+                "nicheZh": niche,
                 "subNiche": tname,
                 "country": "CN",
                 "platform": "Bilibili",
                 "format": "短视频" if 0 < dur <= 90 else "中长视频",
                 "subscribers": follower,
-                "medianViews": follower,  # Baseline reference = follower count (粉播比)
+                "medianViews": follower,
                 "breakoutViews": views,
-                "outlierScore": ratio,  # Views-to-follower breakout multiple (粉播比)
+                "outlierScore": ratio,
                 "viewsToSubs": ratio,
                 "engagementRate": eng_rate,
                 "biliStats": {"coins": coins, "favorites": favs, "likes": likes, "replies": replies},
@@ -251,6 +260,7 @@ def main():
                 },
                 "recentHistory": [],
                 "hookArchetype": hook_archetype,
+                "hookArchetypeZh": hook_archetype,
                 "hookInsight": hook_insight,
                 "hookInsightZh": hook_insight,
             }
@@ -262,15 +272,16 @@ def main():
         r["rank"] = i
 
     if len(top_bili) < 5:
-        print("WARNING: Too few Bilibili records fetched; preserving any existing snapshot.")
+        print("WARNING: Too few Bilibili records fetched; preserving existing snapshot.")
         return
 
     today_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     out = {
         "editionDate": today_str,
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "source": "Bilibili Public Popular & Weekly API",
+        "source": "Bilibili Public Popular & Weekly API (Blue-V Filtered)",
         "durationSec": round(time.time() - t0, 1),
+        "skippedOfficialCount": skipped_official,
         "totalCreators": len(top_bili),
         "unsignedCount": sum(1 for r in top_bili if r["agencyStatus"] != "managed"),
         "directEmailCount": sum(1 for r in top_bili if r["publicEmail"]),
@@ -283,12 +294,12 @@ def main():
     out_path = DATA_DIR / "bilibili_snapshot.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False))
     print(
-        f"\nDONE! Saved {len(top_bili)} Bilibili dark-horse UP主 -> {out_path}\n"
-        f"  Unsigned: {out['unsignedCount']} | Emails: {out['directEmailCount']} | Max 粉播比: {out['maxOutlier']}x"
+        f"\nDONE! Saved {len(top_bili)} clean personal Bilibili dark-horse UP主 (filtered {skipped_official} official/PV accounts)\n"
+        f"  Niches: {out['niches']} | Max 粉播比: {out['maxOutlier']}x"
     )
-    for r in top_bili[:8]:
+    for r in top_bili[:10]:
         print(
-            f"  #{r['rank']:02d} [{r['niche']}·{r['subNiche']}] {r['name']} ({r['subscribers']:,} 粉) | {r['outlierScore']}x 粉播比 ({r['breakoutViews']:,} 播放) | 投币 {r['biliStats']['coins']:,} | {r['breakoutVideo']['title'][:42]}"
+            f"  #{r['rank']:02d} [{r['niche']} · {r['subNiche']}] {r['name']} ({r['subscribers']:,} 粉) | {r['outlierScore']}x 粉播比 ({r['breakoutViews']:,} 播) | {r['breakoutVideo']['title'][:40]}"
         )
 
 
