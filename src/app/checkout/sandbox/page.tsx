@@ -8,8 +8,8 @@ export default async function SandboxCheckoutPage({
 }) {
   const sp = await searchParams;
   const plan =
-    sp.plan === "full_csv_pack" ? "Today's Top 100 CSV + Emails Pack" : "Early Bird Pro";
-  const amount = sp.amount || "9.00";
+    sp.plan === "full_csv_pack" ? "Today's Full CSV + Emails Pack" : "Early Bird Pro";
+  const amount = sp.amount || (sp.plan === "full_csv_pack" ? "9.00" : "19.00");
   const interval = sp.interval === "once" ? "one-time" : "/ month";
 
   return (

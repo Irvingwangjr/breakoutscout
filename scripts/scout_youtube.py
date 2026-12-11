@@ -407,15 +407,20 @@ def main():
         same_fmt_other = sorted([v["views"] for v in vids if v["id"] != top_vid["id"] and v["isShort"] == top_vid["isShort"]])
         other_views = same_fmt_other if len(same_fmt_other) >= 3 else sorted([v["views"] for v in vids if v["id"] != top_vid["id"]])
         median_views = int(statistics.median(other_views)) if other_views else 300
-        outlier_score = round(top_vid["views"] / max(median_views, 300), 1)
+        # Drop paid-ad brand channels (<0.2% engagement) & ultra-low-median (<300) noise so outlier math is 100% exact
+        if top_vid["views"] < 4_500 or median_views < 300:
+            continue
 
-        if top_vid["views"] < 4_500 or outlier_score < 1.8:
+        outlier_score = round(top_vid["views"] / median_views, 1)
+        if outlier_score < 1.8:
             continue
 
         eng_rate = round(
             ((top_vid["likes"] + top_vid["comments"]) / max(top_vid["views"], 1)) * 100,
             2,
         )
+        if eng_rate < 0.2:
+            continue
         views_to_subs = round(top_vid["views"] / max(ch["subscribers"], 1), 2)
 
         combined_text = (

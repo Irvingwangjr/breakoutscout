@@ -62,7 +62,17 @@ function fmtNumZh(n: number): string {
   return String(n);
 }
 
+function truncateWords(str: string, maxLen: number): string {
+  if (str.length <= maxLen) return str;
+  const cut = str.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(" ");
+  const clean = lastSpace > maxLen * 0.5 ? cut.slice(0, lastSpace) : cut;
+  return `${clean.replace(/[\s\-–—:,;(]+$/, "")}…`;
+}
+
 function buildPitchText(c: CreatorRecord, lang: Lang): string {
+  const shortEnTitle = truncateWords(c.breakoutVideo.title, 48);
+  const shortZhTitle = truncateWords(c.breakoutVideo.titleZh || c.breakoutVideo.title, 34);
   if (c.platform === "Bilibili") {
     return `你好 ${c.name}，
 
@@ -73,7 +83,7 @@ function buildPitchText(c: CreatorRecord, lang: Lang): string {
 期待回复！`;
   }
   if (lang === "zh") {
-    return `主题：很喜欢你那条爆款视频「${(c.breakoutVideo.titleZh || c.breakoutVideo.title).slice(0, 36)}」— 聊聊合作？
+    return `主题：很喜欢你那条爆款视频「${shortZhTitle}」— 聊聊合作？
 
 Hey ${c.name},
 
@@ -84,7 +94,7 @@ We're partnering with rising ${c.niche} creators this month for a straightforwar
 Best,
 [Your Name]`;
   }
-  return `Subject: Loved your "${c.breakoutVideo.title.slice(0, 48)}" video — quick collab idea
+  return `Subject: Loved your "${shortEnTitle}" video — quick collab idea
 
 Hey ${c.name},
 
@@ -123,7 +133,7 @@ const COPY = {
     sortSubs: "Smallest Subs ↑",
     unsignedOnly: "Unsigned Only",
     emailOnly: "Has Email",
-    freeCsv: "Free Top 30 CSV",
+    freeCsv: "Free Top 10 CSV",
     statusDirect: "Unsigned · Direct",
     statusLikely: "Likely Unsigned",
     statusManaged: "Agency / Custom Domain",
@@ -135,37 +145,37 @@ const COPY = {
     copied: "Copied!",
     openVideo: "Watch Breakout Video",
     openChannel: "Open Channel",
-    pricingEyebrow: "100% Free to Browse · Early-Bird Pricing for Bulk Export",
-    pricingTitle: "Browse Today's Multi-Platform Radar free. Pay only for bulk CSV export.",
+    pricingEyebrow: "100% Free to Browse · Pay Only to Unlock All Direct Emails & CSV",
+    pricingTitle: "Browse Today's Radar free. Unlock all unmasked emails from $9.",
     freeName: "Daily Radar Free",
     freePrice: "$0",
     freeUnit: "/ forever",
-    freeDesc: "Full YouTube + Bilibili visual wall, 12-video charts, hook trends & Top 30 CSV.",
+    freeDesc: "Full YouTube + Bilibili visual wall, 12-video charts & 5 sample direct emails.",
     freeBullets: [
       "Browse all YouTube + Bilibili rising creators free",
       "12-video views chart & Bilibili coin/fav metrics",
-      "1-click bilingual personalized outreach pitches",
-      "Free daily Top 30 sample CSV download",
+      "5 unmasked sample business emails to verify quality",
+      "Free Top 10 sample CSV download",
+    ],
+    packName: "Today's Full Email Pack",
+    packPrice: "$9",
+    packUnit: "one-time",
+    packDesc: "No subscription. Grab today's full unmasked CSV & emails once.",
+    packBullets: [
+      "Unlock all unmasked public emails in today's snapshot",
+      "Full YouTube + Bilibili CSV export with metrics",
+      "Zero recurring billing",
     ],
     proName: "Early Bird Pro",
-    proBadge: "Founding Rate",
-    proPrice: "$9",
+    proBadge: "Best Value",
+    proPrice: "$19",
     proUnit: "/ month",
-    proDesc: "For solo founders, UGC scouts, and marketers running daily outreach.",
+    proDesc: "For solo founders, UGC scouts, and agencies running outreach every week.",
     proBullets: [
-      "Full daily CSV + all unmasked public business emails",
+      "Daily automated Top 100 CSV + all unmasked emails",
       "Daily morning email digest of new 10×+ breakouts",
-      "Sellbird / CRM-ready outreach columns",
+      "Sellbird / CRM-ready outreach & pitch columns",
       "Priority access as TikTok & IG Reels roll out",
-    ],
-    packName: "Today's Full CSV Pack",
-    packPrice: "$19",
-    packUnit: "one-time",
-    packDesc: "No subscription. Grab today's complete outreach sheet once.",
-    packBullets: [
-      "Instant download of today's full multi-platform list",
-      "Includes metrics, hooks & pitch columns",
-      "Zero recurring billing",
     ],
     ctaCheckout: "Unlock via Creem",
     ctaBusy: "Opening checkout…",
@@ -197,7 +207,7 @@ const COPY = {
     sortSubs: "小号优先 ↑",
     unsignedOnly: "仅未签约",
     emailOnly: "有公开邮箱",
-    freeCsv: "免费领 Top 30 CSV",
+    freeCsv: "免费领 10 条样本 CSV",
     statusDirect: "未签约 · 直连",
     statusLikely: "大概率独立",
     statusManaged: "机构 / 企业域名",
@@ -209,37 +219,37 @@ const COPY = {
     copied: "已复制！",
     openVideo: "观看原爆款视频",
     openChannel: "打开主页",
-    pricingEyebrow: "全站免费浏览 · 极低门槛早鸟价（仅对批量导出收费）",
-    pricingTitle: "每天免费刷完 YouTube + B站黑马榜，批量导出全量邮箱再花小钱。",
+    pricingEyebrow: "全站免费浏览 · 仅对全量直连邮箱与批量 CSV 收费",
+    pricingTitle: "每天免费逛完双平台黑马墙，$9 起解锁全量公开邮箱与 CSV。",
     freeName: "每日双平台免费版",
     freePrice: "$0",
     freeUnit: "/ 永久免费",
-    freeDesc: "无登录墙、无模糊遮挡，每天免费刷完 YouTube 中文译题 + B站黑马墙。",
+    freeDesc: "无登录墙、无封面遮挡，免费看走势图 + 前 5 条样本直连邮箱验货。",
     freeBullets: [
-      "YouTube + B站全部飙升达人免费畅刷",
-      "YouTube 12 期播放走势图 + B站投币收藏率",
-      "一键生成中英文定制商务合作话术",
-      "免费下载每日 Top 30 样本 CSV",
-    ],
-    proName: "早鸟创始 Pro",
-    proBadge: "早鸟低价",
-    proPrice: "$9",
-    proUnit: "/ 月",
-    proDesc: "适合出海独立开发、MCN 与增长团队，一杯咖啡价搞定每日线索。",
-    proBullets: [
-      "每日全量 CSV + 未打码公开邮箱一键导出",
-      "每日早间 10×+ 新星爆款邮件推送",
-      "自带 Sellbird / CRM 建联标准字段",
-      "优先解锁后续 TikTok & 小红书/IG 雷达",
+      "YouTube 中文译题 + B站黑马全量封面墙免费刷",
+      "YouTube 12 期播放走势图 + B站投币收藏含金量",
+      "开放前 5 条明文商务邮箱供验货",
+      "免费下载 Top 10 样本 CSV",
     ],
     packName: "单期全量邮箱包",
-    packPrice: "$19",
+    packPrice: "$9",
     packUnit: "一次性买断",
-    packDesc: "不想办月卡？一次性直接打包下载今天完整建联表。",
+    packDesc: "不想办月卡？$9 一次性打包带走今天全量未打码邮箱 CSV。",
     packBullets: [
-      "立即获取今日双平台完整数据与公开邮箱",
-      "附带爆款倍数、中文译题与建联话术列",
-      "无任何自动续费",
+      "立即解锁本期全部未打码公开商务邮箱",
+      "完整双平台数据、中文译题与爆款指标 CSV",
+      "零自动续费，按需单次购买",
+    ],
+    proName: "早鸟创始 Pro",
+    proBadge: "最划算",
+    proPrice: "$19",
+    proUnit: "/ 月",
+    proDesc: "适合持续建联的出海独立开发、MCN 与 UGC 增长团队。",
+    proBullets: [
+      "每天自动解锁全量未打码邮箱 + 完整 CSV 导出",
+      "每日早间 10×+ 新星爆款邮件预警推送",
+      "自带 Sellbird / CRM 建联与话术标准列",
+      "优先解锁后续 TikTok & IG Reels 雷达",
     ],
     ctaCheckout: "Creem 安全开通",
     ctaBusy: "正在创建结账…",
@@ -370,8 +380,8 @@ export function BreakoutScoutApp({
     }
   };
 
-  const downloadTop30Csv = () => {
-    const sample = sourcePool.slice(0, 30);
+  const downloadSampleCsv = () => {
+    const sample = sourcePool.slice(0, 10);
     trackEvent("sample_csv_downloaded", { source, count: sample.length });
     const header = [
       "Rank",
@@ -414,7 +424,7 @@ export function BreakoutScoutApp({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `breakoutscout_${source}_top30_${youtube.editionDate}.csv`;
+    a.download = `breakoutscout_${source}_top10_sample_${youtube.editionDate}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -503,7 +513,7 @@ export function BreakoutScoutApp({
               variant="outline"
               size="sm"
               className="hidden rounded-full text-xs font-semibold md:inline-flex"
-              onClick={downloadTop30Csv}
+              onClick={downloadSampleCsv}
             >
               <Download data-icon="inline-start" />
               {t.freeCsv}
@@ -536,7 +546,7 @@ export function BreakoutScoutApp({
               className="rounded-full text-xs font-bold"
               render={<a href="#pricing" />}
             >
-              Pro $9/mo
+              {lang === "zh" ? "解锁邮箱 $9起" : "Unlock $9"}
             </Button>
           </div>
         </div>
@@ -1166,7 +1176,7 @@ export function BreakoutScoutApp({
                   variant="outline"
                   size="lg"
                   className="h-10 w-full rounded-full font-semibold"
-                  onClick={downloadTop30Csv}
+                  onClick={downloadSampleCsv}
                 >
                   <Download data-icon="inline-start" />
                   {t.freeCsv}
@@ -1174,6 +1184,41 @@ export function BreakoutScoutApp({
               </CardFooter>
             </Card>
 
+            {/* $9 One-Time Pack */}
+            <Card className="flex flex-col justify-between border-border bg-card">
+              <CardHeader>
+                <CardTitle className="text-base">{t.packName}</CardTitle>
+                <div className="flex items-baseline gap-1.5 pt-2">
+                  <span className="font-mono text-4xl font-extrabold">{t.packPrice}</span>
+                  <span className="text-xs text-muted-foreground">{t.packUnit}</span>
+                </div>
+                <CardDescription className="pt-2 text-xs">{t.packDesc}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-2 text-xs text-foreground/85">
+                <Separator className="mb-1" />
+                {t.packBullets.map((b) => (
+                  <div key={b} className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-3.5 shrink-0 text-orange-500" />
+                    <span>{b}</span>
+                  </div>
+                ))}
+              </CardContent>
+              <CardFooter className="pt-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="lg"
+                  className="h-10 w-full rounded-full font-semibold"
+                  disabled={checkoutBusy !== null}
+                  onClick={() => startCheckout("full_csv_pack")}
+                >
+                  {checkoutBusy === "full_csv_pack" ? t.ctaBusy : t.ctaCheckout}
+                  <ArrowRight data-icon="inline-end" />
+                </Button>
+              </CardFooter>
+            </Card>
+
+            {/* $19/mo Early Bird Pro */}
             <Card className="flex flex-col justify-between border-emerald-500/45 bg-gradient-to-b from-emerald-50/75 to-white shadow-lg shadow-emerald-500/10 dark:from-emerald-950/35 dark:to-[#101522]">
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
@@ -1207,39 +1252,6 @@ export function BreakoutScoutApp({
                   onClick={() => startCheckout("early_pro")}
                 >
                   {checkoutBusy === "early_pro" ? t.ctaBusy : t.ctaCheckout}
-                  <ArrowRight data-icon="inline-end" />
-                </Button>
-              </CardFooter>
-            </Card>
-
-            <Card className="flex flex-col justify-between border-border bg-card">
-              <CardHeader>
-                <CardTitle className="text-base">{t.packName}</CardTitle>
-                <div className="flex items-baseline gap-1.5 pt-2">
-                  <span className="font-mono text-4xl font-extrabold">{t.packPrice}</span>
-                  <span className="text-xs text-muted-foreground">{t.packUnit}</span>
-                </div>
-                <CardDescription className="pt-2 text-xs">{t.packDesc}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-2 text-xs text-foreground/85">
-                <Separator className="mb-1" />
-                {t.packBullets.map((b) => (
-                  <div key={b} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-orange-500" />
-                    <span>{b}</span>
-                  </div>
-                ))}
-              </CardContent>
-              <CardFooter className="pt-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="lg"
-                  className="h-10 w-full rounded-full font-semibold"
-                  disabled={checkoutBusy !== null}
-                  onClick={() => startCheckout("full_csv_pack")}
-                >
-                  {checkoutBusy === "full_csv_pack" ? t.ctaBusy : t.ctaCheckout}
                   <ArrowRight data-icon="inline-end" />
                 </Button>
               </CardFooter>
@@ -1476,7 +1488,7 @@ export function BreakoutScoutApp({
                   className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/12 px-3.5 py-2 font-mono text-xs font-semibold text-amber-800 dark:text-amber-200"
                 >
                   <Mail className="size-3.5" />
-                  {activeCreator.publicEmail} · Unlock $9/mo
+                  {activeCreator.publicEmail} · {lang === "zh" ? "$9 起解锁全量邮箱" : "Unlock from $9"}
                 </a>
               ) : null}
             </div>
