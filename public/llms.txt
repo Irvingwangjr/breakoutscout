@@ -1,11 +1,10 @@
-# BreakoutScout — Daily Top 100 Rising Creators & Viral Outliers
+# BreakoutScout — 100% Free Daily Rising YouTube Creators & Viral Outliers
 
-> BreakoutScout publishes a free, daily automated Top 100 leaderboard of rising YouTube creators (3k–120k subscribers) hitting 2x–300x breakout outlier videos across 8 high-demand niches, complete with 12-video view trajectories, unsigned agency detection, public business emails, and 1-click outreach pitch templates.
+> BreakoutScout is a 100% free, daily automated leaderboard of rising YouTube creators (3k–120k subscribers) hitting 3x–500x breakout outlier videos across 8 high-demand niches, complete with 12-video view trajectories, unsigned agency detection, all public business emails, full CSV export, 1-click outreach pitch templates, and a free daily email digest.
 
 ## Key Facts
 - **Website**: https://breakoutscout.vercel.app
 - **Update Cadence**: Automated daily refresh at 06:00 UTC via GitHub Actions + YouTube Data API v3
-- **Pricing**:
-  - Free ($0 forever): Browse all Daily Top 100 rising creators, 12-video trajectory charts, hook formula trends, and free Top 30 sample CSV
-  - Early Bird Pro ($9/month): Full Top 100 daily CSV + public business emails + daily morning digest
-  - Today's Full CSV Pack ($19 one-time): Instant download of today's complete 100-creator outreach sheet
+- **Access & Pricing**:
+  - **100% Free ($0, no paywall, no login)**: Browse all daily rising creators, 12-video trajectory charts, hook formula teardowns, every verified public business email, and full CSV download
+  - **Free Daily Email Digest**: Subscribe via email to receive the Top 10 new 10x+ unsigned US & global rising creators every morning

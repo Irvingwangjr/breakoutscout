@@ -29,15 +29,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import { Card } from "@/components/ui/card";
 import { trackEvent } from "@/lib/analytics";
 import type { CreatorRecord, CreatorSnapshot } from "@/lib/types";
 
@@ -121,16 +113,16 @@ Best,
 
 const COPY = {
   en: {
-    dailyPill: "Daily Automated YouTube Radar",
+    dailyPill: "100% Free · Daily US & Global YouTube Radar",
     heroTitle: "Spot 3k–120k rising YouTube creators before agencies sign them.",
     heroSub:
-      "Updated daily via YouTube Data API v3. Browse 100% free: cover thumbnails, 12-video view trajectories, exact Outlier Scores (views ÷ same-format median), unsigned signals, and 5 free sample direct emails.",
+      "Updated daily via YouTube Data API v3. 100% free & open — no paywall, no login: browse 12-video view trajectories, exact Outlier Scores (views ÷ same-format median), unsigned signals, and every direct business email.",
     sourceAll: "YouTube Global",
     sourceYT: "YouTube Global",
     sourceBili: "Bilibili",
     statTop: "Ranked Today",
     statUnsigned: "Unsigned Signals",
-    statEmails: "Public Emails",
+    statEmails: "Direct Emails",
     statMax: "Top Multiple",
     top30: "Top 30",
     topAll: "Show All",
@@ -140,13 +132,13 @@ const COPY = {
     allNiches: "All Niches",
     allFormats: "All Formats",
     regionAll: "All Regions",
-    regionTier1: "Tier-1 (US·UK·CA·AU)",
+    regionTier1: "US & Tier-1 (US·UK·CA·AU)",
     sortOutlier: "Multiple ↓",
     sortViews: "Views ↓",
     sortSubs: "Smallest Subs ↑",
     unsignedOnly: "Unsigned Only",
     emailOnly: "Has Email",
-    freeCsv: "Free Top 10 CSV",
+    freeCsv: "Full CSV (Free)",
     statusDirect: "Unsigned · Direct",
     statusLikely: "Likely Unsigned",
     statusManaged: "Agency / Custom Domain",
@@ -158,47 +150,27 @@ const COPY = {
     copied: "Copied!",
     openVideo: "Watch Breakout Video",
     openChannel: "Open Channel",
-    pricingEyebrow: "100% Free to Browse · Pay Only to Unlock All Direct Emails & CSV",
-    pricingTitle: "Browse Today's Radar free. Unlock all unmasked emails from $9.",
-    freeName: "Daily Radar Free",
-    freePrice: "$0",
-    freeUnit: "/ forever",
-    freeDesc: "Full YouTube visual wall, 12-video charts & 5 sample direct emails.",
-    freeBullets: [
-      "Browse all YouTube rising creators free",
-      "12-video view trajectory & same-format Outlier Score",
-      "5 unmasked sample business emails to verify quality",
-      "Free Top 10 sample CSV download",
+    digestEyebrow: "100% Free Daily Email Digest · Sent After 06:00 UTC Refresh",
+    digestTitle: "Get tomorrow's 10×+ rising creators in your inbox.",
+    digestDesc:
+      "One crisp morning email with today's top unsigned YouTube breakouts, exact outlier multiples, 1-line hook teardowns, and direct business emails. Zero spam, 1-click unsubscribe.",
+    digestBullets: [
+      "Top 10 new 10×+ rising channels every morning",
+      "All public business emails & unsigned flags included free",
+      "Filterable by niche (AI & Tech, Beauty, Fitness, Food & more)",
     ],
-    packName: "Today's Full Email Pack",
-    packPrice: "$9",
-    packUnit: "one-time",
-    packDesc: "No subscription. Grab today's full unmasked CSV & emails once.",
-    packBullets: [
-      "Unlock all unmasked public emails in today's snapshot",
-      "Full YouTube CSV export with metrics & unsigned flags",
-      "Zero recurring billing",
-    ],
-    proName: "Early Bird Pro",
-    proBadge: "Best Value",
-    proPrice: "$19",
-    proUnit: "/ month",
-    proDesc: "For solo founders, UGC scouts, and agencies running outreach every week.",
-    proBullets: [
-      "Daily automated Top 100 CSV + all unmasked emails",
-      "Daily morning email digest of new 10×+ breakouts",
-      "Sellbird / CRM-ready outreach & pitch columns",
-      "Priority access as TikTok & IG Reels roll out",
-    ],
-    ctaCheckout: "Unlock via Creem",
-    ctaBusy: "Opening checkout…",
-    footerCopy: "BreakoutScout · Daily Automated YouTube Radar · Updated 06:00 UTC",
+    digestEmailPlaceholder: "you@company.com",
+    digestBtn: "Send Me the Daily Digest",
+    digestBusy: "Subscribing…",
+    digestInlineLabel: "Free Daily Email Digest:",
+    digestInlineHint: "Get tomorrow's top 10×+ unsigned creators + emails in 1 morning email.",
+    footerCopy: "BreakoutScout · 100% Free Daily Automated YouTube Radar · Updated 06:00 UTC",
   },
   zh: {
-    dailyPill: "每日爆款选题与黑马雷达",
+    dailyPill: "100% 免费 · 每日爆款选题与黑马雷达",
     heroTitle: "今日 B站 + YouTube 小号爆款选题与黑马雷达。",
     heroSub:
-      "每天定时自动抓取：追踪 B站低粉百万播放黑马（含 AI 短剧风口与三连含金量）与 YouTube 全球爆款（全量中文译题 + 12 期走势图），全站 100% 免费畅刷。",
+      "每天定时自动抓取：追踪 B站低粉百万播放黑马（含 AI 短剧风口与三连含金量）与 YouTube 全球爆款（全量中文译题 + 12 期走势图 + 全量公开邮箱），全站 100% 免费开放。",
     sourceAll: "双平台混看",
     sourceYT: "YouTube 全球（中文译题）",
     sourceBili: "B站 Bilibili 黑马",
@@ -220,7 +192,7 @@ const COPY = {
     sortSubs: "小号优先 ↑",
     unsignedOnly: "仅未签约",
     emailOnly: "有公开邮箱",
-    freeCsv: "免费领 10 条样本 CSV",
+    freeCsv: "免费下载完整 CSV",
     statusDirect: "未签约 · 直连",
     statusLikely: "大概率独立",
     statusManaged: "机构 / 企业域名",
@@ -232,41 +204,21 @@ const COPY = {
     copied: "已复制！",
     openVideo: "观看原爆款视频",
     openChannel: "打开主页",
-    pricingEyebrow: "全站免费浏览 · 仅对全量直连邮箱与批量 CSV 收费",
-    pricingTitle: "每天免费逛完双平台黑马墙，$9 起解锁全量公开邮箱与 CSV。",
-    freeName: "每日双平台免费版",
-    freePrice: "$0",
-    freeUnit: "/ 永久免费",
-    freeDesc: "无登录墙、无封面遮挡，免费看走势图 + 前 5 条样本直连邮箱验货。",
-    freeBullets: [
-      "YouTube 中文译题 + B站黑马全量封面墙免费刷",
-      "YouTube 12 期播放走势图 + B站投币收藏含金量",
-      "开放前 5 条明文商务邮箱供验货",
-      "免费下载 Top 10 样本 CSV",
+    digestEyebrow: "100% 免费每日邮件早报 · 06:00 UTC 自动抓取后推送",
+    digestTitle: "每天早上把最新 10×+ 黑马达人与选题发到你邮箱。",
+    digestDesc:
+      "全站零付费墙，直接免费刷。留个邮箱，每天一封精炼早报（含新冒头黑马榜单、爆款钩子拆解与公开直连邮箱），随时一键退订。",
+    digestBullets: [
+      "每日精选 Top 10 新爆款黑马与高增速小号",
+      "附带公开直连商务邮箱与未签约信号",
+      "可按垂类关注（AI 科技、美妆、健身、美食等）",
     ],
-    packName: "单期全量邮箱包",
-    packPrice: "$9",
-    packUnit: "一次性买断",
-    packDesc: "不想办月卡？$9 一次性打包带走今天全量未打码邮箱 CSV。",
-    packBullets: [
-      "立即解锁本期全部未打码公开商务邮箱",
-      "完整双平台数据、中文译题与爆款指标 CSV",
-      "零自动续费，按需单次购买",
-    ],
-    proName: "早鸟创始 Pro",
-    proBadge: "最划算",
-    proPrice: "$19",
-    proUnit: "/ 月",
-    proDesc: "适合持续建联的出海独立开发、MCN 与 UGC 增长团队。",
-    proBullets: [
-      "每天自动解锁全量未打码邮箱 + 完整 CSV 导出",
-      "每日早间 10×+ 新星爆款邮件预警推送",
-      "自带 Sellbird / CRM 建联与话术标准列",
-      "优先解锁后续 TikTok & IG Reels 雷达",
-    ],
-    ctaCheckout: "Creem 安全开通",
-    ctaBusy: "正在创建结账…",
-    footerCopy: "BreakoutScout · YouTube + B站每日 06:00 UTC 自动刷新 · 100% 公域合规分析",
+    digestEmailPlaceholder: "输入你的邮箱地址…",
+    digestBtn: "免费订阅每日早报",
+    digestBusy: "提交中…",
+    digestInlineLabel: "免费每日早报：",
+    digestInlineHint: "每天把最新 10×+ 飙升黑马与直连邮箱发到你邮箱。",
+    footerCopy: "BreakoutScout · 100% 免费每日黑马雷达 · 06:00 UTC 自动刷新",
   },
 };
 
@@ -277,9 +229,9 @@ export function BreakoutScoutApp({
   youtube: CreatorSnapshot;
   bilibili: CreatorSnapshot;
 }) {
-  const [lang, setLang] = useState<Lang>("zh");
+  const [lang, setLang] = useState<Lang>("en");
   const [isDark, setIsDark] = useState(false);
-  const [source, setSource] = useState<SourceMode>("bilibili");
+  const [source, setSource] = useState<SourceMode>("youtube");
   const [scope, setScope] = useState<ScopeMode>("top30");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [selectedNiche, setSelectedNiche] = useState<string>("ALL");
@@ -292,9 +244,20 @@ export function BreakoutScoutApp({
   const [query, setQuery] = useState<string>("");
   const [activeCreator, setActiveCreator] = useState<CreatorRecord | null>(null);
   const [copiedPitch, setCopiedPitch] = useState<boolean>(false);
-  const [checkoutBusy, setCheckoutBusy] = useState<string | null>(null);
+  const [digestEmail, setDigestEmail] = useState<string>("");
+  const [digestNiche, setDigestNiche] = useState<string>("ALL");
+  const [digestBusy, setDigestBusy] = useState<boolean>(false);
+  const [digestFeedback, setDigestFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
   const t = COPY[lang];
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("lang") === "zh") {
+      setLang("zh");
+      setSource("bilibili");
+    }
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
@@ -406,9 +369,9 @@ export function BreakoutScoutApp({
     }
   };
 
-  const downloadSampleCsv = () => {
-    const sample = sourcePool.slice(0, 10);
-    trackEvent("sample_csv_downloaded", { source, count: sample.length });
+  const downloadFullCsv = () => {
+    const rowsData = sourcePool;
+    trackEvent("full_csv_downloaded", { source: effectiveSource, count: rowsData.length, lang });
     const header = [
       "Rank",
       "Platform",
@@ -422,16 +385,16 @@ export function BreakoutScoutApp({
       "Engagement%",
       "AgencyStatus",
       "PublicEmail",
-      "TitleZH",
       "TitleOriginal",
+      ...(lang === "zh" ? ["TitleZH"] : []),
       "ChannelURL",
       "VideoURL",
     ];
-    const rows = sample.map((r) => [
+    const rows = rowsData.map((r) => [
       r.rank,
       r.platform,
       `"${r.name.replace(/"/g, '""')}"`,
-      `"${r.nicheZh || r.niche}"`,
+      `"${lang === "zh" ? r.nicheZh || r.niche : r.niche}"`,
       r.format,
       r.country,
       r.subscribers,
@@ -439,9 +402,9 @@ export function BreakoutScoutApp({
       `${r.outlierScore}x`,
       `${r.engagementRate}%`,
       r.agencyStatus,
-      r.emailMasked ? "" : r.publicEmail || "",
-      `"${(r.breakoutVideo.titleZh || r.breakoutVideo.title).replace(/"/g, '""')}"`,
+      r.publicEmail || "",
       `"${r.breakoutVideo.title.replace(/"/g, '""')}"`,
+      ...(lang === "zh" ? [`"${(r.breakoutVideo.titleZh || r.breakoutVideo.title).replace(/"/g, '""')}"`] : []),
       r.channelUrl,
       r.breakoutVideo.url,
     ]);
@@ -450,27 +413,40 @@ export function BreakoutScoutApp({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `breakoutscout_${source}_top10_sample_${youtube.editionDate}.csv`;
+    a.download = `breakoutscout_${effectiveSource}_full_${youtube.editionDate}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
 
-  const startCheckout = async (plan: "early_pro" | "full_csv_pack") => {
-    trackEvent("checkout_started", { plan, lang, source });
-    setCheckoutBusy(plan);
+  const handleSubscribe = async (e: React.FormEvent, placement: "inline" | "footer") => {
+    e.preventDefault();
+    const trimmed = digestEmail.trim();
+    if (!trimmed) return;
+    setDigestBusy(true);
+    setDigestFeedback(null);
     try {
-      const res = await fetch("/api/checkout", {
+      const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan }),
+        body: JSON.stringify({ email: trimmed, niche: digestNiche, lang }),
       });
-      const data = (await res.json()) as { checkoutUrl?: string };
-      if (data.checkoutUrl) {
-        window.location.href = data.checkoutUrl;
-        return;
+      const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+      if (res.ok && data.ok) {
+        trackEvent("daily_digest_subscribed", {
+          placement,
+          niche: digestNiche,
+          lang,
+          email: trimmed,
+        });
+        setDigestFeedback({ ok: true, text: data.message || "Subscribed!" });
+        setDigestEmail("");
+      } else {
+        setDigestFeedback({ ok: false, text: data.error || "Please check your email." });
       }
+    } catch {
+      setDigestFeedback({ ok: false, text: "Network error — please try again." });
     } finally {
-      setCheckoutBusy(null);
+      setDigestBusy(false);
     }
   };
 
@@ -541,7 +517,7 @@ export function BreakoutScoutApp({
               variant="outline"
               size="sm"
               className="hidden rounded-full text-xs font-semibold md:inline-flex"
-              onClick={downloadSampleCsv}
+              onClick={downloadFullCsv}
             >
               <Download data-icon="inline-start" />
               {t.freeCsv}
@@ -566,18 +542,19 @@ export function BreakoutScoutApp({
                 setLang(next);
                 setSelectedNiche("ALL");
                 setSelectedFormat("ALL");
-                if (next === "en") setSource("youtube");
+                setSource(next === "en" ? "youtube" : "bilibili");
                 trackEvent("lang_switched", { lang: next });
               }}
             >
-              {lang === "zh" ? "EN (US/EU B2B)" : "中文选题版"}
+              {lang === "zh" ? "EN (US)" : "中文版"}
             </Button>
             <Button
               size="sm"
               className="rounded-full text-xs font-bold"
-              render={<a href="#pricing" />}
+              render={<a href="#digest" />}
             >
-              {lang === "zh" ? "解锁邮箱 $9起" : "Unlock $9"}
+              <Mail data-icon="inline-start" />
+              {lang === "zh" ? "免费早报" : "Daily Digest"}
             </Button>
           </div>
         </div>
@@ -619,6 +596,49 @@ export function BreakoutScoutApp({
             ))}
           </div>
         </section>
+
+        {/* EN-ONLY SLIM INLINE DAILY EMAIL DIGEST BAR */}
+        {lang === "en" && (
+          <section className="mt-5 flex flex-col justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/[0.07] via-sky-500/[0.05] to-transparent px-4 py-3 sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 font-bold text-white">
+                <Mail className="size-3" />
+                {t.digestInlineLabel}
+              </span>
+              <span className="font-medium text-foreground">{t.digestInlineHint}</span>
+            </div>
+            <form
+              onSubmit={(e) => handleSubscribe(e, "inline")}
+              className="flex shrink-0 items-center gap-2"
+            >
+              <input
+                type="email"
+                required
+                value={digestEmail}
+                onChange={(e) => setDigestEmail(e.target.value)}
+                placeholder={t.digestEmailPlaceholder}
+                className="h-8 w-52 rounded-full border border-border bg-background px-3 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-emerald-500"
+              />
+              <Button
+                type="submit"
+                size="sm"
+                disabled={digestBusy}
+                className="h-8 rounded-full px-3.5 text-xs font-bold"
+              >
+                {digestBusy ? t.digestBusy : "Subscribe Free"}
+              </Button>
+            </form>
+            {digestFeedback && (
+              <p
+                className={`text-xs font-semibold sm:hidden ${
+                  digestFeedback.ok ? "text-emerald-700 dark:text-emerald-300" : "text-red-600"
+                }`}
+              >
+                {digestFeedback.text}
+              </p>
+            )}
+          </section>
+        )}
 
         {/* ZH-ONLY TODAY'S BREAKOUT WIND SIGNAL (AI 短剧百万破圈风口) */}
         {lang === "zh" && biliAiTrendCreators.length > 0 && (
@@ -1210,123 +1230,98 @@ export function BreakoutScoutApp({
           </div>
         )}
 
-        {/* Early-Bird Pricing */}
-        <section id="pricing" className="mt-20 scroll-mt-24 border-t border-border pt-14">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-600 dark:text-emerald-400">
-              {t.pricingEyebrow}
-            </p>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl">
-              {t.pricingTitle}
-            </h2>
-          </div>
+        {/* 100% Free Daily Email Digest Section */}
+        <section id="digest" className="mt-20 scroll-mt-24 border-t border-border pt-14">
+          <Card className="overflow-hidden border-emerald-500/35 bg-gradient-to-br from-emerald-50/75 via-card to-sky-50/50 shadow-lg shadow-emerald-500/5 dark:from-emerald-950/35 dark:via-card dark:to-sky-950/20">
+            <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700 dark:text-emerald-300">
+                  <Sparkles className="size-3.5" />
+                  {t.digestEyebrow}
+                </p>
+                <h2 className="mt-2.5 text-2xl font-extrabold tracking-[-0.03em] text-foreground sm:text-3xl">
+                  {t.digestTitle}
+                </h2>
+                <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  {t.digestDesc}
+                </p>
+                <div className="mt-4 flex flex-col gap-2 text-xs text-foreground/90">
+                  {t.digestBullets.map((b) => (
+                    <div key={b} className="flex items-start gap-2">
+                      <Check className="mt-0.5 size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <span>{b}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            <Card className="flex flex-col justify-between border-border bg-card">
-              <CardHeader>
-                <CardTitle className="text-base">{t.freeName}</CardTitle>
-                <div className="flex items-baseline gap-1.5 pt-2">
-                  <span className="font-mono text-4xl font-extrabold">{t.freePrice}</span>
-                  <span className="text-xs text-muted-foreground">{t.freeUnit}</span>
-                </div>
-                <CardDescription className="pt-2 text-xs">{t.freeDesc}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-2 text-xs text-foreground/85">
-                <Separator className="mb-1" />
-                {t.freeBullets.map((b) => (
-                  <div key={b} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-emerald-500" />
-                    <span>{b}</span>
-                  </div>
-                ))}
-              </CardContent>
-              <CardFooter className="pt-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="lg"
-                  className="h-10 w-full rounded-full font-semibold"
-                  onClick={downloadSampleCsv}
+              <div className="lg:col-span-5">
+                <form
+                  onSubmit={(e) => handleSubscribe(e, "footer")}
+                  className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm"
                 >
-                  <Download data-icon="inline-start" />
-                  {t.freeCsv}
-                </Button>
-              </CardFooter>
-            </Card>
-
-            {/* $9 One-Time Pack */}
-            <Card className="flex flex-col justify-between border-border bg-card">
-              <CardHeader>
-                <CardTitle className="text-base">{t.packName}</CardTitle>
-                <div className="flex items-baseline gap-1.5 pt-2">
-                  <span className="font-mono text-4xl font-extrabold">{t.packPrice}</span>
-                  <span className="text-xs text-muted-foreground">{t.packUnit}</span>
-                </div>
-                <CardDescription className="pt-2 text-xs">{t.packDesc}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-2 text-xs text-foreground/85">
-                <Separator className="mb-1" />
-                {t.packBullets.map((b) => (
-                  <div key={b} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-orange-500" />
-                    <span>{b}</span>
+                  <label className="text-xs font-semibold text-foreground">
+                    {lang === "zh" ? "接收邮箱" : "Work or personal email"}
+                    <input
+                      type="email"
+                      required
+                      value={digestEmail}
+                      onChange={(e) => setDigestEmail(e.target.value)}
+                      placeholder={t.digestEmailPlaceholder}
+                      className="mt-1.5 h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-emerald-500"
+                    />
+                  </label>
+                  <label className="text-xs font-semibold text-foreground">
+                    {lang === "zh" ? "关注垂类（可选）" : "Preferred niche (optional)"}
+                    <select
+                      value={digestNiche}
+                      onChange={(e) => setDigestNiche(e.target.value)}
+                      className="mt-1.5 h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-emerald-500"
+                    >
+                      <option value="ALL">{t.allNiches}</option>
+                      {activeNiches.map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <Button
+                    type="submit"
+                    size="lg"
+                    disabled={digestBusy}
+                    className="mt-1 h-10 w-full rounded-full font-bold"
+                  >
+                    <Mail data-icon="inline-start" />
+                    {digestBusy ? t.digestBusy : t.digestBtn}
+                    <ArrowRight data-icon="inline-end" />
+                  </Button>
+                  {digestFeedback && (
+                    <p
+                      className={`text-xs font-semibold ${
+                        digestFeedback.ok
+                          ? "text-emerald-700 dark:text-emerald-300"
+                          : "text-red-600 dark:text-red-400"
+                      }`}
+                    >
+                      {digestFeedback.text}
+                    </p>
+                  )}
+                  <div className="flex items-center justify-between pt-1 text-[11px] text-muted-foreground">
+                    <span>{lang === "zh" ? "100% 免费 · 随时退订" : "100% Free · Zero spam"}</span>
+                    <button
+                      type="button"
+                      onClick={downloadFullCsv}
+                      className="inline-flex items-center gap-1 font-semibold text-foreground underline-offset-2 hover:underline"
+                    >
+                      <Download className="size-3" />
+                      {t.freeCsv}
+                    </button>
                   </div>
-                ))}
-              </CardContent>
-              <CardFooter className="pt-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="lg"
-                  className="h-10 w-full rounded-full font-semibold"
-                  disabled={checkoutBusy !== null}
-                  onClick={() => startCheckout("full_csv_pack")}
-                >
-                  {checkoutBusy === "full_csv_pack" ? t.ctaBusy : t.ctaCheckout}
-                  <ArrowRight data-icon="inline-end" />
-                </Button>
-              </CardFooter>
-            </Card>
-
-            {/* $19/mo Early Bird Pro */}
-            <Card className="flex flex-col justify-between border-emerald-500/45 bg-gradient-to-b from-emerald-50/75 to-white shadow-lg shadow-emerald-500/10 dark:from-emerald-950/35 dark:to-[#101522]">
-              <CardHeader>
-                <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="text-base">{t.proName}</CardTitle>
-                  <Badge className="border border-emerald-500/35 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200">
-                    <Sparkles className="mr-1 size-3" />
-                    {t.proBadge}
-                  </Badge>
-                </div>
-                <div className="flex items-baseline gap-1.5 pt-2">
-                  <span className="font-mono text-4xl font-extrabold">{t.proPrice}</span>
-                  <span className="text-xs text-muted-foreground">{t.proUnit}</span>
-                </div>
-                <CardDescription className="pt-2 text-xs">{t.proDesc}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-2 text-xs text-foreground/85">
-                <Separator className="mb-1" />
-                {t.proBullets.map((b) => (
-                  <div key={b} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-emerald-500" />
-                    <span>{b}</span>
-                  </div>
-                ))}
-              </CardContent>
-              <CardFooter className="pt-2">
-                <Button
-                  type="button"
-                  size="lg"
-                  className="h-10 w-full rounded-full font-bold"
-                  disabled={checkoutBusy !== null}
-                  onClick={() => startCheckout("early_pro")}
-                >
-                  {checkoutBusy === "early_pro" ? t.ctaBusy : t.ctaCheckout}
-                  <ArrowRight data-icon="inline-end" />
-                </Button>
-              </CardFooter>
-            </Card>
-          </div>
+                </form>
+              </div>
+            </div>
+          </Card>
         </section>
       </main>
 
@@ -1543,22 +1538,13 @@ export function BreakoutScoutApp({
                 {t.openChannel}
                 <ExternalLink className="size-3" />
               </a>
-              {activeCreator.publicEmail && !activeCreator.emailMasked ? (
+              {activeCreator.publicEmail ? (
                 <a
                   href={`mailto:${activeCreator.publicEmail}`}
                   className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/12 px-3.5 py-2 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300"
                 >
                   <Mail className="size-3.5" />
                   {activeCreator.publicEmail}
-                </a>
-              ) : activeCreator.emailMasked ? (
-                <a
-                  href="#pricing"
-                  onClick={() => setActiveCreator(null)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/12 px-3.5 py-2 font-mono text-xs font-semibold text-amber-800 dark:text-amber-200"
-                >
-                  <Mail className="size-3.5" />
-                  {activeCreator.publicEmail} · {lang === "zh" ? "$9 起解锁全量邮箱" : "Unlock from $9"}
                 </a>
               ) : null}
             </div>

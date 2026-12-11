@@ -50,3 +50,11 @@ jobs:
           DATE=$(date -u +%Y-%m-%d)
           git commit -m "chore(data): daily YouTube + Bilibili creator radar refresh (${DATE})"
           git push
+
+      - name: Send Daily US Breakout Email Digest (when Resend secrets are configured)
+        continue-on-error: true
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM_EMAIL: ${{ secrets.RESEND_FROM_EMAIL }}
+          RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
+        run: python3 scripts/send_digest.py --send

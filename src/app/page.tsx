@@ -3,33 +3,11 @@ import bilibiliData from "../../data/bilibili_snapshot.json";
 import { BreakoutScoutApp } from "@/components/BreakoutScoutApp";
 import type { CreatorSnapshot } from "@/lib/types";
 
-const FREE_UNMASKED_EMAIL_LIMIT = 5;
-
-function maskEmailServer(email: string | null): string | null {
-  if (!email) return null;
-  const [user, domain] = email.split("@");
-  if (!domain) return "•••@•••";
-  return `${user.slice(0, 2)}•••@${domain}`;
-}
-
-function sanitizeAndSlimSnapshot(raw: CreatorSnapshot): CreatorSnapshot {
-  let revealedEmails = 0;
+function slimSnapshot(raw: CreatorSnapshot): CreatorSnapshot {
   return {
     ...raw,
     creators: raw.creators.map((c) => {
-      // Reveal only the first 5 public emails per platform as free verification samples; mask all others server-side
-      let publicEmail = c.publicEmail;
-      let emailMasked = false;
-      if (publicEmail) {
-        if (revealedEmails < FREE_UNMASKED_EMAIL_LIMIT) {
-          revealedEmails += 1;
-        } else {
-          publicEmail = maskEmailServer(publicEmail);
-          emailMasked = true;
-        }
-      }
-
-      // Slim recentHistory (drop redundant long video titles from initial SSR payload to keep HTML fast & lean)
+      // 100% Free & Open launch: expose all verified public business emails directly
       const slimHistory = (c.recentHistory || []).map((pt) => ({
         id: pt.id,
         title: "",
@@ -41,8 +19,7 @@ function sanitizeAndSlimSnapshot(raw: CreatorSnapshot): CreatorSnapshot {
 
       return {
         ...c,
-        publicEmail,
-        emailMasked,
+        emailMasked: false,
         recentHistory: slimHistory,
       };
     }),
@@ -50,8 +27,8 @@ function sanitizeAndSlimSnapshot(raw: CreatorSnapshot): CreatorSnapshot {
 }
 
 export default function HomePage() {
-  const youtubeSnapshot = sanitizeAndSlimSnapshot(youtubeData as CreatorSnapshot);
-  const bilibiliSnapshot = sanitizeAndSlimSnapshot(bilibiliData as CreatorSnapshot);
+  const youtubeSnapshot = slimSnapshot(youtubeData as CreatorSnapshot);
+  const bilibiliSnapshot = slimSnapshot(bilibiliData as CreatorSnapshot);
 
   return (
     <BreakoutScoutApp
