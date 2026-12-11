@@ -6,10 +6,13 @@ import {
   ArrowUpRight,
   BarChart3,
   Check,
+  Coins,
   Copy,
   Download,
   ExternalLink,
   Flame,
+  Globe,
+  Heart,
   LayoutGrid,
   ListOrdered,
   Mail,
@@ -19,7 +22,9 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
+  Star,
   Sun,
+  Tv,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -37,8 +42,9 @@ import { trackEvent } from "@/lib/analytics";
 import type { CreatorRecord, CreatorSnapshot } from "@/lib/types";
 
 type Lang = "en" | "zh";
+type SourceMode = "all" | "youtube" | "bilibili";
 type ViewMode = "grid" | "table";
-type ScopeMode = "top30" | "top100";
+type ScopeMode = "top30" | "all";
 type RegionMode = "all" | "tier1";
 type SortMode = "outlier" | "views" | "subs_asc";
 
@@ -50,7 +56,34 @@ function fmtNum(n: number): string {
   return String(n);
 }
 
-function buildPitchEmail(c: CreatorRecord): string {
+function fmtNumZh(n: number): string {
+  if (n >= 10_000) return `${(n / 10_000).toFixed(1)}万`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
+  return String(n);
+}
+
+function buildPitchText(c: CreatorRecord, lang: Lang): string {
+  if (c.platform === "Bilibili") {
+    return `你好 ${c.name}，
+
+刚在 B 站刷到你的爆款视频《${c.breakoutVideo.title}》，播放冲到 ${fmtNumZh(c.breakoutViews)}（达到粉丝量的 ${c.outlierScore} 倍！），内容节奏和弹幕互动非常能打。
+
+我们正在寻找「${c.niche}」方向有爆发力的潜力 UP 主做一期轻量品牌/产品植入合作（流程简单、不拖款、尊重原创作风格）。方便发一下你近期的商务报价或合作联系方式吗？
+
+期待回复！`;
+  }
+  if (lang === "zh") {
+    return `主题：很喜欢你那条爆款视频「${(c.breakoutVideo.titleZh || c.breakoutVideo.title).slice(0, 36)}」— 聊聊合作？
+
+Hey ${c.name},
+
+Just saw your video "${c.breakoutVideo.title}" hit ${fmtNum(c.breakoutViews)} views (${c.outlierScore}x your channel median) — the ${c.hookArchetype.toLowerCase()} angle really stood out.
+
+We're partnering with rising ${c.niche} creators this month for a straightforward paid integration (direct creator deal, fast turnaround). Would you be open to a quick 2-line brief and your rate card?
+
+Best,
+[Your Name]`;
+  }
   return `Subject: Loved your "${c.breakoutVideo.title.slice(0, 48)}" video — quick collab idea
 
 Hey ${c.name},
@@ -65,51 +98,53 @@ Best,
 
 const COPY = {
   en: {
-    dailyPill: "Daily Automated Edition",
-    heroTitle: "Today's Top 100 Rising Creators & Viral Outliers.",
+    dailyPill: "Daily Multi-Platform Edition",
+    heroTitle: "Today's Rising Creators & Viral Outliers.",
     heroSub:
-      "Updated automatically every day via YouTube Data API v3. Browse 100% free: real cover thumbnails, 12-video view trajectories, unsigned signals, and 1-click outreach pitches across 8 niches.",
-    statTop: "Today's Ranked",
+      "Daily automated snapshots across YouTube & Bilibili. Browse 100% free: cover thumbnails, 12-video view trajectories, coin/save quality signals, unsigned detection, and 1-click outreach pitches.",
+    sourceAll: "All Sources",
+    sourceYT: "YouTube Global",
+    sourceBili: "Bilibili (CN)",
+    statTop: "Ranked Today",
     statUnsigned: "Unsigned Signals",
     statEmails: "Public Emails",
-    statMax: "Top Outlier",
-    trendsLabel: "Today's Winning Hook Formulas (click to filter):",
-    top30: "Daily Top 30",
-    top100: "All Top 100",
+    statMax: "Top Multiple",
+    top30: "Top 30",
+    topAll: "Show All",
     viewWall: "Video Wall",
     viewTable: "Ranked Table",
-    searchPlaceholder: "Search creator, video title, niche, or hook…",
-    allNiches: "All 8 Niches",
+    searchPlaceholder: "Search creator, title, niche, or hook…",
+    allNiches: "All Niches",
     allFormats: "All Formats",
+    regionAll: "All Regions",
+    regionTier1: "Tier-1 (US·UK·CA·AU)",
+    sortOutlier: "Multiple ↓",
+    sortViews: "Views ↓",
+    sortSubs: "Smallest Subs ↑",
     unsignedOnly: "Unsigned Only",
     emailOnly: "Has Email",
     freeCsv: "Free Top 30 CSV",
-    clickInspect: "Click any card for 12-video chart & pitch email",
     statusDirect: "Unsigned · Direct",
     statusLikely: "Likely Unsigned",
     statusManaged: "Agency / Custom Domain",
-    regionAll: "All Regions",
-    regionTier1: "Tier-1 (US·UK·CA·AU)",
-    sortOutlier: "Outlier ↓",
-    sortViews: "Views ↓",
-    sortSubs: "Smallest Subs ↑",
     drawerChartTitle: "Last 12 Uploads Trajectory (Outlier vs Median)",
+    drawerBiliTitle: "Bilibili Engagement Quality (Sanlian Signals)",
     drawerHookTitle: "Why It Broke Out",
-    drawerPitchTitle: "1-Click Personalized Cold Pitch",
-    copyPitch: "Copy Pitch Email",
+    drawerPitchTitle: "1-Click Personalized Outreach Pitch",
+    copyPitch: "Copy Pitch",
     copied: "Copied!",
     openVideo: "Watch Breakout Video",
     openChannel: "Open Channel",
-    pricingEyebrow: "100% Free to Browse · Early-Bird Pricing for Bulk Outreach",
-    pricingTitle: "Browse Today's Top 100 free forever. Pay only if you export in bulk.",
-    freeName: "Daily Top 100 Free",
+    pricingEyebrow: "100% Free to Browse · Early-Bird Pricing for Bulk Export",
+    pricingTitle: "Browse Today's Multi-Platform Radar free. Pay only for bulk CSV export.",
+    freeName: "Daily Radar Free",
     freePrice: "$0",
     freeUnit: "/ forever",
-    freeDesc: "Full daily visual wall, 12-video trajectory charts, hook trends & Top 30 CSV.",
+    freeDesc: "Full YouTube + Bilibili visual wall, 12-video charts, hook trends & Top 30 CSV.",
     freeBullets: [
-      "Browse all 100 daily rising creators free (zero blur)",
-      "12-video views chart & hook teardown on every card",
-      "1-click personalized cold pitch generator",
+      "Browse all YouTube + Bilibili rising creators free",
+      "12-video views chart & Bilibili coin/fav metrics",
+      "1-click bilingual personalized outreach pitches",
       "Free daily Top 30 sample CSV download",
     ],
     proName: "Early Bird Pro",
@@ -118,7 +153,7 @@ const COPY = {
     proUnit: "/ month",
     proDesc: "For solo founders, UGC scouts, and marketers running daily outreach.",
     proBullets: [
-      "Full Top 100 daily CSV + all public business emails",
+      "Full daily CSV + all unmasked public business emails",
       "Daily morning email digest of new 10×+ breakouts",
       "Sellbird / CRM-ready outreach columns",
       "Priority access as TikTok & IG Reels roll out",
@@ -126,98 +161,106 @@ const COPY = {
     packName: "Today's Full CSV Pack",
     packPrice: "$19",
     packUnit: "one-time",
-    packDesc: "No subscription. Grab today's complete 100-creator outreach sheet once.",
+    packDesc: "No subscription. Grab today's complete outreach sheet once.",
     packBullets: [
-      "Instant download of all 100 creators & emails",
-      "Includes 12-video metrics & pitch columns",
+      "Instant download of today's full multi-platform list",
+      "Includes metrics, hooks & pitch columns",
       "Zero recurring billing",
     ],
     ctaCheckout: "Unlock via Creem",
     ctaBusy: "Opening checkout…",
-    footerCopy: "BreakoutScout · Daily Automated Public Social Radar · Updated 06:00 UTC",
+    footerCopy: "BreakoutScout · Daily YouTube + Bilibili Radar · Updated 06:00 UTC",
   },
   zh: {
-    dailyPill: "每日自动更新榜单",
-    heroTitle: "今日 Top 100 飙升新人与超额爆款雷达。",
+    dailyPill: "每日双平台自动榜单",
+    heroTitle: "今日 YouTube + B站 飙升黑马与爆款雷达。",
     heroSub:
-      "每天定时由 GitHub Actions 自动抓取 8 大赛道真实公域数据。全站 100 位达人封面墙、近 12 期播放走势图、未签约信号与建联话术 100% 免费畅刷。",
-    statTop: "今日入榜",
+      "每天定时由 GitHub Actions 自动更新：YouTube 英文爆款已全量译为顺口中文，B站直出高粉播比黑马 UP 主与投币/收藏含金量。全站封面墙、走势图与建联话术 100% 免费畅刷。",
+    sourceAll: "全部平台",
+    sourceYT: "YouTube 全球（中文译题）",
+    sourceBili: "B站 Bilibili 黑马",
+    statTop: "当前入榜",
     statUnsigned: "疑似未签约",
     statEmails: "公开商务邮箱",
     statMax: "最高爆款倍数",
-    trendsLabel: "今日最容易起飞的爆款标题公式（点击筛选）：",
     top30: "精选 Top 30",
-    top100: "全量 Top 100",
+    topAll: "查看全部",
     viewWall: "爆款封面墙",
     viewTable: "排行榜表格",
-    searchPlaceholder: "搜达人名、爆款标题、赛道或钩子…",
-    allNiches: "全部 8 赛道",
+    searchPlaceholder: "搜 UP 主 / 达人、中文或英文标题、赛道…",
+    allNiches: "全部垂类",
     allFormats: "全部形态",
-    unsignedOnly: "仅未签约",
-    emailOnly: "有公开邮箱",
-    freeCsv: "免费领 Top 30 CSV",
-    clickInspect: "点击任意卡片查看近 12 条播放走势图 + 一键复制建联邮件",
-    statusDirect: "未签约 · 直连",
-    statusLikely: "大概率独立",
-    statusManaged: "机构 / 企业域名",
     regionAll: "全部地区",
     regionTier1: "欧美 Tier-1",
     sortOutlier: "爆款倍数 ↓",
     sortViews: "播放量 ↓",
     sortSubs: "小号优先 ↑",
+    unsignedOnly: "仅未签约",
+    emailOnly: "有公开邮箱",
+    freeCsv: "免费领 Top 30 CSV",
+    statusDirect: "未签约 · 直连",
+    statusLikely: "大概率独立",
+    statusManaged: "机构 / 企业域名",
     drawerChartTitle: "近 12 条视频播放量走势（橙色为爆款异动）",
+    drawerBiliTitle: "B站三连含金量指标（投币 / 收藏 / 点赞 / 评论）",
     drawerHookTitle: "爆款钩子拆解",
-    drawerPitchTitle: "一键复制定制建联邮件（可直贴 Gmail / Sellbird）",
-    copyPitch: "复制建联邮件",
+    drawerPitchTitle: "一键复制定制建联话术（直贴私信 / Gmail / Sellbird）",
+    copyPitch: "复制建联话术",
     copied: "已复制！",
     openVideo: "观看原爆款视频",
-    openChannel: "打开频道主页",
+    openChannel: "打开主页",
     pricingEyebrow: "全站免费浏览 · 极低门槛早鸟价（仅对批量导出收费）",
-    pricingTitle: "每天免费刷完 Top 100，真需要批量导出全库邮箱再花小钱。",
-    freeName: "每日 Top 100 免费版",
+    pricingTitle: "每天免费刷完 YouTube + B站黑马榜，批量导出全量邮箱再花小钱。",
+    freeName: "每日双平台免费版",
     freePrice: "$0",
     freeUnit: "/ 永久免费",
-    freeDesc: "无打码、无登录墙，每天免费逛完 100 个真实爆款与走势图。",
+    freeDesc: "无登录墙、无模糊遮挡，每天免费刷完 YouTube 中文译题 + B站黑马墙。",
     freeBullets: [
-      "100 位每日飙升达人全量免费看（不模糊）",
-      "每位达人近 12 期播放走势柱状图 + 爆款拆解",
-      "一键生成定制英文建联冷邮件",
+      "YouTube + B站全部飙升达人免费畅刷",
+      "YouTube 12 期播放走势图 + B站投币收藏率",
+      "一键生成中英文定制商务合作话术",
       "免费下载每日 Top 30 样本 CSV",
     ],
     proName: "早鸟创始 Pro",
     proBadge: "早鸟低价",
     proPrice: "$9",
     proUnit: "/ 月",
-    proDesc: "适合出海独立开发、UGC 增长与星探，一杯咖啡价搞定每日线索。",
+    proDesc: "适合出海独立开发、MCN 与增长团队，一杯咖啡价搞定每日线索。",
     proBullets: [
-      "每日 Top 100 完整 CSV + 全量公开邮箱一键导出",
-      "每日早间新星 10× 爆款邮件推送",
+      "每日全量 CSV + 未打码公开邮箱一键导出",
+      "每日早间 10×+ 新星爆款邮件推送",
       "自带 Sellbird / CRM 建联标准字段",
-      "优先解锁后续 TikTok & IG Reels 雷达",
+      "优先解锁后续 TikTok & 小红书/IG 雷达",
     ],
     packName: "单期全量邮箱包",
     packPrice: "$19",
     packUnit: "一次性买断",
-    packDesc: "不想办月卡？一次性直接打包下载今天完整 100 位达人建联表。",
+    packDesc: "不想办月卡？一次性直接打包下载今天完整建联表。",
     packBullets: [
-      "立即获取今日 100 位完整数据与公开邮箱",
-      "附带爆款倍数、走势指标与建联话术列",
+      "立即获取今日双平台完整数据与公开邮箱",
+      "附带爆款倍数、中文译题与建联话术列",
       "无任何自动续费",
     ],
     ctaCheckout: "Creem 安全开通",
     ctaBusy: "正在创建结账…",
-    footerCopy: "BreakoutScout · 每日 06:00 UTC 自动刷新 · 100% 公域合规分析",
+    footerCopy: "BreakoutScout · YouTube + B站每日 06:00 UTC 自动刷新 · 100% 公域合规分析",
   },
 };
 
-export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
+export function BreakoutScoutApp({
+  youtube,
+  bilibili,
+}: {
+  youtube: CreatorSnapshot;
+  bilibili: CreatorSnapshot;
+}) {
   const [lang, setLang] = useState<Lang>("zh");
   const [isDark, setIsDark] = useState(false);
+  const [source, setSource] = useState<SourceMode>("all");
   const [scope, setScope] = useState<ScopeMode>("top30");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [selectedNiche, setSelectedNiche] = useState<string>("ALL");
   const [selectedFormat, setSelectedFormat] = useState<string>("ALL");
-  const [selectedHook, setSelectedHook] = useState<string>("ALL");
   const [regionMode, setRegionMode] = useState<RegionMode>("all");
   const [sortMode, setSortMode] = useState<SortMode>("outlier");
   const [unsignedOnly, setUnsignedOnly] = useState<boolean>(false);
@@ -242,23 +285,63 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Reset platform-specific sub-filters cleanly when switching Source tab
+  const switchSource = (next: SourceMode) => {
+    setSource(next);
+    setSelectedNiche("ALL");
+    setSelectedFormat("ALL");
+    if (next === "bilibili") setRegionMode("all");
+    trackEvent("source_switched", { source: next });
+  };
+
+  // Combined pool based on active Source tab
+  const sourcePool = useMemo(() => {
+    if (source === "youtube") return youtube.creators;
+    if (source === "bilibili") return bilibili.creators;
+    // "all": merge both platforms sorted by pure Outlier / 粉播比 descending and re-rank cleanly
+    const merged = [...youtube.creators, ...bilibili.creators].sort(
+      (a, b) => b.outlierScore - a.outlierScore || b.breakoutViews - a.breakoutViews
+    );
+    return merged.map((c, idx) => ({ ...c, rank: idx + 1 }));
+  }, [source, youtube.creators, bilibili.creators]);
+
+  const activeNiches = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const c of sourcePool) {
+      const label = lang === "zh" && c.nicheZh ? c.nicheZh : c.niche;
+      counts.set(label, (counts.get(label) || 0) + 1);
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
+      .map(([name]) => name);
+  }, [sourcePool, lang]);
+
+  const activeStats = useMemo(() => {
+    const total = sourcePool.length;
+    const unsigned = sourcePool.filter((c) => c.agencyStatus !== "managed").length;
+    const emails = sourcePool.filter((c) => Boolean(c.publicEmail)).length;
+    const maxOutlier = sourcePool.length > 0 ? Math.max(...sourcePool.map((c) => c.outlierScore)) : 0;
+    return { total, unsigned, emails, maxOutlier };
+  }, [sourcePool]);
+
   const scopedCreators = useMemo(
-    () => (scope === "top30" ? snapshot.creators.slice(0, 30) : snapshot.creators),
-    [snapshot.creators, scope]
+    () => (scope === "top30" ? sourcePool.slice(0, 30) : sourcePool),
+    [sourcePool, scope]
   );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = scopedCreators.filter((c) => {
-      if (selectedNiche !== "ALL" && c.niche !== selectedNiche) return false;
+      const nicheLabel = lang === "zh" && c.nicheZh ? c.nicheZh : c.niche;
+      if (selectedNiche !== "ALL" && nicheLabel !== selectedNiche) return false;
       if (selectedFormat !== "ALL" && c.format !== selectedFormat) return false;
-      if (selectedHook !== "ALL" && c.hookArchetype !== selectedHook) return false;
       if (regionMode === "tier1" && !TIER1_COUNTRIES.has(c.country)) return false;
       if (unsignedOnly && c.agencyStatus === "managed") return false;
       if (emailOnly && !c.publicEmail) return false;
       if (minOutlier > 0 && c.outlierScore < minOutlier) return false;
       if (q) {
-        const hay = `${c.name} ${c.handle} ${c.niche} ${c.breakoutVideo.title} ${c.hookArchetype}`.toLowerCase();
+        const hay = `${c.name} ${c.handle} ${c.niche} ${c.nicheZh || ""} ${c.subNiche || ""} ${c.breakoutVideo.title} ${c.breakoutVideo.titleZh || ""} ${c.hookArchetype}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -268,76 +351,76 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
       if (sortMode === "subs_asc") return a.subscribers - b.subscribers;
       return b.outlierScore - a.outlierScore || b.breakoutViews - a.breakoutViews;
     });
-  }, [scopedCreators, selectedNiche, selectedFormat, selectedHook, regionMode, sortMode, unsignedOnly, emailOnly, minOutlier, query]);
+  }, [scopedCreators, lang, selectedNiche, selectedFormat, regionMode, sortMode, unsignedOnly, emailOnly, minOutlier, query]);
 
   const openDossier = (c: CreatorRecord) => {
     setActiveCreator(c);
     setCopiedPitch(false);
-    trackEvent("dossier_opened", { rank: c.rank, niche: c.niche, outlier: c.outlierScore });
+    trackEvent("dossier_opened", { platform: c.platform, rank: c.rank, outlier: c.outlierScore });
   };
 
   const copyPitch = async (c: CreatorRecord) => {
     try {
-      await navigator.clipboard.writeText(buildPitchEmail(c));
+      await navigator.clipboard.writeText(buildPitchText(c, lang));
       setCopiedPitch(true);
-      trackEvent("pitch_email_copied", { rank: c.rank, niche: c.niche });
+      trackEvent("pitch_email_copied", { platform: c.platform, rank: c.rank });
       setTimeout(() => setCopiedPitch(false), 2000);
     } catch {
-      // ignore clipboard errors
+      // ignore
     }
   };
 
   const downloadTop30Csv = () => {
-    const sample = snapshot.creators.slice(0, 30);
-    trackEvent("sample_csv_downloaded", { count: sample.length });
+    const sample = sourcePool.slice(0, 30);
+    trackEvent("sample_csv_downloaded", { source, count: sample.length });
     const header = [
       "Rank",
+      "Platform",
       "Name",
-      "Handle",
       "Niche",
       "Format",
       "Country",
-      "Subscribers",
-      "MedianViews",
+      "Followers",
       "BreakoutViews",
-      "OutlierScore",
-      "EngagementRate",
+      "OutlierMultiple",
+      "Engagement%",
       "AgencyStatus",
       "PublicEmail",
-      "BreakoutTitle",
+      "TitleZH",
+      "TitleOriginal",
       "ChannelURL",
       "VideoURL",
     ];
     const rows = sample.map((r) => [
       r.rank,
+      r.platform,
       `"${r.name.replace(/"/g, '""')}"`,
-      r.handle,
-      `"${r.niche}"`,
+      `"${r.nicheZh || r.niche}"`,
       r.format,
       r.country,
       r.subscribers,
-      r.medianViews,
       r.breakoutViews,
       `${r.outlierScore}x`,
       `${r.engagementRate}%`,
       r.agencyStatus,
-      r.publicEmail || "",
+      r.emailMasked ? "" : r.publicEmail || "",
+      `"${(r.breakoutVideo.titleZh || r.breakoutVideo.title).replace(/"/g, '""')}"`,
       `"${r.breakoutVideo.title.replace(/"/g, '""')}"`,
       r.channelUrl,
       r.breakoutVideo.url,
     ]);
-    const csv = [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const csv = ["\ufeff" + header.join(","), ...rows.map((r) => r.join(","))].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `breakoutscout_daily_top30_${snapshot.editionDate}.csv`;
+    a.download = `breakoutscout_${source}_top30_${youtube.editionDate}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
 
   const startCheckout = async (plan: "early_pro" | "full_csv_pack") => {
-    trackEvent("checkout_started", { plan, lang });
+    trackEvent("checkout_started", { plan, lang, source });
     setCheckoutBusy(plan);
     try {
       const res = await fetch("/api/checkout", {
@@ -378,12 +461,19 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
     );
   };
 
+  const formatOptions =
+    source === "bilibili"
+      ? ["ALL", "短视频", "中长视频"]
+      : source === "youtube"
+      ? ["ALL", "Shorts", "Long-Form"]
+      : ["ALL", "Shorts", "Long-Form", "短视频", "中长视频"];
+
   return (
     <div className="relative min-h-screen">
-      {/* Warm Editorial Ambient Wash */}
+      {/* Subtle Ambient Wash */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute -left-24 -top-24 h-[26rem] w-[26rem] rounded-full bg-orange-400/10 blur-3xl dark:bg-orange-500/10" />
-        <div className="absolute -right-24 top-8 h-[24rem] w-[24rem] rounded-full bg-emerald-400/10 blur-3xl dark:bg-emerald-500/10" />
+        <div className="absolute -right-24 top-8 h-[24rem] w-[24rem] rounded-full bg-pink-400/10 blur-3xl dark:bg-pink-500/10" />
       </div>
 
       {/* Sticky Header */}
@@ -403,7 +493,7 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
               className="hidden rounded-full border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 sm:inline-flex"
             >
               <span className="mr-1.5 size-1.5 rounded-full bg-emerald-500" />
-              {snapshot.editionDate} · Top {snapshot.totalCreators}
+              {youtube.editionDate} · YT {youtube.totalCreators} + B站 {bilibili.totalCreators}
             </Badge>
           </div>
 
@@ -453,14 +543,14 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
       </header>
 
       <main className="relative z-10 mx-auto max-w-7xl px-4 pb-24 pt-7 sm:px-8">
-        {/* Compact Product-First Masthead */}
+        {/* Masthead */}
         <section className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-0.5 text-xs font-semibold text-orange-700 dark:text-orange-300">
               <Flame className="size-3.5" />
-              {t.dailyPill} · {snapshot.editionDate}
+              {t.dailyPill} · {youtube.editionDate}
             </div>
-            <h1 className="mt-3 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[2.75rem]">
+            <h1 className="mt-3 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[2.7rem]">
               {t.heroTitle}
             </h1>
             <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -468,13 +558,13 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
             </p>
           </div>
 
-          {/* Inline Compact KPI Strip */}
+          {/* Dynamic KPI Strip (updates live with Source tab!) */}
           <div className="grid shrink-0 grid-cols-4 gap-2.5">
             {[
-              { label: t.statTop, val: String(snapshot.totalCreators), cls: "text-foreground" },
-              { label: t.statUnsigned, val: String(snapshot.unsignedCount), cls: "text-emerald-600 dark:text-emerald-400" },
-              { label: t.statEmails, val: String(snapshot.directEmailCount), cls: "text-sky-600 dark:text-sky-400" },
-              { label: t.statMax, val: `${snapshot.maxOutlier}×`, cls: "text-orange-600 dark:text-orange-400" },
+              { label: t.statTop, val: String(activeStats.total), cls: "text-foreground" },
+              { label: t.statUnsigned, val: String(activeStats.unsigned), cls: "text-emerald-600 dark:text-emerald-400" },
+              { label: t.statEmails, val: String(activeStats.emails), cls: "text-sky-600 dark:text-sky-400" },
+              { label: t.statMax, val: `${activeStats.maxOutlier}×`, cls: "text-orange-600 dark:text-orange-400" },
             ].map((k) => (
               <div
                 key={k.label}
@@ -489,143 +579,154 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
           </div>
         </section>
 
-        {/* Daily Winning Hook Formulas Strip (Interactive Filter!) */}
-        {snapshot.hookTrends && snapshot.hookTrends.length > 0 && (
-          <section className="mt-6 rounded-2xl border border-border bg-card/85 p-3.5 shadow-2xs">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-                <Sparkles className="size-3.5 text-orange-500" />
-                {t.trendsLabel}
+        {/* DEDICATED SOURCE / PLATFORM SWITCHER BAR */}
+        <section className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3 shadow-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => switchSource("all")}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
+                source === "all"
+                  ? "bg-foreground text-background shadow-sm"
+                  : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <Globe className="size-3.5" />
+              <span>{t.sourceAll}</span>
+              <span className="rounded-full bg-black/15 px-1.5 py-0.5 font-mono text-[10px] dark:bg-white/15">
+                {youtube.totalCreators + bilibili.totalCreators}
               </span>
-              {snapshot.hookTrends.slice(0, 5).map((ht) => {
-                const active = selectedHook === ht.archetype;
-                return (
-                  <button
-                    key={ht.archetype}
-                    type="button"
-                    onClick={() => setSelectedHook(active ? "ALL" : ht.archetype)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-all ${
-                      active
-                        ? "border-orange-500 bg-orange-500 text-white"
-                        : "border-border bg-background text-foreground hover:border-orange-400/60"
-                    }`}
-                  >
-                    <span>{ht.archetype}</span>
-                    <span className={`font-mono text-[11px] ${active ? "text-orange-100" : "text-orange-600 dark:text-orange-400"}`}>
-                      avg {ht.avgOutlier}×
-                    </span>
-                    <span className="text-[10px] opacity-65">({ht.count})</span>
-                  </button>
-                );
-              })}
-              {selectedHook !== "ALL" && (
-                <button
-                  type="button"
-                  onClick={() => setSelectedHook("ALL")}
-                  className="text-xs font-medium text-muted-foreground underline hover:text-foreground"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-          </section>
-        )}
+            </button>
 
-        {/* Sticky Filter & View Bar (Top 30 / Top 100 + Video Wall / Ranked Table) */}
-        <section className="mt-5 rounded-2xl border border-border bg-card p-3.5 shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Scope Toggle: Daily Top 30 vs All Top 100 */}
-            <div className="flex items-center gap-1.5">
-              <div className="inline-flex rounded-full border border-border bg-muted p-0.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setScope("top30");
-                    trackEvent("view_switched", { scope: "top30" });
-                  }}
-                  className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${
-                    scope === "top30"
-                      ? "bg-foreground text-background shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {t.top30}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setScope("top100");
-                    trackEvent("view_switched", { scope: "top100" });
-                  }}
-                  className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${
-                    scope === "top100"
-                      ? "bg-foreground text-background shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {t.top100} ({snapshot.totalCreators})
-                </button>
-              </div>
+            <button
+              type="button"
+              onClick={() => switchSource("youtube")}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold transition-all ${
+                source === "youtube"
+                  ? "border-red-500/50 bg-red-600 text-white shadow-sm"
+                  : "border-border bg-background text-foreground hover:border-red-400/50"
+              }`}
+            >
+              <Play className="size-3.5 fill-current" />
+              <span>{t.sourceYT}</span>
+              <span
+                className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                  source === "youtube" ? "bg-white/20 text-white" : "bg-red-500/12 text-red-600 dark:text-red-300"
+                }`}
+              >
+                {youtube.totalCreators}
+              </span>
+            </button>
 
-              {/* View Mode: Video Wall vs Table */}
-              <div className="inline-flex rounded-full border border-border bg-muted p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setViewMode("grid")}
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                    viewMode === "grid"
-                      ? "bg-card text-foreground shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  <LayoutGrid className="size-3.5" />
-                  {t.viewWall}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode("table")}
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                    viewMode === "table"
-                      ? "bg-card text-foreground shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  <ListOrdered className="size-3.5" />
-                  {t.viewTable}
-                </button>
-              </div>
+            <button
+              type="button"
+              onClick={() => switchSource("bilibili")}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold transition-all ${
+                source === "bilibili"
+                  ? "border-pink-500/50 bg-[#FB7299] text-white shadow-sm"
+                  : "border-border bg-background text-foreground hover:border-pink-400/60"
+              }`}
+            >
+              <Tv className="size-3.5" />
+              <span>{t.sourceBili}</span>
+              <span
+                className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                  source === "bilibili" ? "bg-white/20 text-white" : "bg-pink-500/12 text-pink-600 dark:text-pink-300"
+                }`}
+              >
+                {bilibili.totalCreators}
+              </span>
+            </button>
+          </div>
+
+          {/* Right side: Scope + View Mode */}
+          <div className="flex items-center gap-2">
+            <div className="inline-flex rounded-full border border-border bg-muted p-0.5">
+              <button
+                type="button"
+                onClick={() => setScope("top30")}
+                className={`rounded-full px-3 py-1 text-xs font-bold ${
+                  scope === "top30"
+                    ? "bg-foreground text-background shadow-2xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {t.top30}
+              </button>
+              <button
+                type="button"
+                onClick={() => setScope("all")}
+                className={`rounded-full px-3 py-1 text-xs font-bold ${
+                  scope === "all"
+                    ? "bg-foreground text-background shadow-2xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {t.topAll} ({sourcePool.length})
+              </button>
             </div>
 
-            {/* Search + Quick Filters */}
-            <div className="flex flex-1 flex-wrap items-center justify-end gap-2">
-              <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
-                <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  id="radar-search"
-                  name="radar-search"
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t.searchPlaceholder}
-                  className="h-8 w-full rounded-full border border-input bg-background pl-8 pr-3 text-xs text-foreground outline-none focus:border-emerald-500"
-                />
-              </div>
+            <div className="inline-flex rounded-full border border-border bg-muted p-0.5">
+              <button
+                type="button"
+                onClick={() => setViewMode("grid")}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                  viewMode === "grid"
+                    ? "bg-card text-foreground shadow-2xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <LayoutGrid className="size-3.5" />
+                <span className="hidden sm:inline">{t.viewWall}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("table")}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                  viewMode === "table"
+                    ? "bg-card text-foreground shadow-2xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <ListOrdered className="size-3.5" />
+                <span className="hidden sm:inline">{t.viewTable}</span>
+              </button>
+            </div>
+          </div>
+        </section>
 
-              {["ALL", "Shorts", "Long-Form"].map((fmt) => (
-                <button
-                  key={fmt}
-                  type="button"
-                  onClick={() => setSelectedFormat(fmt)}
-                  className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                    selectedFormat === fmt
-                      ? "border-foreground bg-foreground text-background"
-                      : "border-border bg-background text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {fmt === "ALL" ? t.allFormats : fmt}
-                </button>
-              ))}
+        {/* SECONDARY FILTER BAR (Adapts dynamically to YouTube vs Bilibili) */}
+        <section className="mt-3 rounded-2xl border border-border bg-card/90 p-3.5 shadow-2xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+              <input
+                id="radar-search"
+                name="radar-search"
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t.searchPlaceholder}
+                className="h-8 w-full rounded-full border border-input bg-background pl-8 pr-3 text-xs text-foreground outline-none focus:border-emerald-500"
+              />
+            </div>
 
+            {formatOptions.map((fmt) => (
+              <button
+                key={fmt}
+                type="button"
+                onClick={() => setSelectedFormat(fmt)}
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                  selectedFormat === fmt
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border bg-background text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {fmt === "ALL" ? t.allFormats : fmt}
+              </button>
+            ))}
+
+            {source !== "bilibili" && (
               <button
                 type="button"
                 onClick={() => setRegionMode((r) => (r === "all" ? "tier1" : "all"))}
@@ -637,61 +738,61 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
               >
                 {regionMode === "tier1" ? t.regionTier1 : t.regionAll}
               </button>
+            )}
 
-              <select
-                aria-label="Sort creators"
-                value={sortMode}
-                onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="h-7 rounded-full border border-border bg-background px-2.5 text-[11px] font-semibold text-foreground outline-none focus:border-emerald-500"
-              >
-                <option value="outlier">{t.sortOutlier}</option>
-                <option value="views">{t.sortViews}</option>
-                <option value="subs_asc">{t.sortSubs}</option>
-              </select>
+            <select
+              aria-label="Sort creators"
+              value={sortMode}
+              onChange={(e) => setSortMode(e.target.value as SortMode)}
+              className="h-7 rounded-full border border-border bg-background px-2.5 text-[11px] font-semibold text-foreground outline-none focus:border-emerald-500"
+            >
+              <option value="outlier">{t.sortOutlier}</option>
+              <option value="views">{t.sortViews}</option>
+              <option value="subs_asc">{t.sortSubs}</option>
+            </select>
 
+            <button
+              type="button"
+              onClick={() => setUnsignedOnly((v) => !v)}
+              className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                unsignedOnly
+                  ? "border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                  : "border-border bg-background text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {t.unsignedOnly}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setEmailOnly((v) => !v)}
+              className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                emailOnly
+                  ? "border-sky-500 bg-sky-500/15 text-sky-700 dark:text-sky-300"
+                  : "border-border bg-background text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {t.emailOnly}
+            </button>
+
+            {[0, 5, 10, 30].map((m) => (
               <button
+                key={m}
                 type="button"
-                onClick={() => setUnsignedOnly((v) => !v)}
-                className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                  unsignedOnly
-                    ? "border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                onClick={() => setMinOutlier(m)}
+                className={`rounded-full border px-2 py-1 font-mono text-[11px] font-semibold ${
+                  minOutlier === m
+                    ? "border-orange-500 bg-orange-500/15 text-orange-700 dark:text-orange-300"
                     : "border-border bg-background text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {t.unsignedOnly}
+                {m === 0 ? "Any×" : `${m}×+`}
               </button>
-
-              <button
-                type="button"
-                onClick={() => setEmailOnly((v) => !v)}
-                className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                  emailOnly
-                    ? "border-sky-500 bg-sky-500/15 text-sky-700 dark:text-sky-300"
-                    : "border-border bg-background text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {t.emailOnly}
-              </button>
-
-              {[0, 3, 5, 10].map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setMinOutlier(m)}
-                  className={`rounded-full border px-2 py-1 font-mono text-[11px] font-semibold ${
-                    minOutlier === m
-                      ? "border-orange-500 bg-orange-500/15 text-orange-700 dark:text-orange-300"
-                      : "border-border bg-background text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {m === 0 ? "Any×" : `${m}×+`}
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
 
-          {/* 8 Niche Pills Row */}
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-border pt-3">
+          {/* Adaptive Niche Pills */}
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-border pt-2.5">
             <button
               type="button"
               onClick={() => setSelectedNiche("ALL")}
@@ -703,14 +804,11 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
             >
               {t.allNiches}
             </button>
-            {snapshot.niches.map((niche) => (
+            {activeNiches.map((niche) => (
               <button
                 key={niche}
                 type="button"
-                onClick={() => {
-                  setSelectedNiche(niche);
-                  trackEvent("niche_filtered", { niche });
-                }}
+                onClick={() => setSelectedNiche(niche)}
                 className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
                   selectedNiche === niche
                     ? "bg-foreground text-background"
@@ -720,18 +818,28 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                 {niche}
               </button>
             ))}
-            <span className="ml-auto hidden text-[11px] text-muted-foreground lg:inline">
-              {t.clickInspect} · Showing <strong>{filtered.length}</strong>
+            <span className="ml-auto text-[11px] text-muted-foreground">
+              Showing <strong>{filtered.length}</strong>
             </span>
           </div>
         </section>
 
-        {/* MAIN VISUAL VIDEO WALL (DEFAULT) OR RANKED TABLE */}
+        {/* VIDEO WALL (DEFAULT) OR RANKED TABLE */}
         {viewMode === "grid" ? (
           <section className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((c) => {
+              const isBili = c.platform === "Bilibili";
               const hist = c.recentHistory?.slice(-8) ?? [];
               const maxV = Math.max(...hist.map((h) => h.views), 1);
+              const primaryTitle =
+                lang === "zh" && c.breakoutVideo.titleZh
+                  ? c.breakoutVideo.titleZh
+                  : c.breakoutVideo.title;
+              const showEnSubtitle =
+                lang === "zh" &&
+                !isBili &&
+                c.breakoutVideo.titleZh &&
+                c.breakoutVideo.titleZh !== c.breakoutVideo.title;
 
               return (
                 <article
@@ -739,21 +847,22 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                   onClick={() => openDossier(c)}
                   className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-lg"
                 >
-                  {/* Video Cover Thumbnail */}
                   <div>
+                    {/* Cover Thumbnail */}
                     <div className="relative aspect-video overflow-hidden bg-slate-900">
                       {c.breakoutVideo.thumbnail && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           src={c.breakoutVideo.thumbnail}
-                          alt={c.breakoutVideo.title}
+                          alt={primaryTitle}
                           loading="lazy"
+                          referrerPolicy="no-referrer"
                           className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
                         />
                       )}
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
 
-                      {/* Rank + Format Pill */}
+                      {/* Top-Left: Rank + Source Badge */}
                       <div className="absolute left-3 top-3 flex items-center gap-1.5">
                         <span
                           className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-extrabold shadow ${
@@ -766,32 +875,47 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                         >
                           #{c.rank}
                         </span>
-                        <span className="rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white/90 backdrop-blur-md">
-                          {c.format}
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white shadow backdrop-blur-md ${
+                            isBili ? "bg-[#FB7299]/90" : "bg-red-600/90"
+                          }`}
+                        >
+                          {isBili ? "B站" : "YT"} · {isBili ? c.subNiche || c.format : c.format}
                         </span>
                       </div>
 
-                      {/* Outlier Flame Badge */}
+                      {/* Top-Right: Outlier / 粉播比 Flame Badge */}
                       <span
                         className={`absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-xs font-extrabold text-white shadow-md ${
-                          c.outlierScore >= 10 ? "bg-orange-600" : "bg-amber-600"
+                          c.outlierScore >= 20 ? "bg-orange-600" : "bg-amber-600"
                         }`}
                       >
                         <Flame className="size-3" />
                         {c.outlierScore}×
                       </span>
 
-                      {/* Bottom overlay stats on thumbnail */}
-                      <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-white">
+                      {/* Bottom Cover Overlay */}
+                      <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between font-mono text-[11px] text-white">
                         <span className="font-bold">
-                          {fmtNum(c.breakoutViews)} views
+                          {isBili ? `${fmtNumZh(c.breakoutViews)} 播放` : `${fmtNum(c.breakoutViews)} views`}
                           <span className="ml-1 font-normal text-white/75">
-                            (med {fmtNum(c.medianViews)})
+                            {isBili
+                              ? `(${fmtNumZh(c.subscribers)} 粉)`
+                              : `(med ${fmtNum(c.medianViews)})`}
                           </span>
                         </span>
                         <span className="inline-flex items-center gap-1 rounded bg-black/55 px-1.5 py-0.5 text-[10px]">
-                          <BarChart3 className="size-3 text-orange-300" />
-                          12-vid chart
+                          {isBili ? (
+                            <>
+                              <Coins className="size-3 text-pink-300" />
+                              {fmtNumZh(c.biliStats?.coins || 0)} 投币
+                            </>
+                          ) : (
+                            <>
+                              <BarChart3 className="size-3 text-orange-300" />
+                              12-vid
+                            </>
+                          )}
                         </span>
                       </div>
                     </div>
@@ -807,6 +931,7 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                               alt={c.name}
                               width={28}
                               height={28}
+                              referrerPolicy="no-referrer"
                               className="size-7 shrink-0 rounded-full border border-border object-cover"
                             />
                           )}
@@ -815,7 +940,8 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                               {c.name}
                             </div>
                             <div className="font-mono text-[10px] text-muted-foreground">
-                              {fmtNum(c.subscribers)} subs · {c.niche} · {c.country}
+                              {isBili ? `${fmtNumZh(c.subscribers)} 粉` : `${fmtNum(c.subscribers)} subs`} ·{" "}
+                              {lang === "zh" && c.nicheZh ? c.nicheZh : c.niche} · {c.country}
                             </div>
                           </div>
                         </div>
@@ -823,21 +949,40 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                       </div>
 
                       <h3 className="mt-3 line-clamp-2 text-sm font-bold leading-snug text-foreground group-hover:text-emerald-700 dark:group-hover:text-emerald-300">
-                        {c.breakoutVideo.title}
+                        {primaryTitle}
                       </h3>
+                      {showEnSubtitle && (
+                        <p className="mt-1 line-clamp-1 text-[11px] text-muted-foreground/80">
+                          {c.breakoutVideo.title}
+                        </p>
+                      )}
 
-                      {/* Inline Mini Sparkline of Last 8 Uploads */}
-                      {hist.length > 0 && (
+                      {/* Platform-Specific Micro-Visual Strip */}
+                      {isBili && c.biliStats ? (
+                        <div className="mt-3 flex items-center justify-between rounded-xl border border-pink-500/20 bg-pink-500/[0.05] px-3 py-2 font-mono text-[11px]">
+                          <span className="inline-flex items-center gap-1 text-pink-700 dark:text-pink-300">
+                            <Heart className="size-3" />
+                            {fmtNumZh(c.biliStats.likes)}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
+                            <Coins className="size-3" />
+                            {fmtNumZh(c.biliStats.coins)}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-sky-700 dark:text-sky-300">
+                            <Star className="size-3" />
+                            {fmtNumZh(c.biliStats.favorites)}
+                          </span>
+                          <span className="rounded bg-background px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                            {c.hookArchetype}
+                          </span>
+                        </div>
+                      ) : hist.length > 0 ? (
                         <div className="mt-3 flex items-end gap-1 rounded-xl border border-border/70 bg-muted/35 px-2.5 py-2">
                           <div className="flex h-8 flex-1 items-end gap-1">
                             {hist.map((pt) => {
                               const pct = Math.max(12, Math.round((pt.views / maxV) * 100));
                               return (
-                                <div
-                                  key={pt.id}
-                                  className="flex h-full flex-1 items-end"
-                                  title={`${pt.title} (${fmtNum(pt.views)})`}
-                                >
+                                <div key={pt.id} className="flex h-full flex-1 items-end">
                                   <div
                                     className={`w-full rounded-t-xs ${
                                       pt.isBreakout
@@ -851,10 +996,10 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                             })}
                           </div>
                           <span className="ml-2 shrink-0 rounded bg-background px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
-                            {c.hookArchetype}
+                            {lang === "zh" && c.hookArchetypeZh ? c.hookArchetypeZh : c.hookArchetype}
                           </span>
                         </div>
-                      )}
+                      ) : null}
                     </div>
                   </div>
 
@@ -867,7 +1012,8 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                       </span>
                     ) : (
                       <span className="text-muted-foreground">
-                        {c.engagementRate}% eng · {c.breakoutVideo.publishedAt}
+                        {lang === "zh" ? `互动率 ${c.engagementRate}%` : `${c.engagementRate}% eng`} ·{" "}
+                        {c.breakoutVideo.publishedAt}
                       </span>
                     )}
                     <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-foreground">
@@ -880,105 +1026,111 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
             })}
           </section>
         ) : (
-          /* RANKED TABLE VIEW (#1 - #100) */
+          /* RANKED TABLE VIEW */
           <section className="mt-6 overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[920px] text-left text-sm">
+              <table className="w-full min-w-[960px] text-left text-sm">
                 <thead className="border-b border-border bg-muted/50 text-[11px] font-semibold uppercase text-muted-foreground">
                   <tr>
                     <th className="px-4 py-3">#</th>
+                    <th className="px-4 py-3">Source</th>
                     <th className="px-4 py-3">Creator</th>
-                    <th className="px-4 py-3">Subs</th>
-                    <th className="px-4 py-3">Outlier</th>
-                    <th className="px-4 py-3">Breakout Video</th>
+                    <th className="px-4 py-3">Followers</th>
+                    <th className="px-4 py-3">Multiple</th>
+                    <th className="px-4 py-3">Breakout Title</th>
                     <th className="px-4 py-3">Signal</th>
-                    <th className="px-4 py-3">Email</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
-                  {filtered.map((c) => (
-                    <tr
-                      key={c.id}
-                      onClick={() => openDossier(c)}
-                      className="cursor-pointer transition-colors hover:bg-muted/35"
-                    >
-                      <td className="px-4 py-3 font-mono text-xs font-bold text-muted-foreground">
-                        #{c.rank}
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-2.5">
-                          {c.avatar && (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={c.avatar}
-                              alt={c.name}
-                              width={32}
-                              height={32}
-                              className="size-8 rounded-full border border-border object-cover"
-                            />
-                          )}
-                          <div>
-                            <div className="font-semibold text-foreground">{c.name}</div>
-                            <div className="text-[11px] text-muted-foreground">
-                              {c.niche} · {c.format} · {c.country}
+                  {filtered.map((c) => {
+                    const isBili = c.platform === "Bilibili";
+                    const title =
+                      lang === "zh" && c.breakoutVideo.titleZh
+                        ? c.breakoutVideo.titleZh
+                        : c.breakoutVideo.title;
+                    return (
+                      <tr
+                        key={c.id}
+                        onClick={() => openDossier(c)}
+                        className="cursor-pointer transition-colors hover:bg-muted/35"
+                      >
+                        <td className="px-4 py-3 font-mono text-xs font-bold text-muted-foreground">
+                          #{c.rank}
+                        </td>
+                        <td className="px-4 py-3">
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold text-white ${
+                              isBili ? "bg-[#FB7299]" : "bg-red-600"
+                            }`}
+                          >
+                            {isBili ? "B站" : "YouTube"}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="flex items-center gap-2.5">
+                            {c.avatar && (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={c.avatar}
+                                alt={c.name}
+                                width={30}
+                                height={30}
+                                referrerPolicy="no-referrer"
+                                className="size-7 rounded-full border border-border object-cover"
+                              />
+                            )}
+                            <div>
+                              <div className="font-semibold text-foreground">{c.name}</div>
+                              <div className="text-[11px] text-muted-foreground">
+                                {lang === "zh" && c.nicheZh ? c.nicheZh : c.niche} · {c.country}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 font-mono text-xs tabular-nums">
-                        <div className="font-bold">{fmtNum(c.subscribers)}</div>
-                        <div className="text-[10px] text-muted-foreground">
-                          med {fmtNum(c.medianViews)}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-orange-500/15 px-2.5 py-0.5 font-mono text-xs font-extrabold text-orange-700 dark:text-orange-300">
-                          <Flame className="size-3" />
-                          {c.outlierScore}×
-                        </span>
-                      </td>
-                      <td className="max-w-[320px] px-4 py-3">
-                        <div className="line-clamp-1 font-medium text-foreground">
-                          {c.breakoutVideo.title}
-                        </div>
-                        <div className="text-[11px] text-muted-foreground">
-                          {fmtNum(c.breakoutViews)} views · {c.hookArchetype}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3">{renderStatusPill(c.agencyStatus)}</td>
-                      <td className="px-4 py-3 font-mono text-xs text-emerald-700 dark:text-emerald-300">
-                        {c.publicEmail || "—"}
-                      </td>
-                    </tr>
-                  ))}
+                        </td>
+                        <td className="px-4 py-3 font-mono text-xs tabular-nums">
+                          {isBili ? fmtNumZh(c.subscribers) : fmtNum(c.subscribers)}
+                        </td>
+                        <td className="px-4 py-3">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-orange-500/15 px-2.5 py-0.5 font-mono text-xs font-extrabold text-orange-700 dark:text-orange-300">
+                            <Flame className="size-3" />
+                            {c.outlierScore}×
+                          </span>
+                        </td>
+                        <td className="max-w-[340px] px-4 py-3">
+                          <div className="line-clamp-1 font-medium text-foreground">{title}</div>
+                          <div className="text-[11px] text-muted-foreground">
+                            {isBili ? `${fmtNumZh(c.breakoutViews)} 播放` : `${fmtNum(c.breakoutViews)} views`}
+                          </div>
+                        </td>
+                        <td className="px-4 py-3">{renderStatusPill(c.agencyStatus)}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
           </section>
         )}
 
-        {/* Quick Expand Button when viewing Top 30 */}
-        {scope === "top30" && snapshot.totalCreators > 30 && (
+        {/* Expand Button when in Top 30 */}
+        {scope === "top30" && sourcePool.length > 30 && (
           <div className="mt-8 text-center">
             <Button
               type="button"
               size="lg"
               variant="outline"
               className="rounded-full px-8 font-bold"
-              onClick={() => {
-                setScope("top100");
-                trackEvent("view_switched", { scope: "top100_from_footer" });
-              }}
+              onClick={() => setScope("all")}
             >
               {lang === "zh"
-                ? `展开全部今日 Top ${snapshot.totalCreators}（免费）`
-                : `Show All Today's Top ${snapshot.totalCreators} (Free)`}
+                ? `展开当前平台全部 ${sourcePool.length} 位黑马（免费）`
+                : `Show All ${sourcePool.length} Rising Creators (Free)`}
               <ArrowRight data-icon="inline-end" />
             </Button>
           </div>
         )}
 
-        {/* Honest Low-Friction Early-Bird Pricing */}
+        {/* Early-Bird Pricing */}
         <section id="pricing" className="mt-20 scroll-mt-24 border-t border-border pt-14">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-600 dark:text-emerald-400">
@@ -990,7 +1142,6 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {/* Free */}
             <Card className="flex flex-col justify-between border-border bg-card">
               <CardHeader>
                 <CardTitle className="text-base">{t.freeName}</CardTitle>
@@ -1023,7 +1174,6 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
               </CardFooter>
             </Card>
 
-            {/* Early Bird Pro $9/mo */}
             <Card className="flex flex-col justify-between border-emerald-500/45 bg-gradient-to-b from-emerald-50/75 to-white shadow-lg shadow-emerald-500/10 dark:from-emerald-950/35 dark:to-[#101522]">
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
@@ -1062,7 +1212,6 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
               </CardFooter>
             </Card>
 
-            {/* One-Time $19 CSV Pack */}
             <Card className="flex flex-col justify-between border-border bg-card">
               <CardHeader>
                 <CardTitle className="text-base">{t.packName}</CardTitle>
@@ -1099,7 +1248,7 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
         </section>
       </main>
 
-      {/* SLIDE-OVER CREATOR DOSSIER DRAWER (12-Video Chart + Tailored Pitch Generator) */}
+      {/* SLIDE-OVER DOSSIER DRAWER */}
       {activeCreator && (
         <div
           className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs"
@@ -1109,7 +1258,6 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
             className="relative flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-border bg-card p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header */}
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 {activeCreator.avatar && (
@@ -1117,20 +1265,29 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                   <img
                     src={activeCreator.avatar}
                     alt={activeCreator.name}
+                    referrerPolicy="no-referrer"
                     className="size-12 rounded-full border border-border object-cover"
                   />
                 )}
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-foreground px-2 py-0.5 font-mono text-xs font-bold text-background">
-                      #{activeCreator.rank}
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold text-white ${
+                        activeCreator.platform === "Bilibili" ? "bg-[#FB7299]" : "bg-red-600"
+                      }`}
+                    >
+                      {activeCreator.platform === "Bilibili" ? "Bilibili" : "YouTube"} #{activeCreator.rank}
                     </span>
                     <h2 className="text-lg font-extrabold text-foreground">
                       {activeCreator.name}
                     </h2>
                   </div>
                   <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                    <span>{activeCreator.niche}</span>
+                    <span>
+                      {lang === "zh" && activeCreator.nicheZh
+                        ? activeCreator.nicheZh
+                        : activeCreator.niche}
+                    </span>
                     <span>·</span>
                     <span>{activeCreator.country}</span>
                     {renderStatusPill(activeCreator.agencyStatus)}
@@ -1148,7 +1305,7 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
               </button>
             </div>
 
-            {/* Breakout Video Preview Card */}
+            {/* Cover Preview */}
             <a
               href={activeCreator.breakoutVideo.url}
               target="_blank"
@@ -1159,6 +1316,7 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
               <img
                 src={activeCreator.breakoutVideo.thumbnail}
                 alt={activeCreator.breakoutVideo.title}
+                referrerPolicy="no-referrer"
                 className="aspect-video w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-black/25">
@@ -1168,84 +1326,122 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
               </div>
               <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-orange-600 px-3 py-1 font-mono text-xs font-extrabold text-white">
                 <Flame className="size-3.5" />
-                {activeCreator.outlierScore}× Outlier
+                {activeCreator.outlierScore}× {activeCreator.platform === "Bilibili" ? "粉播比" : "Outlier"}
               </span>
             </a>
 
             <h3 className="mt-3 text-base font-bold text-foreground">
-              {activeCreator.breakoutVideo.title}
+              {lang === "zh" && activeCreator.breakoutVideo.titleZh
+                ? activeCreator.breakoutVideo.titleZh
+                : activeCreator.breakoutVideo.title}
             </h3>
+            {lang === "zh" &&
+              activeCreator.platform === "YouTube" &&
+              activeCreator.breakoutVideo.titleZh && (
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  原题：{activeCreator.breakoutVideo.title}
+                </p>
+              )}
 
-            {/* 4 Key Metrics */}
-            <div className="mt-4 grid grid-cols-4 gap-2 text-center">
-              {[
-                { label: "Subs", val: fmtNum(activeCreator.subscribers) },
-                { label: "Median", val: fmtNum(activeCreator.medianViews) },
-                { label: "Breakout", val: fmtNum(activeCreator.breakoutViews) },
-                { label: "Eng %", val: `${activeCreator.engagementRate}%` },
-              ].map((m) => (
-                <div key={m.label} className="rounded-xl border border-border bg-muted/40 p-2.5">
-                  <div className="font-mono text-sm font-extrabold text-foreground tabular-nums">
-                    {m.val}
-                  </div>
-                  <div className="text-[10px] text-muted-foreground">{m.label}</div>
+            {/* Platform-Specific Metrics Panel */}
+            {activeCreator.platform === "Bilibili" && activeCreator.biliStats ? (
+              <div className="mt-4 rounded-2xl border border-pink-500/25 bg-pink-500/[0.05] p-4">
+                <div className="text-xs font-bold text-pink-700 dark:text-pink-300">
+                  {t.drawerBiliTitle}
                 </div>
-              ))}
-            </div>
-
-            {/* 12-Video Views Bar Chart */}
-            {activeCreator.recentHistory && activeCreator.recentHistory.length > 0 && (
-              <div className="mt-5 rounded-2xl border border-border bg-muted/30 p-4">
-                <div className="flex items-center justify-between text-xs font-semibold text-foreground">
-                  <span>{t.drawerChartTitle}</span>
-                  <span className="font-mono text-[11px] text-muted-foreground">
-                    med {fmtNum(activeCreator.medianViews)}
-                  </span>
-                </div>
-                <div className="mt-4 flex h-32 items-end gap-1.5">
-                  {(() => {
-                    const maxV = Math.max(
-                      ...activeCreator.recentHistory.map((h) => h.views),
-                      1
-                    );
-                    return activeCreator.recentHistory.map((pt) => {
-                      const pct = Math.max(8, Math.round((pt.views / maxV) * 100));
-                      return (
-                        <div
-                          key={pt.id}
-                          className="group/bar relative flex h-full flex-1 flex-col items-center justify-end gap-1"
-                          title={`${pt.title} — ${fmtNum(pt.views)} views (${pt.publishedAt})`}
-                        >
-                          <div
-                            className={`w-full rounded-t-md transition-opacity ${
-                              pt.isBreakout
-                                ? "bg-gradient-to-t from-orange-600 to-amber-400 shadow-[0_0_16px_rgba(234,88,12,0.45)]"
-                                : "bg-slate-400/50 hover:bg-slate-500/75 dark:bg-slate-600/70"
-                            }`}
-                            style={{ height: `${pct}%` }}
-                          />
-                          <span className="font-mono text-[9px] text-muted-foreground">
-                            {fmtNum(pt.views)}
-                          </span>
-                        </div>
-                      );
-                    });
-                  })()}
+                <div className="mt-3 grid grid-cols-4 gap-2 text-center">
+                  {[
+                    { label: "粉丝数", val: fmtNumZh(activeCreator.subscribers) },
+                    { label: "播放量", val: fmtNumZh(activeCreator.breakoutViews) },
+                    { label: "投币数", val: fmtNumZh(activeCreator.biliStats.coins) },
+                    { label: "收藏数", val: fmtNumZh(activeCreator.biliStats.favorites) },
+                  ].map((m) => (
+                    <div key={m.label} className="rounded-xl border border-border bg-card p-2.5">
+                      <div className="font-mono text-sm font-extrabold text-foreground">
+                        {m.val}
+                      </div>
+                      <div className="text-[10px] text-muted-foreground">{m.label}</div>
+                    </div>
+                  ))}
                 </div>
               </div>
+            ) : (
+              <>
+                <div className="mt-4 grid grid-cols-4 gap-2 text-center">
+                  {[
+                    { label: "Subs", val: fmtNum(activeCreator.subscribers) },
+                    { label: "Median", val: fmtNum(activeCreator.medianViews) },
+                    { label: "Breakout", val: fmtNum(activeCreator.breakoutViews) },
+                    { label: "Eng %", val: `${activeCreator.engagementRate}%` },
+                  ].map((m) => (
+                    <div key={m.label} className="rounded-xl border border-border bg-muted/40 p-2.5">
+                      <div className="font-mono text-sm font-extrabold text-foreground tabular-nums">
+                        {m.val}
+                      </div>
+                      <div className="text-[10px] text-muted-foreground">{m.label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {activeCreator.recentHistory && activeCreator.recentHistory.length > 0 && (
+                  <div className="mt-4 rounded-2xl border border-border bg-muted/30 p-4">
+                    <div className="flex items-center justify-between text-xs font-semibold text-foreground">
+                      <span>{t.drawerChartTitle}</span>
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        med {fmtNum(activeCreator.medianViews)}
+                      </span>
+                    </div>
+                    <div className="mt-4 flex h-28 items-end gap-1.5">
+                      {(() => {
+                        const maxV = Math.max(
+                          ...activeCreator.recentHistory.map((h) => h.views),
+                          1
+                        );
+                        return activeCreator.recentHistory.map((pt) => {
+                          const pct = Math.max(8, Math.round((pt.views / maxV) * 100));
+                          return (
+                            <div
+                              key={pt.id}
+                              className="flex h-full flex-1 flex-col items-center justify-end gap-1"
+                              title={`${pt.title} — ${fmtNum(pt.views)} views`}
+                            >
+                              <div
+                                className={`w-full rounded-t-md ${
+                                  pt.isBreakout
+                                    ? "bg-gradient-to-t from-orange-600 to-amber-400"
+                                    : "bg-slate-400/50 dark:bg-slate-600/70"
+                                }`}
+                                style={{ height: `${pct}%` }}
+                              />
+                              <span className="font-mono text-[9px] text-muted-foreground">
+                                {fmtNum(pt.views)}
+                              </span>
+                            </div>
+                          );
+                        });
+                      })()}
+                    </div>
+                  </div>
+                )}
+              </>
             )}
 
             {/* Hook Teardown */}
             <div className="mt-4 rounded-2xl border border-orange-500/25 bg-orange-500/[0.06] p-4">
               <div className="text-xs font-bold text-orange-700 dark:text-orange-300">
-                {t.drawerHookTitle} · {activeCreator.hookArchetype}
+                {t.drawerHookTitle} ·{" "}
+                {lang === "zh" && activeCreator.hookArchetypeZh
+                  ? activeCreator.hookArchetypeZh
+                  : activeCreator.hookArchetype}
               </div>
               <p className="mt-1 text-xs leading-relaxed text-foreground/85">
-                {activeCreator.hookInsight}
+                {lang === "zh" && activeCreator.hookInsightZh
+                  ? activeCreator.hookInsightZh
+                  : activeCreator.hookInsight}
               </p>
             </div>
 
-            {/* Direct Email + Action Links */}
+            {/* Links */}
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <a
                 href={activeCreator.breakoutVideo.url}
@@ -1285,7 +1481,7 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
               ) : null}
             </div>
 
-            {/* 1-Click Tailored Pitch Email Box */}
+            {/* 1-Click Pitch */}
             <div className="mt-5 rounded-2xl border border-border bg-muted/35 p-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-foreground">{t.drawerPitchTitle}</span>
@@ -1296,12 +1492,16 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                   className="h-7 rounded-full text-xs font-semibold"
                   onClick={() => copyPitch(activeCreator)}
                 >
-                  {copiedPitch ? <Check className="mr-1 size-3.5 text-emerald-500" /> : <Copy className="mr-1 size-3.5" />}
+                  {copiedPitch ? (
+                    <Check className="mr-1 size-3.5 text-emerald-500" />
+                  ) : (
+                    <Copy className="mr-1 size-3.5" />
+                  )}
                   {copiedPitch ? t.copied : t.copyPitch}
                 </Button>
               </div>
               <pre className="mt-2.5 whitespace-pre-wrap rounded-xl border border-border bg-background p-3 font-sans text-xs leading-relaxed text-muted-foreground">
-                {buildPitchEmail(activeCreator)}
+                {buildPitchText(activeCreator, lang)}
               </pre>
             </div>
           </aside>

@@ -1,4 +1,4 @@
-name: Daily Top 100 Creator Radar
+name: Daily Multi-Platform Creator Radar
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 jobs:
-  refresh-daily-top-100:
+  refresh-daily-radar:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -31,18 +31,22 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python3 scripts/scout_youtube.py
 
+      - name: Run Bilibili Dark-Horse Scout Pipeline (best-effort)
+        continue-on-error: true
+        run: python3 scripts/scout_bilibili.py
+
       - name: Validate snapshot quality gate
         run: node --test tests/*.test.mjs
 
-      - name: Commit & push updated Daily Top 100 snapshot
+      - name: Commit & push updated daily snapshots
         run: |
           git config user.name "breakoutscout-bot"
           git config user.email "bot@breakoutscout.local"
-          git add data/creators_snapshot.json data/creators_snapshot.csv data/pipeline_metrics.json data/history/
+          git add data/creators_snapshot.json data/creators_snapshot.csv data/bilibili_snapshot.json data/pipeline_metrics.json data/history/
           if git diff --cached --quiet; then
             echo "No snapshot changes to commit."
             exit 0
           fi
           DATE=$(date -u +%Y-%m-%d)
-          git commit -m "chore(data): daily Top 100 creator radar refresh (${DATE})"
+          git commit -m "chore(data): daily YouTube + Bilibili creator radar refresh (${DATE})"
           git push

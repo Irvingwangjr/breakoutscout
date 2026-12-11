@@ -3,6 +3,7 @@ export type AgencyStatus = "unsigned_direct" | "likely_unsigned" | "managed";
 export interface BreakoutVideo {
   id: string;
   title: string;
+  titleZh?: string;
   url: string;
   thumbnail: string;
   publishedAt: string;
@@ -29,6 +30,13 @@ export interface HookTrend {
   maxOutlier: number;
 }
 
+export interface BiliStats {
+  coins: number;
+  favorites: number;
+  likes: number;
+  replies: number;
+}
+
 export interface CreatorRecord {
   rank: number;
   id: string;
@@ -37,15 +45,18 @@ export interface CreatorRecord {
   channelUrl: string;
   avatar: string;
   niche: string;
+  nicheZh?: string;
+  subNiche?: string;
   country: string;
-  platform: string;
-  format: "Shorts" | "Long-Form";
+  platform: "YouTube" | "Bilibili";
+  format: string;
   subscribers: number;
   medianViews: number;
   breakoutViews: number;
   outlierScore: number;
   viewsToSubs: number;
   engagementRate: number;
+  biliStats?: BiliStats;
   agencyStatus: AgencyStatus;
   publicEmail: string | null;
   emailMasked?: boolean;
@@ -55,21 +66,23 @@ export interface CreatorRecord {
   breakoutVideo: BreakoutVideo;
   recentHistory: RecentVideoPoint[];
   hookArchetype: string;
+  hookArchetypeZh?: string;
   hookInsight: string;
+  hookInsightZh?: string;
 }
 
 export interface CreatorSnapshot {
   editionDate: string;
   generatedAt: string;
   source: string;
-  quotaUsed: number;
+  quotaUsed?: number;
   durationSec?: number;
   totalCreators: number;
   unsignedCount: number;
   directEmailCount: number;
-  shortsCount: number;
+  shortsCount?: number;
   maxOutlier: number;
   niches: string[];
-  hookTrends: HookTrend[];
+  hookTrends?: HookTrend[];
   creators: CreatorRecord[];
 }
