@@ -225,9 +225,11 @@ const COPY = {
 export function BreakoutScoutApp({
   youtube,
   bilibili,
+  slugMap = {},
 }: {
   youtube: CreatorSnapshot;
   bilibili: CreatorSnapshot;
+  slugMap?: Record<string, string>;
 }) {
   const [lang, setLang] = useState<Lang>("en");
   const [isDark, setIsDark] = useState(false);
@@ -1139,10 +1141,21 @@ export function BreakoutScoutApp({
                         {c.breakoutVideo.publishedAt}
                       </span>
                     )}
-                    <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-foreground">
-                      {lang === "zh" ? "看档案" : "Dossier"}
-                      <ArrowUpRight className="size-3.5" />
-                    </span>
+                    {!isBili && slugMap[c.id] ? (
+                      <a
+                        href={`/creator/${slugMap[c.id]}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-foreground hover:underline"
+                      >
+                        {lang === "zh" ? "看档案" : "Profile"}
+                        <ArrowUpRight className="size-3.5" />
+                      </a>
+                    ) : (
+                      <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-foreground">
+                        {lang === "zh" ? "看档案" : "Dossier"}
+                        <ArrowUpRight className="size-3.5" />
+                      </span>
+                    )}
                   </div>
                 </article>
               );
@@ -1599,19 +1612,56 @@ export function BreakoutScoutApp({
         </div>
       )}
 
-      <footer className="relative z-10 border-t border-border py-8">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-muted-foreground sm:px-8">
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="size-3.5 text-emerald-500" />
-            {t.footerCopy}
-          </span>
-          <div className="flex items-center gap-5">
-            <a href="/llms.txt" target="_blank" rel="noreferrer" className="font-mono hover:text-foreground">
-              llms.txt
+      <footer className="relative z-10 border-t border-border py-10">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border/70 pb-5 text-xs text-muted-foreground">
+            <span className="font-bold text-foreground">
+              {lang === "zh" ? "SEO 榜单 & 免费工具：" : "Free Directories & Tools:"}
+            </span>
+            <a
+              href="/tools/youtube-outlier-calculator"
+              className="font-semibold text-emerald-700 hover:underline dark:text-emerald-300"
+            >
+              YouTube Outlier Calculator
             </a>
-            <a href="/api/health" target="_blank" rel="noreferrer" className="font-mono hover:text-foreground">
-              /api/health
+            <a href="/niches/ai-tech-tools" className="hover:text-foreground hover:underline">
+              AI &amp; Tech Creators
             </a>
+            <a href="/niches/beauty-skincare" className="hover:text-foreground hover:underline">
+              Beauty &amp; Skincare
+            </a>
+            <a href="/niches/food-cooking" className="hover:text-foreground hover:underline">
+              Food &amp; Cooking
+            </a>
+            <a href="/niches/fitness-running" className="hover:text-foreground hover:underline">
+              Fitness &amp; Running
+            </a>
+            <a href="/niches/fashion-try-on" className="hover:text-foreground hover:underline">
+              Fashion &amp; Try-On
+            </a>
+            <a href="/niches/home-desk-setup" className="hover:text-foreground hover:underline">
+              Home &amp; Desk Setup
+            </a>
+            <a href="/niches/personal-finance" className="hover:text-foreground hover:underline">
+              Personal Finance
+            </a>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="size-3.5 text-emerald-500" />
+              {t.footerCopy}
+            </span>
+            <div className="flex items-center gap-5">
+              <a href="/sitemap.xml" target="_blank" rel="noreferrer" className="font-mono hover:text-foreground">
+                sitemap.xml
+              </a>
+              <a href="/llms.txt" target="_blank" rel="noreferrer" className="font-mono hover:text-foreground">
+                llms.txt
+              </a>
+              <a href="/api/health" target="_blank" rel="noreferrer" className="font-mono hover:text-foreground">
+                /api/health
+              </a>
+            </div>
           </div>
         </div>
       </footer>

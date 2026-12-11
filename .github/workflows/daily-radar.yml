@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "breakoutscout-bot"
           git config user.email "bot@breakoutscout.local"
-          git add data/creators_snapshot.json data/creators_snapshot.csv data/bilibili_snapshot.json data/pipeline_metrics.json data/history/
+          git add data/creators_snapshot.json data/creators_snapshot.csv data/creators_archive.json data/bilibili_snapshot.json data/pipeline_metrics.json data/history/
           if git diff --cached --quiet; then
             echo "No snapshot changes to commit."
             exit 0

@@ -578,6 +578,36 @@ def main():
     json_path.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False))
     (history_dir / f"{today_str}.json").write_text(json.dumps(snapshot, indent=2, ensure_ascii=False))
 
+    # Maintain cumulative ever-growing Programmatic SEO archive (creators_archive.json)
+    archive_path = DATA_DIR / "creators_archive.json"
+    archive_by_id: dict[str, dict] = {}
+    if archive_path.exists():
+        try:
+            old_arc = json.loads(archive_path.read_text(encoding="utf-8"))
+            for item in old_arc.get("creators", []):
+                if item.get("id"):
+                    archive_by_id[item["id"]] = item
+        except Exception:
+            pass
+    for rec in top_100:
+        prev_arc = archive_by_id.get(rec["id"])
+        merged_rec = dict(rec)
+        merged_rec["firstSeenDate"] = (prev_arc or {}).get("firstSeenDate") or today_str
+        merged_rec["lastSeenDate"] = today_str
+        archive_by_id[rec["id"]] = merged_rec
+    archive_list = sorted(
+        archive_by_id.values(),
+        key=lambda r: (float(r.get("outlierScore", 0)), int(r.get("breakoutViews", 0))),
+        reverse=True,
+    )
+    archive_payload = {
+        "updatedAt": snapshot["generatedAt"],
+        "editionDate": today_str,
+        "totalArchived": len(archive_list),
+        "creators": archive_list,
+    }
+    archive_path.write_text(json.dumps(archive_payload, indent=2, ensure_ascii=False))
+
     metrics = {
         "status": "ok",
         "editionDate": today_str,

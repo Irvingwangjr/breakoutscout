@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { AnalyticsProvider } from "@/components/AnalyticsProvider";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
-
-const SITE_URL = "https://breakoutscout.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

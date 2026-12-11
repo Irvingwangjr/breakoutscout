@@ -1,6 +1,7 @@
 import youtubeData from "../../data/creators_snapshot.json";
 import bilibiliData from "../../data/bilibili_snapshot.json";
 import { BreakoutScoutApp } from "@/components/BreakoutScoutApp";
+import { getCreatorSlugMap } from "@/lib/seo";
 import type { CreatorSnapshot } from "@/lib/types";
 
 function slimSnapshot(raw: CreatorSnapshot): CreatorSnapshot {
@@ -29,11 +30,13 @@ function slimSnapshot(raw: CreatorSnapshot): CreatorSnapshot {
 export default function HomePage() {
   const youtubeSnapshot = slimSnapshot(youtubeData as CreatorSnapshot);
   const bilibiliSnapshot = slimSnapshot(bilibiliData as CreatorSnapshot);
+  const slugMap = getCreatorSlugMap();
 
   return (
     <BreakoutScoutApp
       youtube={youtubeSnapshot}
       bilibili={bilibiliSnapshot}
+      slugMap={slugMap}
     />
   );
 }
