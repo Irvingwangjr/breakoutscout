@@ -7,7 +7,11 @@ export async function GET() {
     ok: true,
     service: "breakoutscout",
     runtime: "nextjs-serverless",
-    creemMode: process.env.CREEM_API_KEY ? "live" : "sandbox",
+    emailDigest: {
+      resendConfigured: Boolean(process.env.RESEND_API_KEY),
+      audienceConfigured: Boolean(process.env.RESEND_AUDIENCE_ID),
+      fromConfigured: Boolean(process.env.RESEND_FROM_EMAIL),
+    },
     sources: {
       youtube: metrics,
       bilibili: {
