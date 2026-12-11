@@ -37,6 +37,18 @@ export interface BiliStats {
   replies: number;
 }
 
+export interface CreatorSocials {
+  instagram?: string | null;
+  tiktok?: string | null;
+  linktree?: string | null;
+}
+
+export interface EstFairRate {
+  low: number;
+  high: number;
+  cpmBasis: string;
+}
+
 export interface CreatorRecord {
   rank: number;
   id: string;
@@ -56,6 +68,9 @@ export interface CreatorRecord {
   outlierScore: number;
   viewsToSubs: number;
   engagementRate: number;
+  uploadsLast30d?: number;
+  estFairRate?: EstFairRate;
+  socials?: CreatorSocials;
   biliStats?: BiliStats;
   agencyStatus: AgencyStatus;
   publicEmail: string | null;

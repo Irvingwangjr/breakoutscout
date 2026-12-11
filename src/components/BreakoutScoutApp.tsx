@@ -391,7 +391,11 @@ export function BreakoutScoutApp({
       "OutlierMultiple",
       "Engagement%",
       "AgencyStatus",
+      "EstFairDealUSD",
       "PublicEmail",
+      "Instagram",
+      "TikTok",
+      "Linktree",
       "TitleOriginal",
       ...(lang === "zh" ? ["TitleZH"] : []),
       "ChannelURL",
@@ -409,7 +413,11 @@ export function BreakoutScoutApp({
       `${r.outlierScore}x`,
       `${r.engagementRate}%`,
       r.agencyStatus,
+      r.estFairRate ? `$${r.estFairRate.low}-$${r.estFairRate.high}` : "",
       r.publicEmail || "",
+      r.socials?.instagram || "",
+      r.socials?.tiktok || "",
+      r.socials?.linktree || "",
       `"${r.breakoutVideo.title.replace(/"/g, '""')}"`,
       ...(lang === "zh" ? [`"${(r.breakoutVideo.titleZh || r.breakoutVideo.title).replace(/"/g, '""')}"`] : []),
       r.channelUrl,
@@ -1121,7 +1129,11 @@ export function BreakoutScoutApp({
                             })}
                           </div>
                           <span className="ml-2 shrink-0 rounded bg-background px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
-                            {lang === "zh" && c.hookArchetypeZh ? c.hookArchetypeZh : c.hookArchetype}
+                            {c.estFairRate
+                              ? `Est. $${c.estFairRate.low}–$${c.estFairRate.high}`
+                              : lang === "zh" && c.hookArchetypeZh
+                              ? c.hookArchetypeZh
+                              : c.hookArchetype}
                           </span>
                         </div>
                       ) : null}
@@ -1480,12 +1492,20 @@ export function BreakoutScoutApp({
               </div>
             ) : (
               <>
-                <div className="mt-4 grid grid-cols-4 gap-2 text-center">
+                <div className="mt-4 grid grid-cols-2 gap-2 text-center sm:grid-cols-5">
                   {[
                     { label: "Subs", val: fmtNum(activeCreator.subscribers) },
                     { label: "Median", val: fmtNum(activeCreator.medianViews) },
                     { label: "Breakout", val: fmtNum(activeCreator.breakoutViews) },
                     { label: "Eng %", val: `${activeCreator.engagementRate}%` },
+                    ...(activeCreator.estFairRate
+                      ? [
+                          {
+                            label: "Est. Fair Deal",
+                            val: `$${activeCreator.estFairRate.low}–$${activeCreator.estFairRate.high}`,
+                          },
+                        ]
+                      : []),
                   ].map((m) => (
                     <div key={m.label} className="rounded-xl border border-border bg-muted/40 p-2.5">
                       <div className="font-mono text-sm font-extrabold text-foreground tabular-nums">
@@ -1583,6 +1603,36 @@ export function BreakoutScoutApp({
                   {activeCreator.publicEmail}
                 </a>
               ) : null}
+              {activeCreator.socials?.instagram && (
+                <a
+                  href={activeCreator.socials.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-pink-500/35 bg-pink-500/10 px-3 py-2 text-xs font-bold text-pink-700 hover:bg-pink-500/20 dark:text-pink-300"
+                >
+                  Instagram ↗
+                </a>
+              )}
+              {activeCreator.socials?.tiktok && (
+                <a
+                  href={activeCreator.socials.tiktok}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-border bg-muted px-3 py-2 text-xs font-bold text-foreground hover:bg-muted/80"
+                >
+                  TikTok ↗
+                </a>
+              )}
+              {activeCreator.socials?.linktree && (
+                <a
+                  href={activeCreator.socials.linktree}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-sky-500/35 bg-sky-500/10 px-3 py-2 text-xs font-bold text-sky-700 hover:bg-sky-500/20 dark:text-sky-300"
+                >
+                  Link-in-Bio ↗
+                </a>
+              )}
             </div>
 
             {/* 1-Click Pitch */}
@@ -1644,6 +1694,9 @@ export function BreakoutScoutApp({
             </a>
             <a href="/niches/personal-finance" className="hover:text-foreground hover:underline">
               Personal Finance
+            </a>
+            <a href="/niches/indie-dev-saas" className="hover:text-foreground hover:underline">
+              Indie Dev &amp; SaaS
             </a>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">

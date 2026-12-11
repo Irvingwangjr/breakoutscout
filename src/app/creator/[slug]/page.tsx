@@ -15,6 +15,7 @@ import {
   fmtCompact,
   getArchivedCreators,
   getCreatorBySlug,
+  getEstFairRate,
   getNicheSlugByName,
 } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -94,6 +95,8 @@ Best,
       : creator.agencyStatus === "likely_unsigned"
       ? "Likely Unsigned (Independent)"
       : "Agency / Custom Domain";
+  const fairRate = getEstFairRate(creator);
+  const socials = creator.socials || {};
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -224,13 +227,17 @@ Best,
         </section>
 
         {/* Key Metrics */}
-        <section className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <section className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {[
             { label: "Subscribers", val: fmtCompact(creator.subscribers) },
             { label: "Same-Format Median", val: fmtCompact(creator.medianViews) },
             { label: "Breakout Views", val: fmtCompact(creator.breakoutViews) },
             { label: "Outlier Multiple", val: `${creator.outlierScore}×` },
             { label: "Engagement Rate", val: `${creator.engagementRate}%` },
+            {
+              label: `Est. Fair Deal (${fairRate.cpmBasis.split(" ")[0]})`,
+              val: `$${fairRate.low}–$${fairRate.high}`,
+            },
           ].map((m) => (
             <div
               key={m.label}
@@ -374,6 +381,49 @@ Best,
                     {creator.country} · {creator.format}
                   </dd>
                 </div>
+                <div className="flex justify-between gap-2 border-b border-border/60 pb-2">
+                  <dt className="text-muted-foreground">Est. Fair Flat Rate</dt>
+                  <dd className="font-mono font-bold text-emerald-700 dark:text-emerald-300">
+                    ${fairRate.low}–${fairRate.high} ({fairRate.cpmBasis})
+                  </dd>
+                </div>
+                {(socials.instagram || socials.tiktok || socials.linktree) && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2">
+                    <dt className="text-muted-foreground">Multi-Channel DM</dt>
+                    <dd className="flex flex-wrap gap-1.5">
+                      {socials.instagram && (
+                        <a
+                          href={socials.instagram}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rounded-full border border-pink-500/35 bg-pink-500/10 px-2 py-0.5 text-[11px] font-bold text-pink-700 hover:underline dark:text-pink-300"
+                        >
+                          Instagram ↗
+                        </a>
+                      )}
+                      {socials.tiktok && (
+                        <a
+                          href={socials.tiktok}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rounded-full border border-border bg-muted px-2 py-0.5 text-[11px] font-bold text-foreground hover:underline"
+                        >
+                          TikTok ↗
+                        </a>
+                      )}
+                      {socials.linktree && (
+                        <a
+                          href={socials.linktree}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-bold text-emerald-700 hover:underline dark:text-emerald-300"
+                        >
+                          Link-in-Bio ↗
+                        </a>
+                      )}
+                    </dd>
+                  </div>
+                )}
                 <div className="flex justify-between gap-2">
                   <dt className="text-muted-foreground">Last Verified</dt>
                   <dd className="font-mono">

@@ -109,14 +109,14 @@ export function buildTodayDigestEmail(
                 </h1>
                 <p style="margin:0 0 18px;font-size:13px;line-height:1.6;color:#475569;">
                   感谢订阅！全站 100% 免费开放，点击直达完整封面墙与 CSV：
-                  <a href="https://breakoutscout.vercel.app/?lang=zh" style="color:#0f172a;font-weight:600;">breakoutscout.vercel.app/?lang=zh</a>
+                  <a href="https://scout.irvingdeck.top/?lang=zh" style="color:#0f172a;font-weight:600;">breakoutscout.vercel.app/?lang=zh</a>
                 </p>
               </td>
             </tr>
             ${rowsHtml}
             <tr>
               <td style="padding-top:20px;text-align:center;">
-                <a href="https://breakoutscout.vercel.app/?lang=zh" style="display:inline-block;padding:11px 22px;border-radius:999px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;">
+                <a href="https://scout.irvingdeck.top/?lang=zh" style="display:inline-block;padding:11px 22px;border-radius:999px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;">
                   免费浏览全部黑马与完整 CSV →
                 </a>
               </td>
@@ -201,14 +201,14 @@ export function buildTodayDigestEmail(
                 </h1>
                 <p style="margin:0 0 18px;font-size:13px;line-height:1.6;color:#475569;">
                   Welcome! Here is today's edition right away. All ${yt.totalCreators} ranked channels and ${yt.directEmailCount} verified public emails are live and 100% free on
-                  <a href="https://breakoutscout.vercel.app/" style="color:#0f172a;font-weight:600;">breakoutscout.vercel.app</a>.
+                  <a href="https://scout.irvingdeck.top/" style="color:#0f172a;font-weight:600;">breakoutscout.vercel.app</a>.
                 </p>
               </td>
             </tr>
             ${rowsHtml}
             <tr>
               <td style="padding-top:20px;text-align:center;">
-                <a href="https://breakoutscout.vercel.app/" style="display:inline-block;padding:11px 22px;border-radius:999px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;">
+                <a href="https://scout.irvingdeck.top/" style="display:inline-block;padding:11px 22px;border-radius:999px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;">
                   Browse All ${yt.totalCreators} Creators &amp; Download Full CSV →
                 </a>
                 <p style="margin:16px 0 0;font-size:11px;color:#94a3b8;">

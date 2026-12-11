@@ -102,14 +102,14 @@ def build_digest_html(snapshot: dict) -> tuple[str, str]:
                 </h1>
                 <p style="margin:0 0 18px;font-size:13px;line-height:1.6;color:#475569;">
                   All {snapshot.get("totalCreators", 0)} ranked channels and {snapshot.get("directEmailCount", 0)} verified public emails are live and 100% free to browse on
-                  <a href="https://breakoutscout.vercel.app/" style="color:#0f172a;font-weight:600;">breakoutscout.vercel.app</a>.
+                  <a href="https://scout.irvingdeck.top/" style="color:#0f172a;font-weight:600;">breakoutscout.vercel.app</a>.
                 </p>
               </td>
             </tr>
             {"".join(rows_html)}
             <tr>
               <td style="padding-top:20px;text-align:center;">
-                <a href="https://breakoutscout.vercel.app/" style="display:inline-block;padding:11px 22px;border-radius:999px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;">
+                <a href="https://scout.irvingdeck.top/" style="display:inline-block;padding:11px 22px;border-radius:999px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;">
                   Browse All {snapshot.get("totalCreators", 0)} Creators &amp; Download Full CSV →
                 </a>
                 <p style="margin:16px 0 0;font-size:11px;color:#94a3b8;">

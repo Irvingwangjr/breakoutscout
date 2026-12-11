@@ -37,49 +37,108 @@ def load_env_key() -> str:
 API_KEY = load_env_key()
 QUOTA_USED = 0
 
-# 8 high-velocity niches × 3 focused queries = 24 searches (~2,400 units, <25% of daily free quota)
+# Cal AI Playbook: 8 niches × 10–12 high-commercial-intent queries (Native Integration Containers
+# + Competitor-Sponsor Reverse terms). Rotates 6 queries/niche/day (~5,100 / 10,000 free quota).
 NICHES = {
     "AI & Tech Tools": [
+        '"apps i actually use" everyday',
+        '"link in bio" ai app tutorial',
+        '"try it free" productivity app review',
         "claude code cursor workflow tutorial",
-        "ai apps productivity honest review",
-        "macbook setup tech desk tour",
+        "college productivity apps notion study",
+        '"sponsored by" tech review setup',
+        "best ai tools workflow 2026",
+        "iphone apps i use every day",
+        "day in my life software engineer apps",
+        "macbook setup productivity apps tour",
     ],
     "Beauty & Skincare": [
+        '"use my code" skincare routine',
+        '"my 2026 glow up routine" skincare',
+        '"sponsored by" skincare morning routine',
+        "get ready with me skincare favorites",
         "korean skincare routine honest review",
-        "sephora makeup haul try on",
-        "clean girl makeup routine tutorial",
+        "sephora favorites worth the hype",
+        "clean girl makeup routine everyday",
+        "nighttime skincare routine glass skin",
+        "dermatologist approved skincare haul",
+        '"link in bio" beauty routine favorites',
     ],
     "Fitness & Running": [
+        "what i eat in a day weight loss",
+        "day in my life fitness routine",
+        '"sponsored by" fitness workout vlog',
         "hybrid athlete marathon training vlog",
-        "gym workout split science based",
+        "what i eat in a day high protein cut",
         "pilates running glow up routine",
+        "gym workout split science based",
+        "morning routine 5am workout run",
+        '"use my code" gym supplements review',
+        "realistic fitness transformation vlog",
     ],
     "Fashion & Try-On": [
+        '"use my code" fashion haul try on',
         "capsule wardrobe outfit ideas styling",
-        "uniqlo zara haul try on review",
-        "everyday outfits fall winter lookbook",
+        "day in my life outfits weekly vlog",
+        "what i wear in a week work outfits",
+        "uniqlo zara haul honest try on",
+        '"sponsored by" clothing haul review',
+        "everyday outfits minimalist lookbook",
+        "amazon fashion finds worth buying",
+        "winter fall wardrobe essentials styling",
+        "closet cleanout outfit inspo 2026",
     ],
     "Home & Desk Setup": [
         "minimalist desk setup tour 2026",
-        "small apartment makeover tour ikea",
+        "desk setup upgrades tech accessories",
+        '"sponsored by" desk setup makeover',
+        "small apartment makeover tour vlog",
         "cozy home organization amazon finds",
+        "work from home setup productivity",
+        "aesthetic room reset cleaning routine",
+        "everyday carry tech bag essentials",
+        "budget desk setup transformation",
+        "smart home gadgets actually useful",
     ],
     "Food & Cooking": [
-        "high protein meal prep easy recipes",
-        "weeknight dinner recipes 15 minutes",
-        "coffee espresso bar setup at home",
+        "what i eat in a day high protein",
+        "high protein meal prep weight loss",
+        "easy healthy meal prep for the week",
+        '"sponsored by" cooking recipe meal',
+        "macro friendly recipes fat loss",
+        "trader joes haul meal prep ideas",
+        "realistic what i eat in a day",
+        "15 minute healthy dinner ideas",
+        "matcha coffee morning routine vlog",
+        "grocery haul budget meal prep",
     ],
     "Personal Finance": [
-        "investing for beginners index funds",
+        '"sponsored by" investing finance tips',
         "budgeting paycheck routine realistic",
+        "investing for beginners index funds",
+        "how i manage my money in my 20s",
         "side hustle income breakdown honest",
+        "apps i use to track my money",
+        "cash stuffing paycheck budget with me",
+        "credit card points travel strategy",
+        "roth ira portfolio update realistic",
+        "net worth update transparent finance",
     ],
     "Indie Dev & SaaS": [
         "indie hacker micro saas build in public",
         "ios app development swiftui launch",
         "solo founder revenue breakdown saas",
+        "how i built an ai app in a weekend",
+        "day in the life indie app developer",
+        "building mobile apps with cursor ai",
+        "saas marketing growth strategies founder",
+        "micro saas ideas making money 2026",
+        '"try it free" ai saas tool launch',
+        "how i got my first 1000 app users",
     ],
 }
+QUERIES_PER_NICHE_PER_DAY = 6
+REGION_ROTATION = ["US", "US", "US", "GB", "CA"]
 
 AGENCY_PATTERNS = [
     r"\bmgmt@",
@@ -108,6 +167,10 @@ AGENCY_PATTERNS = [
 ]
 
 EMAIL_RE = re.compile(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}")
+IG_RE = re.compile(r"(?:https?://)?(?:www\.)?instagram\.com/([a-zA-Z0-9._]{2,30})/?", re.IGNORECASE)
+TIKTOK_RE = re.compile(r"(?:https?://)?(?:www\.)?tiktok\.com/@([a-zA-Z0-9._]{2,30})/?", re.IGNORECASE)
+LINKTREE_RE = re.compile(r"(?:https?://)?(?:www\.)?(?:linktr\.ee|beacons\.ai|stan\.store)/([a-zA-Z0-9._\-]{2,40})/?", re.IGNORECASE)
+SOCIAL_BLOCKLIST = {"p", "reel", "reels", "explore", "stories", "tv", "accounts", "about", "legal"}
 PERSONAL_DOMAINS = {
     "gmail.com",
     "outlook.com",
@@ -183,6 +246,47 @@ def detect_agency_and_email(text: str, channel_name: str = "", handle: str = "")
     return "likely_unsigned", None
 
 
+def extract_socials(text: str) -> dict:
+    """Extract Instagram, TikTok, and Linktree/Beacons/Stan URLs for Cal AI multi-channel DM outreach."""
+    ig_url = None
+    for m in IG_RE.finditer(text):
+        handle = m.group(1).strip(".")
+        if handle.lower() not in SOCIAL_BLOCKLIST and len(handle) >= 2:
+            ig_url = f"https://www.instagram.com/{handle}/"
+            break
+
+    tt_url = None
+    for m in TIKTOK_RE.finditer(text):
+        handle = m.group(1).strip(".")
+        if len(handle) >= 2:
+            tt_url = f"https://www.tiktok.com/@{handle}"
+            break
+
+    lt_url = None
+    m_lt = LINKTREE_RE.search(text)
+    if m_lt:
+        raw = m_lt.group(0)
+        lt_url = raw if raw.startswith("http") else f"https://{raw}"
+
+    return {"instagram": ig_url, "tiktok": tt_url, "linktree": lt_url}
+
+
+def estimate_fair_rate(median_views: int, is_short: bool) -> dict:
+    """Cal AI RPM negotiation model: price flat sponsorship on median views, capture breakout upside."""
+    k = median_views / 1000.0
+    if is_short:
+        low = max(50, int(round((k * 3.0) / 10.0) * 10))
+        high = max(120, int(round((k * 8.0) / 10.0) * 10))
+        cpm_basis = "$3–$8 RPM (Shorts)"
+    else:
+        low = max(100, int(round((k * 15.0) / 10.0) * 10))
+        high = max(200, int(round((k * 30.0) / 10.0) * 10))
+        cpm_basis = "$15–$30 RPM (Long-Form)"
+    if high <= low:
+        high = low + 80
+    return {"low": low, "high": high, "cpmBasis": cpm_basis}
+
+
 def classify_hook(title: str, outlier: float, niche: str) -> tuple[str, str]:
     t = title.lower()
     if any(k in t for k in ("i tried", "i tested", "for 30 days", "for 7 days", "days of", "challenge", "i switched", "i quit")):
@@ -218,16 +322,26 @@ def classify_hook(title: str, outlier: float, niche: str) -> tuple[str, str]:
 
 def main():
     t0 = time.time()
-    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)).strftime(
-        "%Y-%m-%dT%H:%M:%SZ"
-    )
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    day_of_year = now_utc.timetuple().tm_yday
+    region_code = REGION_ROTATION[day_of_year % len(REGION_ROTATION)]
+    since_dt = now_utc - dt.timedelta(days=30)
+    since = since_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     channel_niche: dict[str, str] = {}
 
-    print("=== Step 1: Searching recent videos across 8 niches (parallel) ===")
-    search_jobs = [(niche, q) for niche, queries in NICHES.items() for q in queries]
+    # Daily rotating query slice across each niche's 10-query Cal AI pool
+    search_jobs = []
+    for niche, queries in NICHES.items():
+        offset = (day_of_year * 2) % len(queries)
+        picked = [queries[(offset + i) % len(queries)] for i in range(min(QUERIES_PER_NICHE_PER_DAY, len(queries)))]
+        for q in picked:
+            search_jobs.append((niche, q))
+
+    print(f"=== Step 1: Cal AI Search ({len(search_jobs)} queries, regionCode={region_code}) ===")
 
     def run_search(job):
         niche, q = job
+        time.sleep(0.25)
         res = yt_get(
             "search",
             {
@@ -236,6 +350,7 @@ def main():
                 "q": q,
                 "publishedAfter": since,
                 "relevanceLanguage": "en",
+                "regionCode": region_code,
                 "order": "viewCount",
                 "maxResults": 35,
             },
@@ -243,7 +358,7 @@ def main():
         )
         return niche, [it["snippet"]["channelId"] for it in res.get("items", [])]
 
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=3) as ex:
         futs = [ex.submit(run_search, job) for job in search_jobs]
         for fut in as_completed(futs):
             try:
@@ -281,6 +396,13 @@ def main():
                     continue
                 snip = ch["snippet"]
                 title = snip.get("title", "")
+                country = snip.get("country", "Global") or "Global"
+                allowed_countries = {
+                    "US", "GB", "CA", "AU", "NZ", "IE", "DE", "FR", "NL", "SE",
+                    "CH", "NO", "DK", "SG", "IT", "ES", "AT", "BE", "FI", "Global",
+                }
+                if country not in allowed_countries:
+                    continue
                 if NON_LATIN_RE.search(title) or CORPORATE_AD_RE.search(title):
                     continue
                 qualifying.append(
@@ -289,7 +411,7 @@ def main():
                         "title": title,
                         "customUrl": snip.get("customUrl", ""),
                         "description": snip.get("description", ""),
-                        "country": snip.get("country", "Global"),
+                        "country": country,
                         "avatar": (
                             snip.get("thumbnails", {}).get("medium", {}).get("url")
                             or snip.get("thumbnails", {}).get("default", {}).get("url")
@@ -403,12 +525,26 @@ def main():
         if any(tok in top_vid["title"].lower() for tok in ("#tamil", "ternyata", "tertulia", "mujhe")):
             continue
 
+        # Cal AI Anti-Dead-Channel Filter #1: must have >= 3 uploads in the last 30 days
+        uploads_30d = 0
+        for v in vids:
+            pub_raw = v.get("publishedAt", "")
+            if pub_raw:
+                try:
+                    pub_dt = dt.datetime.fromisoformat(pub_raw.replace("Z", "+00:00"))
+                    if pub_dt >= since_dt:
+                        uploads_30d += 1
+                except Exception:
+                    pass
+        if uploads_30d < 3:
+            continue
+
         # Compute baseline median using same-format videos (Shorts vs Long-Form) when >=3 exist
         same_fmt_other = sorted([v["views"] for v in vids if v["id"] != top_vid["id"] and v["isShort"] == top_vid["isShort"]])
         other_views = same_fmt_other if len(same_fmt_other) >= 3 else sorted([v["views"] for v in vids if v["id"] != top_vid["id"]])
-        median_views = int(statistics.median(other_views)) if other_views else 300
-        # Drop paid-ad brand channels (<0.2% engagement) & ultra-low-median (<300) noise so outlier math is 100% exact
-        if top_vid["views"] < 4_500 or median_views < 300:
+        median_views = int(statistics.median(other_views)) if other_views else 0
+        # Cal AI Anti-Dead-Channel Filter #2: medianViews >= 500 & breakout >= 5,000 (eliminates tiny fluke channels)
+        if top_vid["views"] < 5_000 or median_views < 500:
             continue
 
         outlier_score = round(top_vid["views"] / median_views, 1)
@@ -424,11 +560,13 @@ def main():
         views_to_subs = round(top_vid["views"] / max(ch["subscribers"], 1), 2)
 
         combined_text = (
-            ch["description"] + "\n" + "\n".join(v["description"][:400] for v in vids[:3])
+            ch["description"] + "\n" + "\n".join(v["description"][:500] for v in vids[:4])
         )
         agency_status, public_email = detect_agency_and_email(
             combined_text, ch["title"], ch.get("customUrl", "")
         )
+        socials = extract_socials(combined_text)
+        est_fair_rate = estimate_fair_rate(median_views, top_vid["isShort"])
         hook_archetype, hook_insight = classify_hook(
             top_vid["title"], outlier_score, ch["niche"]
         )
@@ -469,6 +607,16 @@ def main():
             1,
         )
 
+        niche_zh_map = {
+            "AI & Tech Tools": "AI & 科技工具",
+            "Beauty & Skincare": "美妆 & 护肤",
+            "Fitness & Running": "健身 & 跑步",
+            "Fashion & Try-On": "穿搭 & 试穿",
+            "Home & Desk Setup": "家居 & 桌搭",
+            "Food & Cooking": "美食 & 料理",
+            "Personal Finance": "理财 & 副业",
+            "Indie Dev & SaaS": "独立开发 & SaaS",
+        }
         records.append(
             {
                 "id": ch["channelId"],
@@ -477,6 +625,7 @@ def main():
                 "channelUrl": channel_url,
                 "avatar": ch["avatar"],
                 "niche": ch["niche"],
+                "nicheZh": niche_zh_map.get(ch["niche"], ch["niche"]),
                 "country": ch["country"] or "Global",
                 "platform": "YouTube",
                 "format": "Shorts" if top_vid["isShort"] else "Long-Form",
@@ -486,6 +635,9 @@ def main():
                 "outlierScore": outlier_score,
                 "viewsToSubs": views_to_subs,
                 "engagementRate": eng_rate,
+                "uploadsLast30d": uploads_30d,
+                "estFairRate": est_fair_rate,
+                "socials": socials,
                 "agencyStatus": agency_status,
                 "publicEmail": public_email,
                 "scoutScore": scout_score,
@@ -631,17 +783,23 @@ def main():
             [
                 "Rank", "Name", "Handle", "Niche", "Format", "Country", "Subscribers",
                 "Median Views", "Breakout Views", "Outlier Score", "Views/Subs",
-                "Engagement %", "Agency Status", "Public Email", "Breakout Video Title",
-                "Hook Archetype", "Channel URL", "Video URL",
+                "Engagement %", "Uploads 30d", "Est Fair Rate (USD)", "Agency Status",
+                "Public Email", "Instagram", "TikTok", "Linktree",
+                "Breakout Video Title", "Hook Archetype", "Channel URL", "Video URL",
             ]
         )
         for r in top_100:
+            fr = r.get("estFairRate") or {}
+            soc = r.get("socials") or {}
+            rate_str = f"${fr.get('low', '')}-${fr.get('high', '')}" if fr else ""
             w.writerow(
                 [
                     r["rank"], r["name"], r["handle"], r["niche"], r["format"],
                     r["country"], r["subscribers"], r["medianViews"], r["breakoutViews"],
                     f"{r['outlierScore']}x", f"{r['viewsToSubs']}x", f"{r['engagementRate']}%",
-                    r["agencyStatus"], r["publicEmail"] or "", r["breakoutVideo"]["title"],
+                    r.get("uploadsLast30d", ""), rate_str, r["agencyStatus"],
+                    r["publicEmail"] or "", soc.get("instagram") or "", soc.get("tiktok") or "",
+                    soc.get("linktree") or "", r["breakoutVideo"]["title"],
                     r["hookArchetype"], r["channelUrl"], r["breakoutVideo"]["url"],
                 ]
             )

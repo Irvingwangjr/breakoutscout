@@ -115,6 +115,18 @@ export const NICHE_DEFS: NicheSeoDef[] = [
     buyerTip:
       "Personal finance commands top YouTube CPMs; partnering with a rising 10k–40k channel before agency representation locks in 3x–5x better unit economics.",
   },
+  {
+    slug: "indie-dev-saas",
+    name: "Indie Dev & SaaS",
+    headline: "Rising Indie Dev, iOS & SaaS YouTube Creators",
+    usHeadline: "US & Tier-1 Indie Hacker & SaaS Builder YouTubers",
+    description:
+      "Daily radar of rising 3k–120k build-in-public founders, SwiftUI / Cursor developers, and micro-SaaS YouTube creators hitting outlier views.",
+    usDescription:
+      "Unsigned US & Tier-1 indie hacker and app developer YouTubers breaking out right now — high-trust partners for dev tools, hosting, and AI APIs.",
+    buyerTip:
+      "Build-in-public audiences skew heavily toward founders and engineers with corporate cards — even a 5k-view video can drive dozens of paid B2B trials.",
+  },
 ];
 
 export function slugifyText(input: string): string {
@@ -217,4 +229,22 @@ export function fmtCompact(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
   if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
   return String(n);
+}
+
+export function getEstFairRate(c: {
+  estFairRate?: { low: number; high: number; cpmBasis: string };
+  medianViews: number;
+  format: string;
+}): { low: number; high: number; cpmBasis: string } {
+  if (c.estFairRate) return c.estFairRate;
+  const k = c.medianViews / 1000;
+  const isShort = c.format.toLowerCase().includes("short");
+  if (isShort) {
+    const low = Math.max(50, Math.round((k * 3) / 10) * 10);
+    const high = Math.max(low + 80, Math.round((k * 8) / 10) * 10);
+    return { low, high, cpmBasis: "$3–$8 RPM (Shorts)" };
+  }
+  const low = Math.max(100, Math.round((k * 15) / 10) * 10);
+  const high = Math.max(low + 80, Math.round((k * 30) / 10) * 10);
+  return { low, high, cpmBasis: "$15–$30 RPM (Long-Form)" };
 }

@@ -3,7 +3,7 @@
 > BreakoutScout is a 100% free, daily automated leaderboard of rising YouTube creators (3k–120k subscribers) hitting 3x–500x breakout outlier videos across 8 high-demand niches, complete with 12-video view trajectories, unsigned agency detection, all public business emails, full CSV export, 1-click outreach pitch templates, and a free daily email digest.
 
 ## Key Facts
-- **Website**: https://breakoutscout.vercel.app
+- **Website**: https://scout.irvingdeck.top
 - **Update Cadence**: Automated daily refresh at 06:00 UTC via GitHub Actions + YouTube Data API v3
 - **Access & Pricing**:
   - **100% Free ($0, no paywall, no login)**: Browse all daily rising creators, 12-video trajectory charts, hook formula teardowns, every verified public business email, and full CSV download
