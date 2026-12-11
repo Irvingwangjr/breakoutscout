@@ -163,10 +163,10 @@ const COPY = {
     freeName: "Daily Radar Free",
     freePrice: "$0",
     freeUnit: "/ forever",
-    freeDesc: "Full YouTube + Bilibili visual wall, 12-video charts & 5 sample direct emails.",
+    freeDesc: "Full YouTube visual wall, 12-video charts & 5 sample direct emails.",
     freeBullets: [
-      "Browse all YouTube + Bilibili rising creators free",
-      "12-video views chart & Bilibili coin/fav metrics",
+      "Browse all YouTube rising creators free",
+      "12-video view trajectory & same-format Outlier Score",
       "5 unmasked sample business emails to verify quality",
       "Free Top 10 sample CSV download",
     ],
@@ -176,7 +176,7 @@ const COPY = {
     packDesc: "No subscription. Grab today's full unmasked CSV & emails once.",
     packBullets: [
       "Unlock all unmasked public emails in today's snapshot",
-      "Full YouTube + Bilibili CSV export with metrics",
+      "Full YouTube CSV export with metrics & unsigned flags",
       "Zero recurring billing",
     ],
     proName: "Early Bird Pro",
@@ -192,7 +192,7 @@ const COPY = {
     ],
     ctaCheckout: "Unlock via Creem",
     ctaBusy: "Opening checkout…",
-    footerCopy: "BreakoutScout · Daily YouTube + Bilibili Radar · Updated 06:00 UTC",
+    footerCopy: "BreakoutScout · Daily Automated YouTube Radar · Updated 06:00 UTC",
   },
   zh: {
     dailyPill: "每日爆款选题与黑马雷达",
