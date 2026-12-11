@@ -4,8 +4,8 @@
   "source": "Bilibili Public Popular & Weekly API (Blue-V Filtered)",
   "durationSec": 10.8,
   "skippedOfficialCount": 30,
-  "totalCreators": 45,
-  "unsignedCount": 44,
+  "totalCreators": 44,
+  "unsignedCount": 43,
   "directEmailCount": 0,
   "maxOutlier": 350.3,
   "niches": [
@@ -1147,53 +1147,6 @@
       "rank": 24
     },
     {
-      "id": "bili_2017078865",
-      "name": "邓亚萍",
-      "handle": "UID:2017078865",
-      "channelUrl": "https://space.bilibili.com/2017078865",
-      "avatar": "https://i2.hdslb.com/bfs/face/4f9ae1e9cc5fb609ecae0327180724de298630ed.jpg",
-      "niche": "生活 & 搞笑",
-      "nicheZh": "生活 & 搞笑",
-      "subNiche": "日常",
-      "country": "CN",
-      "platform": "Bilibili",
-      "format": "中长视频",
-      "subscribers": 29674,
-      "medianViews": 29674,
-      "breakoutViews": 663046,
-      "outlierScore": 22.3,
-      "viewsToSubs": 22.3,
-      "engagementRate": 5.49,
-      "biliStats": {
-        "coins": 5111,
-        "favorites": 7586,
-        "likes": 22260,
-        "replies": 1457
-      },
-      "agencyStatus": "likely_unsigned",
-      "publicEmail": null,
-      "scoutScore": 44.9,
-      "breakoutVideo": {
-        "id": "BV16UknzEEHA",
-        "title": "邓亚萍对话陈梦：魔王聚首，聊聊乒乓球的输赢时刻 | 冠军下半场EP03【视频播客】",
-        "titleZh": "邓亚萍对话陈梦：魔王聚首，聊聊乒乓球的输赢时刻 | 冠军下半场EP03【视频播客】",
-        "url": "https://www.bilibili.com/video/BV16UknzEEHA",
-        "thumbnail": "https://i0.hdslb.com/bfs/archive/5a7aecfc651791ca390bbf8d9c54ebfc7e6e9ae2.jpg",
-        "publishedAt": "2026-12-10",
-        "views": 663046,
-        "likes": 22260,
-        "comments": 1457,
-        "durationSec": 4969,
-        "isShort": false
-      },
-      "recentHistory": [],
-      "hookArchetype": "高热破圈爆款",
-      "hookArchetypeZh": "高热破圈爆款",
-      "hookInsight": "在「日常」分区以小博大跑出 22.3× 粉播比，具备强起号势能。",
-      "hookInsightZh": "在「日常」分区以小博大跑出 22.3× 粉播比，具备强起号势能。",
-      "rank": 25
-    },
-    {
       "id": "bili_360433208",
       "name": "伦敦优秀精神病人anon",
       "handle": "UID:360433208",
@@ -1238,7 +1191,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「综合」分区以小博大跑出 21.3× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「综合」分区以小博大跑出 21.3× 粉播比，具备强起号势能。",
-      "rank": 26
+      "rank": 25
     },
     {
       "id": "bili_352479603",
@@ -1285,7 +1238,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「搞笑」分区以小博大跑出 17.2× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「搞笑」分区以小博大跑出 17.2× 粉播比，具备强起号势能。",
-      "rank": 27
+      "rank": 26
     },
     {
       "id": "bili_476775070",
@@ -1332,7 +1285,7 @@
       "hookArchetypeZh": "AI 创作风口",
       "hookInsight": "小粉号借 AI 短剧/AIGC 叙事在 B站破圈，跑出 14.3× 粉播比（1,167,579 播放），属于当下极具红利的低成本内容风口。",
       "hookInsightZh": "小粉号借 AI 短剧/AIGC 叙事在 B站破圈，跑出 14.3× 粉播比（1,167,579 播放），属于当下极具红利的低成本内容风口。",
-      "rank": 28
+      "rank": 27
     },
     {
       "id": "bili_3632319468406995",
@@ -1379,7 +1332,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「同人·手书」分区以小博大跑出 12.8× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「同人·手书」分区以小博大跑出 12.8× 粉播比，具备强起号势能。",
-      "rank": 29
+      "rank": 28
     },
     {
       "id": "bili_3706940446214963",
@@ -1426,7 +1379,7 @@
       "hookArchetypeZh": "AI 创作风口",
       "hookInsight": "小粉号借 AI 短剧/AIGC 叙事在 B站破圈，跑出 12.8× 粉播比（522,769 播放），属于当下极具红利的低成本内容风口。",
       "hookInsightZh": "小粉号借 AI 短剧/AIGC 叙事在 B站破圈，跑出 12.8× 粉播比（522,769 播放），属于当下极具红利的低成本内容风口。",
-      "rank": 30
+      "rank": 29
     },
     {
       "id": "bili_279647616",
@@ -1473,7 +1426,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「日常」分区以小博大跑出 11.3× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「日常」分区以小博大跑出 11.3× 粉播比，具备强起号势能。",
-      "rank": 31
+      "rank": 30
     },
     {
       "id": "bili_36620532",
@@ -1520,7 +1473,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「小剧场」分区以小博大跑出 10.8× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「小剧场」分区以小博大跑出 10.8× 粉播比，具备强起号势能。",
-      "rank": 32
+      "rank": 31
     },
     {
       "id": "bili_3706962510351266",
@@ -1567,7 +1520,7 @@
       "hookArchetypeZh": "假设挑战 / 奇观",
       "hookInsight": "强反差/假设情景钩子拉满好奇心，以小博大跑出 9.6× 破圈播放。",
       "hookInsightZh": "强反差/假设情景钩子拉满好奇心，以小博大跑出 9.6× 破圈播放。",
-      "rank": 33
+      "rank": 32
     },
     {
       "id": "bili_325822449",
@@ -1614,7 +1567,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「综合」分区以小博大跑出 8.5× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「综合」分区以小博大跑出 8.5× 粉播比，具备强起号势能。",
-      "rank": 34
+      "rank": 33
     },
     {
       "id": "bili_11141050",
@@ -1661,7 +1614,7 @@
       "hookArchetypeZh": "AI 创作风口",
       "hookInsight": "小粉号借 AI 短剧/AIGC 叙事在 B站破圈，跑出 7.8× 粉播比（437,222 播放），属于当下极具红利的低成本内容风口。",
       "hookInsightZh": "小粉号借 AI 短剧/AIGC 叙事在 B站破圈，跑出 7.8× 粉播比（437,222 播放），属于当下极具红利的低成本内容风口。",
-      "rank": 35
+      "rank": 34
     },
     {
       "id": "bili_249124268",
@@ -1708,7 +1661,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「手机游戏」分区以小博大跑出 7.8× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「手机游戏」分区以小博大跑出 7.8× 粉播比，具备强起号势能。",
-      "rank": 36
+      "rank": 35
     },
     {
       "id": "bili_333553457",
@@ -1755,7 +1708,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「社科·法律·心理」分区以小博大跑出 7.2× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「社科·法律·心理」分区以小博大跑出 7.2× 粉播比，具备强起号势能。",
-      "rank": 37
+      "rank": 36
     },
     {
       "id": "bili_3493282973747870",
@@ -1802,7 +1755,7 @@
       "hookArchetypeZh": "反常识 / 悬念钩子",
       "hookInsight": "强悬念与痛点反问标题，触发算法高完播与评论讨论（7.2× 粉播比）。",
       "hookInsightZh": "强悬念与痛点反问标题，触发算法高完播与评论讨论（7.2× 粉播比）。",
-      "rank": 38
+      "rank": 37
     },
     {
       "id": "bili_3546929508124820",
@@ -1849,7 +1802,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「日常」分区以小博大跑出 6.8× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「日常」分区以小博大跑出 6.8× 粉播比，具备强起号势能。",
-      "rank": 39
+      "rank": 38
     },
     {
       "id": "bili_518045432",
@@ -1896,7 +1849,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「单机游戏」分区以小博大跑出 6.4× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「单机游戏」分区以小博大跑出 6.4× 粉播比，具备强起号势能。",
-      "rank": 40
+      "rank": 39
     },
     {
       "id": "bili_388830097",
@@ -1943,7 +1896,7 @@
       "hookArchetypeZh": "AI 创作风口",
       "hookInsight": "小粉号借 AI 短剧/AIGC 叙事在 B站破圈，跑出 5.6× 粉播比（127,878 播放），属于当下极具红利的低成本内容风口。",
       "hookInsightZh": "小粉号借 AI 短剧/AIGC 叙事在 B站破圈，跑出 5.6× 粉播比（127,878 播放），属于当下极具红利的低成本内容风口。",
-      "rank": 41
+      "rank": 40
     },
     {
       "id": "bili_269733397",
@@ -1990,7 +1943,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「日常」分区以小博大跑出 3.8× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「日常」分区以小博大跑出 3.8× 粉播比，具备强起号势能。",
-      "rank": 42
+      "rank": 41
     },
     {
       "id": "bili_276224973",
@@ -2037,7 +1990,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「鬼畜剧场」分区以小博大跑出 3.3× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「鬼畜剧场」分区以小博大跑出 3.3× 粉播比，具备强起号势能。",
-      "rank": 43
+      "rank": 42
     },
     {
       "id": "bili_3747569704373664",
@@ -2084,7 +2037,7 @@
       "hookArchetypeZh": "AI 创作风口",
       "hookInsight": "小粉号借 AI 短剧/AIGC 叙事在 B站破圈，跑出 2.8× 粉播比（431,989 播放），属于当下极具红利的低成本内容风口。",
       "hookInsightZh": "小粉号借 AI 短剧/AIGC 叙事在 B站破圈，跑出 2.8× 粉播比（431,989 播放），属于当下极具红利的低成本内容风口。",
-      "rank": 44
+      "rank": 43
     },
     {
       "id": "bili_3747582195011300",
@@ -2131,7 +2084,7 @@
       "hookArchetypeZh": "高热破圈爆款",
       "hookInsight": "在「美食制作」分区以小博大跑出 2.7× 粉播比，具备强起号势能。",
       "hookInsightZh": "在「美食制作」分区以小博大跑出 2.7× 粉播比，具备强起号势能。",
-      "rank": 45
+      "rank": 44
     }
   ]
 }

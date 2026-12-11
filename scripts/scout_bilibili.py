@@ -178,13 +178,26 @@ def main():
             continue
 
         # 1. Filter out Blue-V official enterprise/organization/media accounts (role 3, 4, 5, 6)
+        #    and verified public figures/celebrities (athletes, actors, singers, TV hosts)
         card_obj = card_data.get("card", {}) or {}
         official = card_obj.get("Official", {}) or {}
         official_role = int(official.get("role", 0) or 0)
+        official_title = str(official.get("title", "") or "")
         owner_name = it.get("owner", {}).get("name", f"UP_{mid}")
         title = it.get("title", "")
 
-        if official_role in (3, 4, 5, 6) or OFFICIAL_TITLE_RE.search(title) or OFFICIAL_NAME_RE.search(owner_name):
+        is_celebrity = bool(
+            re.search(
+                r"(冠军|运动员|演员|歌手|导演|主持人|作家|明星|官方|卫视|新闻|工作室|传媒|机构)",
+                official_title,
+            )
+        )
+        if (
+            official_role in (3, 4, 5, 6)
+            or is_celebrity
+            or OFFICIAL_TITLE_RE.search(title)
+            or OFFICIAL_NAME_RE.search(owner_name)
+        ):
             skipped_official += 1
             continue
 

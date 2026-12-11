@@ -581,7 +581,13 @@ export function BreakoutScoutApp({
             {[
               { label: t.statTop, val: String(activeStats.total), cls: "text-foreground" },
               { label: t.statUnsigned, val: String(activeStats.unsigned), cls: "text-emerald-600 dark:text-emerald-400" },
-              { label: t.statEmails, val: String(activeStats.emails), cls: "text-sky-600 dark:text-sky-400" },
+              effectiveSource === "bilibili"
+                ? {
+                    label: "百万播放黑马",
+                    val: String(bilibili.creators.filter((c) => c.breakoutViews >= 1_000_000).length),
+                    cls: "text-pink-600 dark:text-pink-400",
+                  }
+                : { label: t.statEmails, val: String(activeStats.emails), cls: "text-sky-600 dark:text-sky-400" },
               { label: t.statMax, val: `${activeStats.maxOutlier}×`, cls: "text-orange-600 dark:text-orange-400" },
             ].map((k) => (
               <div
@@ -599,39 +605,43 @@ export function BreakoutScoutApp({
 
         {/* EN-ONLY SLIM INLINE DAILY EMAIL DIGEST BAR */}
         {lang === "en" && (
-          <section className="mt-5 flex flex-col justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/[0.07] via-sky-500/[0.05] to-transparent px-4 py-3 sm:flex-row sm:items-center">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 font-bold text-white">
-                <Mail className="size-3" />
-                {t.digestInlineLabel}
-              </span>
-              <span className="font-medium text-foreground">{t.digestInlineHint}</span>
-            </div>
-            <form
-              onSubmit={(e) => handleSubscribe(e, "inline")}
-              className="flex shrink-0 items-center gap-2"
-            >
-              <input
-                type="email"
-                required
-                value={digestEmail}
-                onChange={(e) => setDigestEmail(e.target.value)}
-                placeholder={t.digestEmailPlaceholder}
-                className="h-8 w-52 rounded-full border border-border bg-background px-3 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-emerald-500"
-              />
-              <Button
-                type="submit"
-                size="sm"
-                disabled={digestBusy}
-                className="h-8 rounded-full px-3.5 text-xs font-bold"
+          <section className="mt-5 flex flex-col gap-2 rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/[0.07] via-sky-500/[0.05] to-transparent px-4 py-3">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 font-bold text-white">
+                  <Mail className="size-3" />
+                  {t.digestInlineLabel}
+                </span>
+                <span className="font-medium text-foreground">{t.digestInlineHint}</span>
+              </div>
+              <form
+                onSubmit={(e) => handleSubscribe(e, "inline")}
+                className="flex shrink-0 items-center gap-2"
               >
-                {digestBusy ? t.digestBusy : "Subscribe Free"}
-              </Button>
-            </form>
+                <input
+                  type="email"
+                  required
+                  value={digestEmail}
+                  onChange={(e) => setDigestEmail(e.target.value)}
+                  placeholder={t.digestEmailPlaceholder}
+                  className="h-8 w-52 rounded-full border border-border bg-background px-3 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-emerald-500"
+                />
+                <Button
+                  type="submit"
+                  size="sm"
+                  disabled={digestBusy}
+                  className="h-8 rounded-full px-3.5 text-xs font-bold"
+                >
+                  {digestBusy ? t.digestBusy : "Subscribe Free"}
+                </Button>
+              </form>
+            </div>
             {digestFeedback && (
               <p
-                className={`text-xs font-semibold sm:hidden ${
-                  digestFeedback.ok ? "text-emerald-700 dark:text-emerald-300" : "text-red-600"
+                className={`text-xs font-semibold ${
+                  digestFeedback.ok
+                    ? "text-emerald-700 dark:text-emerald-300"
+                    : "text-red-600 dark:text-red-400"
                 }`}
               >
                 {digestFeedback.text}
@@ -863,17 +873,19 @@ export function BreakoutScoutApp({
               {t.unsignedOnly}
             </button>
 
-            <button
-              type="button"
-              onClick={() => setEmailOnly((v) => !v)}
-              className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                emailOnly
-                  ? "border-sky-500 bg-sky-500/15 text-sky-700 dark:text-sky-300"
-                  : "border-border bg-background text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {t.emailOnly}
-            </button>
+            {effectiveSource !== "bilibili" && (
+              <button
+                type="button"
+                onClick={() => setEmailOnly((v) => !v)}
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                  emailOnly
+                    ? "border-sky-500 bg-sky-500/15 text-sky-700 dark:text-sky-300"
+                    : "border-border bg-background text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {t.emailOnly}
+              </button>
+            )}
 
             {[0, 5, 10, 30].map((m) => (
               <button
