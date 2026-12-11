@@ -1,0 +1,9 @@
+# BreakoutScout
+
+> BreakoutScout is a B2B Rising Creator & Viral Outlier Intelligence platform for talent agencies, UGC agencies, MCNs, and DTC brands. It tracks 5k–85k rising creators across YouTube (with TikTok/Instagram expansion), computes true Outlier Scores (breakout video views vs channel median), detects unsigned/no-agency signals, extracts public business emails, and breaks down winning content hooks.
+
+## Positioning & Pricing
+- **Target Buyers**: Boutique talent agencies, UGC agencies, DTC sponsor teams, indie MCNs looking for early-stage creators before enterprise tools ($199–$299/mo) surface them.
+- **Free Weekly Radar**: Top 15 rising unsigned creators + hook archetypes unlocked free every week with sample CSV export.
+- **Scout Pro**: $49/month — full rising creator database, unsigned filter, direct public business emails, CSV export, weekly alert digest.
+- **Agency Team**: $149/month — custom niche watchlists, 5 seats, priority TikTok/IG + YouTube cross-platform radar.
