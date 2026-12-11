@@ -39,6 +39,10 @@ import type { CreatorRecord, CreatorSnapshot } from "@/lib/types";
 type Lang = "en" | "zh";
 type ViewMode = "grid" | "table";
 type ScopeMode = "top30" | "top100";
+type RegionMode = "all" | "tier1";
+type SortMode = "outlier" | "views" | "subs_asc";
+
+const TIER1_COUNTRIES = new Set(["US", "GB", "CA", "AU", "NZ", "IE", "DE", "FR", "NL", "SE"]);
 
 function fmtNum(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
@@ -83,7 +87,12 @@ const COPY = {
     clickInspect: "Click any card for 12-video chart & pitch email",
     statusDirect: "Unsigned · Direct",
     statusLikely: "Likely Unsigned",
-    statusManaged: "Managed",
+    statusManaged: "Agency / Custom Domain",
+    regionAll: "All Regions",
+    regionTier1: "Tier-1 (US·UK·CA·AU)",
+    sortOutlier: "Outlier ↓",
+    sortViews: "Views ↓",
+    sortSubs: "Smallest Subs ↑",
     drawerChartTitle: "Last 12 Uploads Trajectory (Outlier vs Median)",
     drawerHookTitle: "Why It Broke Out",
     drawerPitchTitle: "1-Click Personalized Cold Pitch",
@@ -131,7 +140,7 @@ const COPY = {
     dailyPill: "每日自动更新榜单",
     heroTitle: "今日 Top 100 飙升新人与超额爆款雷达。",
     heroSub:
-      "每天定时由 GitHub Actions 自动抓取 8 大赛道真实公域数据。全站 100 位达人封面墙、近 12 期播放走势图、未签约信号与建联话术 **100% 免费畅刷**。",
+      "每天定时由 GitHub Actions 自动抓取 8 大赛道真实公域数据。全站 100 位达人封面墙、近 12 期播放走势图、未签约信号与建联话术 100% 免费畅刷。",
     statTop: "今日入榜",
     statUnsigned: "疑似未签约",
     statEmails: "公开商务邮箱",
@@ -150,7 +159,12 @@ const COPY = {
     clickInspect: "点击任意卡片查看近 12 条播放走势图 + 一键复制建联邮件",
     statusDirect: "未签约 · 直连",
     statusLikely: "大概率独立",
-    statusManaged: "已签约机构",
+    statusManaged: "机构 / 企业域名",
+    regionAll: "全部地区",
+    regionTier1: "欧美 Tier-1",
+    sortOutlier: "爆款倍数 ↓",
+    sortViews: "播放量 ↓",
+    sortSubs: "小号优先 ↑",
     drawerChartTitle: "近 12 条视频播放量走势（橙色为爆款异动）",
     drawerHookTitle: "爆款钩子拆解",
     drawerPitchTitle: "一键复制定制建联邮件（可直贴 Gmail / Sellbird）",
@@ -204,6 +218,8 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
   const [selectedNiche, setSelectedNiche] = useState<string>("ALL");
   const [selectedFormat, setSelectedFormat] = useState<string>("ALL");
   const [selectedHook, setSelectedHook] = useState<string>("ALL");
+  const [regionMode, setRegionMode] = useState<RegionMode>("all");
+  const [sortMode, setSortMode] = useState<SortMode>("outlier");
   const [unsignedOnly, setUnsignedOnly] = useState<boolean>(false);
   const [emailOnly, setEmailOnly] = useState<boolean>(false);
   const [minOutlier, setMinOutlier] = useState<number>(0);
@@ -233,10 +249,11 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return scopedCreators.filter((c) => {
+    const list = scopedCreators.filter((c) => {
       if (selectedNiche !== "ALL" && c.niche !== selectedNiche) return false;
       if (selectedFormat !== "ALL" && c.format !== selectedFormat) return false;
       if (selectedHook !== "ALL" && c.hookArchetype !== selectedHook) return false;
+      if (regionMode === "tier1" && !TIER1_COUNTRIES.has(c.country)) return false;
       if (unsignedOnly && c.agencyStatus === "managed") return false;
       if (emailOnly && !c.publicEmail) return false;
       if (minOutlier > 0 && c.outlierScore < minOutlier) return false;
@@ -246,7 +263,12 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
       }
       return true;
     });
-  }, [scopedCreators, selectedNiche, selectedFormat, selectedHook, unsignedOnly, emailOnly, minOutlier, query]);
+    return [...list].sort((a, b) => {
+      if (sortMode === "views") return b.breakoutViews - a.breakoutViews;
+      if (sortMode === "subs_asc") return a.subscribers - b.subscribers;
+      return b.outlierScore - a.outlierScore || b.breakoutViews - a.breakoutViews;
+    });
+  }, [scopedCreators, selectedNiche, selectedFormat, selectedHook, regionMode, sortMode, unsignedOnly, emailOnly, minOutlier, query]);
 
   const openDossier = (c: CreatorRecord) => {
     setActiveCreator(c);
@@ -603,6 +625,29 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                   {fmt === "ALL" ? t.allFormats : fmt}
                 </button>
               ))}
+
+              <button
+                type="button"
+                onClick={() => setRegionMode((r) => (r === "all" ? "tier1" : "all"))}
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                  regionMode === "tier1"
+                    ? "border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300"
+                    : "border-border bg-background text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {regionMode === "tier1" ? t.regionTier1 : t.regionAll}
+              </button>
+
+              <select
+                aria-label="Sort creators"
+                value={sortMode}
+                onChange={(e) => setSortMode(e.target.value as SortMode)}
+                className="h-7 rounded-full border border-border bg-background px-2.5 text-[11px] font-semibold text-foreground outline-none focus:border-emerald-500"
+              >
+                <option value="outlier">{t.sortOutlier}</option>
+                <option value="views">{t.sortViews}</option>
+                <option value="subs_asc">{t.sortSubs}</option>
+              </select>
 
               <button
                 type="button"
@@ -1220,7 +1265,7 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                 {t.openChannel}
                 <ExternalLink className="size-3" />
               </a>
-              {activeCreator.publicEmail && (
+              {activeCreator.publicEmail && !activeCreator.emailMasked ? (
                 <a
                   href={`mailto:${activeCreator.publicEmail}`}
                   className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/12 px-3.5 py-2 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300"
@@ -1228,7 +1273,16 @@ export function BreakoutScoutApp({ snapshot }: { snapshot: CreatorSnapshot }) {
                   <Mail className="size-3.5" />
                   {activeCreator.publicEmail}
                 </a>
-              )}
+              ) : activeCreator.emailMasked ? (
+                <a
+                  href="#pricing"
+                  onClick={() => setActiveCreator(null)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/12 px-3.5 py-2 font-mono text-xs font-semibold text-amber-800 dark:text-amber-200"
+                >
+                  <Mail className="size-3.5" />
+                  {activeCreator.publicEmail} · Unlock $9/mo
+                </a>
+              ) : null}
             </div>
 
             {/* 1-Click Tailored Pitch Email Box */}

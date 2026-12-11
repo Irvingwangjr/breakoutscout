@@ -48,6 +48,7 @@ export interface CreatorRecord {
   engagementRate: number;
   agencyStatus: AgencyStatus;
   publicEmail: string | null;
+  emailMasked?: boolean;
   scoutScore: number;
   isNewToday?: boolean;
   subsDelta?: number | null;

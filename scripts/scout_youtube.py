@@ -119,6 +119,10 @@ PERSONAL_DOMAINS = {
     "me.com",
 }
 NON_LATIN_RE = re.compile(r"[\u0900-\u0D7F\u0600-\u06FF\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF\u0400-\u04FF]")
+CORPORATE_AD_RE = re.compile(
+    r"\b(mutual\s+fund|bank\b|insurance|asset\s+management|pvt\.?\s*ltd|llc\b|inc\.|corp\.|securities|amc\b|wealth\s+management)\b",
+    re.IGNORECASE,
+)
 ISO_DUR_RE = re.compile(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?")
 
 
@@ -149,7 +153,7 @@ def chunked(seq, size):
         yield seq[i : i + size]
 
 
-def detect_agency_and_email(text: str):
+def detect_agency_and_email(text: str, channel_name: str = "", handle: str = ""):
     lower = text.lower()
     emails = [
         e
@@ -166,11 +170,15 @@ def detect_agency_and_email(text: str):
 
     if email:
         domain = email.split("@", 1)[1].lower()
-        if domain in PERSONAL_DOMAINS or any(
-            k in lower for k in ("business", "collab", "inquir", "sponsor", "partner")
-        ):
+        if domain in PERSONAL_DOMAINS:
             return "unsigned_direct", email
-        return "likely_unsigned", email
+        # Check if custom domain belongs to the creator themselves (e.g. evan@evanburger.com)
+        domain_root = re.sub(r"[^a-z0-9]", "", domain.split(".")[0])
+        name_slug = re.sub(r"[^a-z0-9]", "", (channel_name + " " + handle).lower())
+        if len(domain_root) >= 4 and (domain_root in name_slug or (len(name_slug) >= 4 and name_slug[:6] in domain_root)):
+            return "unsigned_direct", email
+        # Any other third-party corporate domain (e.g. team-hyphen.com, genflow.com) -> managed / agency
+        return "managed", email
 
     return "likely_unsigned", None
 
@@ -273,7 +281,7 @@ def main():
                     continue
                 snip = ch["snippet"]
                 title = snip.get("title", "")
-                if NON_LATIN_RE.search(title):
+                if NON_LATIN_RE.search(title) or CORPORATE_AD_RE.search(title):
                     continue
                 qualifying.append(
                     {
@@ -395,9 +403,11 @@ def main():
         if any(tok in top_vid["title"].lower() for tok in ("#tamil", "ternyata", "tertulia", "mujhe")):
             continue
 
-        other_views = sorted([v["views"] for v in vids if v["id"] != top_vid["id"]])
-        median_views = int(statistics.median(other_views)) if other_views else 1
-        outlier_score = round(top_vid["views"] / max(median_views, 100), 1)
+        # Compute baseline median using same-format videos (Shorts vs Long-Form) when >=3 exist
+        same_fmt_other = sorted([v["views"] for v in vids if v["id"] != top_vid["id"] and v["isShort"] == top_vid["isShort"]])
+        other_views = same_fmt_other if len(same_fmt_other) >= 3 else sorted([v["views"] for v in vids if v["id"] != top_vid["id"]])
+        median_views = int(statistics.median(other_views)) if other_views else 300
+        outlier_score = round(top_vid["views"] / max(median_views, 300), 1)
 
         if top_vid["views"] < 4_500 or outlier_score < 1.8:
             continue
@@ -411,7 +421,9 @@ def main():
         combined_text = (
             ch["description"] + "\n" + "\n".join(v["description"][:400] for v in vids[:3])
         )
-        agency_status, public_email = detect_agency_and_email(combined_text)
+        agency_status, public_email = detect_agency_and_email(
+            combined_text, ch["title"], ch.get("customUrl", "")
+        )
         hook_archetype, hook_insight = classify_hook(
             top_vid["title"], outlier_score, ch["niche"]
         )
@@ -490,11 +502,9 @@ def main():
             }
         )
 
-    # Sort by composite scoutScore & outlierScore, take Daily Top 100!
+    # Sort strictly by pure Outlier Score descending so #1 always equals maxOutlier (zero confusing jumps)
     records.sort(
         key=lambda r: (
-            r["agencyStatus"] != "managed",
-            r["country"] in TIER1,
             r["outlierScore"],
             r["breakoutViews"],
         ),
