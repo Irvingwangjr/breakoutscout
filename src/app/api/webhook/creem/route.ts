@@ -10,6 +10,7 @@ export async function POST(request: Request) {
     request.headers.get("x-creem-signature");
 
   if (!verifyWebhookSignature(rawBody, signature, secret)) {
+    console.warn(JSON.stringify({ level: "warn", event: "webhook_invalid_signature" }));
     return NextResponse.json({ error: "Invalid webhook signature" }, { status: 401 });
   }
 
@@ -20,6 +21,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
   }
 
+  console.log(JSON.stringify({ level: "info", event: "webhook_received", eventType: parsed.eventType || "checkout.completed", id: parsed.id || "evt_sandbox" }));
   return NextResponse.json({
     ok: true,
     received: parsed.eventType || "checkout.completed",

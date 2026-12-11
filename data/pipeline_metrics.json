@@ -1,0 +1,14 @@
+{
+  "status": "ok",
+  "editionDate": "2026-12-11",
+  "lastRunAt": "2026-12-11T11:13:46.172506+00:00",
+  "durationSec": 58.4,
+  "quotaUsed": 2468,
+  "quotaLimit": 10000,
+  "candidateChannels": 498,
+  "qualifyingChannels": 138,
+  "videosAnalyzed": 1524,
+  "creatorsPublished": 100,
+  "unsignedCount": 100,
+  "directEmailCount": 41
+}

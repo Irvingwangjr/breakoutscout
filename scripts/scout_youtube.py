@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-BreakoutScout — YouTube Data API v3 Rising Creator & Outlier Pipeline.
-Finds 5k–85k subscriber rising creators with real breakout videos (high Outlier Score)
-and detects unsigned/no-agency signals from public channel & video descriptions.
+BreakoutScout — Daily Top 100 Rising Creator & Viral Outlier Pipeline.
+Scans 8 high-demand niches via YouTube Data API v3, computes true Outlier Scores,
+captures each creator's last 10–12 upload views for sparkline charts, detects
+unsigned/no-agency signals, and saves Today's Top 100 snapshot (JSON + CSV).
 """
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
 import datetime as dt
 import json
@@ -12,9 +14,9 @@ import math
 import os
 import re
 import statistics
+import time
 import urllib.parse
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,26 +37,47 @@ def load_env_key() -> str:
 API_KEY = load_env_key()
 QUOTA_USED = 0
 
+# 8 high-velocity niches × 3 focused queries = 24 searches (~2,400 units, <25% of daily free quota)
 NICHES = {
-    "Fitness & Running": [
-        "hybrid athlete training vlog",
-        "marathon prep running routine",
-        "gym workout transformation honest",
+    "AI & Tech Tools": [
+        "claude code cursor workflow tutorial",
+        "ai apps productivity honest review",
+        "macbook setup tech desk tour",
     ],
     "Beauty & Skincare": [
-        "skincare routine glass skin honest review",
+        "korean skincare routine honest review",
         "sephora makeup haul try on",
-        "dermatologist skincare routine morning",
+        "clean girl makeup routine tutorial",
     ],
-    "AI & Tech Tools": [
-        "claude code workflow tutorial",
-        "ai productivity apps honest review",
-        "solo developer saas build",
+    "Fitness & Running": [
+        "hybrid athlete marathon training vlog",
+        "gym workout split science based",
+        "pilates running glow up routine",
     ],
-    "Fashion & Lifestyle": [
-        "capsule wardrobe outfit ideas try on",
-        "everyday carry desk setup minimal",
-        "nyc apartment tour day in my life",
+    "Fashion & Try-On": [
+        "capsule wardrobe outfit ideas styling",
+        "uniqlo zara haul try on review",
+        "everyday outfits fall winter lookbook",
+    ],
+    "Home & Desk Setup": [
+        "minimalist desk setup tour 2026",
+        "small apartment makeover tour ikea",
+        "cozy home organization amazon finds",
+    ],
+    "Food & Cooking": [
+        "high protein meal prep easy recipes",
+        "weeknight dinner recipes 15 minutes",
+        "coffee espresso bar setup at home",
+    ],
+    "Personal Finance": [
+        "investing for beginners index funds",
+        "budgeting paycheck routine realistic",
+        "side hustle income breakdown honest",
+    ],
+    "Indie Dev & SaaS": [
+        "indie hacker micro saas build in public",
+        "ios app development swiftui launch",
+        "solo founder revenue breakdown saas",
     ],
 }
 
@@ -71,7 +94,6 @@ AGENCY_PATTERNS = [
     r"wmeagency\.com",
     r"caa\.com",
     r"select\.co\b",
-    r"underscorer?\b",
     r"talentx",
     r"studio71",
     r"gleamfutures",
@@ -81,10 +103,33 @@ AGENCY_PATTERNS = [
     r"genflow\.com",
     r"outreachtalentgroup\.com",
     r"talentgroup",
+    r"standard\.tv",
+    r"nebula\.tv",
 ]
 
 EMAIL_RE = re.compile(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}")
-PERSONAL_DOMAINS = {"gmail.com", "outlook.com", "icloud.com", "hotmail.com", "yahoo.com", "proton.me", "protonmail.com", "me.com"}
+PERSONAL_DOMAINS = {
+    "gmail.com",
+    "outlook.com",
+    "icloud.com",
+    "hotmail.com",
+    "yahoo.com",
+    "proton.me",
+    "protonmail.com",
+    "me.com",
+}
+NON_LATIN_RE = re.compile(r"[\u0900-\u0D7F\u0600-\u06FF\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF\u0400-\u04FF]")
+ISO_DUR_RE = re.compile(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?")
+
+
+def parse_duration_seconds(iso: str) -> int:
+    m = ISO_DUR_RE.match(iso or "")
+    if not m:
+        return 0
+    h = int(m.group(1) or 0)
+    mins = int(m.group(2) or 0)
+    secs = int(m.group(3) or 0)
+    return h * 3600 + mins * 60 + secs
 
 
 def yt_get(endpoint: str, params: dict, cost: int = 1) -> dict:
@@ -107,9 +152,11 @@ def chunked(seq, size):
 def detect_agency_and_email(text: str):
     lower = text.lower()
     emails = [
-        e for e in EMAIL_RE.findall(text)
+        e
+        for e in EMAIL_RE.findall(text)
         if not e.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".svg"))
         and "example.com" not in e.lower()
+        and "noreply" not in e.lower()
     ]
     email = emails[0] if emails else None
 
@@ -119,70 +166,95 @@ def detect_agency_and_email(text: str):
 
     if email:
         domain = email.split("@", 1)[1].lower()
-        if domain in PERSONAL_DOMAINS or "business" in lower or "collab" in lower or "inquir" in lower:
+        if domain in PERSONAL_DOMAINS or any(
+            k in lower for k in ("business", "collab", "inquir", "sponsor", "partner")
+        ):
             return "unsigned_direct", email
         return "likely_unsigned", email
 
     return "likely_unsigned", None
 
 
-def classify_hook(title: str) -> tuple[str, str]:
+def classify_hook(title: str, outlier: float, niche: str) -> tuple[str, str]:
     t = title.lower()
-    if any(k in t for k in ("i tried", "i tested", "for 30 days", "for 7 days", "days of", "challenge")):
-        return "Experiment / Challenge", "First-person time-bound experiment hook that triggers curiosity gap."
-    if any(k in t for k in ("stop ", "don't ", "mistake", "ruining", "never ", "why you")):
-        return "Contrarian / Mistake", "Pattern-interrupt warning hook calling out a common audience mistake."
-    if any(k in t for k in (" vs ", "honest review", "worth it", "ranked", "tier list", "best ")):
-        return "Comparison / Verdict", "High-buyer-intent verdict format prized by DTC & SaaS sponsors."
-    if any(k in t for k in ("routine", "day in", "morning", "vlog", "week in", "what i eat")):
-        return "Aspirational Routine", "Parasocial routine/vlog format with strong organic product placement slots."
-    if any(k in t for k in ("how i", "how to", "guide", "tutorial", "workflow", "setup")):
-        return "Actionable Playbook", "Step-by-step utility hook driving saves, shares, and search longevity."
-    return "High-Velocity Breakout", "Outperforming channel baseline views through sharp topic-market fit."
+    if any(k in t for k in ("i tried", "i tested", "for 30 days", "for 7 days", "days of", "challenge", "i switched", "i quit")):
+        return (
+            "Experiment / Switch",
+            f"First-person test/switch narrative driving {outlier}x baseline views—strong organic slot for {niche} sponsors.",
+        )
+    if any(k in t for k in ("stop ", "don't ", "mistake", "ruining", "never ", "why you", "truth about", "nobody tells")):
+        return (
+            "Contrarian / Warning",
+            f"Pattern-interrupt mistake callout hitting {outlier}x channel median—captures high watch-time retention.",
+        )
+    if any(k in t for k in (" vs ", "honest review", "worth it", "ranked", "tier list", "best ", "under $", "haul")):
+        return (
+            "Buyer Verdict / Haul",
+            f"High-purchase-intent verdict/haul format ({outlier}x lift)—prime affiliate & DTC sponsorship vehicle.",
+        )
+    if any(k in t for k in ("routine", "day in", "morning", "vlog", "week in", "what i eat", "tour", "makeover")):
+        return (
+            "Routine / Tour",
+            f"Aspirational lifestyle/routine format ({outlier}x median) with natural mid-roll product placement.",
+        )
+    if any(k in t for k in ("how i", "how to", "guide", "tutorial", "workflow", "setup", "tips", "habits")):
+        return (
+            "Actionable Playbook",
+            f"High-save utility playbook outperforming typical uploads by {outlier}x with evergreen search tailwinds.",
+        )
+    return (
+        "Breakout Topic Hit",
+        f"Topic-market fit breakout achieving {outlier}x channel median views in {niche}.",
+    )
 
 
 def main():
-    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=35)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    t0 = time.time()
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)).strftime(
+        "%Y-%m-%dT%H:%M:%SZ"
+    )
     channel_niche: dict[str, str] = {}
 
-    print("=== Step 1: Searching recent active videos across 4 niches ===")
-    for niche, queries in NICHES.items():
-        found_before = len(channel_niche)
-        for q in queries:
+    print("=== Step 1: Searching recent videos across 8 niches (parallel) ===")
+    search_jobs = [(niche, q) for niche, queries in NICHES.items() for q in queries]
+
+    def run_search(job):
+        niche, q = job
+        res = yt_get(
+            "search",
+            {
+                "part": "snippet",
+                "type": "video",
+                "q": q,
+                "publishedAfter": since,
+                "relevanceLanguage": "en",
+                "order": "viewCount",
+                "maxResults": 35,
+            },
+            cost=100,
+        )
+        return niche, [it["snippet"]["channelId"] for it in res.get("items", [])]
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        futs = [ex.submit(run_search, job) for job in search_jobs]
+        for fut in as_completed(futs):
             try:
-                res = yt_get(
-                    "search",
-                    {
-                        "part": "snippet",
-                        "type": "video",
-                        "q": q,
-                        "publishedAfter": since,
-                        "relevanceLanguage": "en",
-                        "order": "viewCount",
-                        "maxResults": 35,
-                    },
-                    cost=100,
-                )
-                for item in res.get("items", []):
-                    cid = item["snippet"]["channelId"]
+                niche, cids = fut.result()
+                for cid in cids:
                     if cid not in channel_niche:
                         channel_niche[cid] = niche
             except Exception as e:
-                print(f"  [warn] search '{q}' failed: {e}")
-        print(f"  {niche}: +{len(channel_niche) - found_before} unique channels")
+                print(f"  [warn] search failed: {e}")
 
     all_cids = list(channel_niche.keys())
     print(f"Total unique candidate channels: {len(all_cids)} (quota used: {QUOTA_USED})")
 
-    print("=== Step 2: Fetching channel stats & filtering to 5k–85k rising creators ===")
+    print("=== Step 2: Filtering to 3k–120k rising creators ===")
     qualifying = []
     for batch in chunked(all_cids, 50):
         res = yt_get(
             "channels",
-            {
-                "part": "snippet,statistics,contentDetails",
-                "id": ",".join(batch),
-            },
+            {"part": "snippet,statistics,contentDetails", "id": ",".join(batch)},
             cost=1,
         )
         for ch in res.get("items", []):
@@ -191,7 +263,7 @@ def main():
                 continue
             subs = int(stats.get("subscriberCount", 0))
             vcount = int(stats.get("videoCount", 0))
-            if 5_000 <= subs <= 85_000 and vcount >= 8:
+            if 3_000 <= subs <= 120_000 and vcount >= 6:
                 uploads_id = (
                     ch.get("contentDetails", {})
                     .get("relatedPlaylists", {})
@@ -200,10 +272,13 @@ def main():
                 if not uploads_id:
                     continue
                 snip = ch["snippet"]
+                title = snip.get("title", "")
+                if NON_LATIN_RE.search(title):
+                    continue
                 qualifying.append(
                     {
                         "channelId": ch["id"],
-                        "title": snip.get("title", ""),
+                        "title": title,
                         "customUrl": snip.get("customUrl", ""),
                         "description": snip.get("description", ""),
                         "country": snip.get("country", "Global"),
@@ -220,17 +295,17 @@ def main():
                     }
                 )
 
-    print(f"Qualifying 5k–85k creators: {len(qualifying)} (quota used: {QUOTA_USED})")
+    print(f"Qualifying 3k–120k creators: {len(qualifying)} (quota used: {QUOTA_USED})")
 
-    # Sort to get balanced representation across niches (up to 35 per niche = ~110 channels max)
+    # Keep up to 24 per niche (~180 channels max) for rich balanced Top 100
     by_niche: dict[str, list] = {}
     for q in qualifying:
         by_niche.setdefault(q["niche"], []).append(q)
     selected = []
-    for niche, lst in by_niche.items():
-        selected.extend(lst[:30])
+    for lst in by_niche.values():
+        selected.extend(lst[:24])
 
-    print(f"=== Step 3: Pulling last 12 uploads for {len(selected)} rising creators (parallel) ===")
+    print(f"=== Step 3: Fetching last 12 uploads for {len(selected)} creators (parallel) ===")
     chan_vids: dict[str, list[str]] = {}
     all_vids = []
 
@@ -251,7 +326,7 @@ def main():
         ]
         return ch["channelId"], vids
 
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=10) as ex:
         futs = [ex.submit(fetch_uploads, ch) for ch in selected]
         for fut in as_completed(futs):
             try:
@@ -260,55 +335,71 @@ def main():
                     chan_vids[cid] = vids
                     all_vids.extend(vids)
             except Exception as e:
-                print(f"  [warn] playlist fetch failed: {e}")
+                print(f"  [warn] playlist failed: {e}")
 
-    print(f"=== Step 4: Batch-fetching stats for {len(all_vids)} videos ===")
+    print(f"=== Step 4: Batch-fetching stats & durations for {len(all_vids)} videos ===")
     vid_map: dict[str, dict] = {}
-    for batch in chunked(list(dict.fromkeys(all_vids)), 50):
-        res = yt_get(
+    unique_vids = list(dict.fromkeys(all_vids))
+
+    def fetch_vid_batch(batch):
+        return yt_get(
             "videos",
-            {
-                "part": "snippet,statistics",
-                "id": ",".join(batch),
-            },
+            {"part": "snippet,statistics,contentDetails", "id": ",".join(batch)},
             cost=1,
         )
-        for v in res.get("items", []):
-            st = v.get("statistics", {})
-            sn = v.get("snippet", {})
-            vid_map[v["id"]] = {
-                "id": v["id"],
-                "title": sn.get("title", ""),
-                "description": sn.get("description", ""),
-                "publishedAt": sn.get("publishedAt", ""),
-                "thumbnail": (
-                    sn.get("thumbnails", {}).get("high", {}).get("url")
-                    or sn.get("thumbnails", {}).get("medium", {}).get("url")
-                    or ""
-                ),
-                "views": int(st.get("viewCount", 0)),
-                "likes": int(st.get("likeCount", 0)),
-                "comments": int(st.get("commentCount", 0)),
-            }
 
-    print("=== Step 5: Computing Outlier Scores, Unsigned Signals & Hook Archetypes ===")
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futs = [ex.submit(fetch_vid_batch, b) for b in chunked(unique_vids, 50)]
+        for fut in as_completed(futs):
+            try:
+                res = fut.result()
+                for v in res.get("items", []):
+                    st = v.get("statistics", {})
+                    sn = v.get("snippet", {})
+                    cd = v.get("contentDetails", {})
+                    dur_sec = parse_duration_seconds(cd.get("duration", ""))
+                    title = sn.get("title", "")
+                    is_short = (0 < dur_sec <= 65) or ("#short" in title.lower())
+                    vid_map[v["id"]] = {
+                        "id": v["id"],
+                        "title": title,
+                        "description": sn.get("description", ""),
+                        "publishedAt": sn.get("publishedAt", ""),
+                        "thumbnail": (
+                            sn.get("thumbnails", {}).get("high", {}).get("url")
+                            or sn.get("thumbnails", {}).get("medium", {}).get("url")
+                            or ""
+                        ),
+                        "durationSec": dur_sec,
+                        "isShort": is_short,
+                        "views": int(st.get("viewCount", 0)),
+                        "likes": int(st.get("likeCount", 0)),
+                        "comments": int(st.get("commentCount", 0)),
+                    }
+            except Exception as e:
+                print(f"  [warn] videos batch failed: {e}")
+
+    print("=== Step 5: Scoring & Building Daily Top 100 ===")
     records = []
+    TIER1 = {"US", "GB", "CA", "AU", "NZ", "DE", "FR", "NL", "SE", "IE", "CH", "CZ", "SG", "Global"}
+
     for ch in selected:
         vids = [vid_map[vid] for vid in chan_vids.get(ch["channelId"], []) if vid in vid_map]
+        vids = [v for v in vids if v["views"] > 0]
         if len(vids) < 4:
             continue
 
-        views_list = [v["views"] for v in vids if v["views"] > 0]
-        if len(views_list) < 4:
+        top_vid = max(vids, key=lambda x: x["views"])
+        if NON_LATIN_RE.search(top_vid["title"]):
+            continue
+        if any(tok in top_vid["title"].lower() for tok in ("#tamil", "ternyata", "tertulia", "mujhe")):
             continue
 
-        top_vid = max(vids, key=lambda x: x["views"])
-        # Compute baseline median excluding the #1 outlier itself so the multiple reflects true lift
         other_views = sorted([v["views"] for v in vids if v["id"] != top_vid["id"]])
         median_views = int(statistics.median(other_views)) if other_views else 1
         outlier_score = round(top_vid["views"] / max(median_views, 100), 1)
 
-        if top_vid["views"] < 6_000 or outlier_score < 2.0:
+        if top_vid["views"] < 4_500 or outlier_score < 1.8:
             continue
 
         eng_rate = round(
@@ -317,9 +408,13 @@ def main():
         )
         views_to_subs = round(top_vid["views"] / max(ch["subscribers"], 1), 2)
 
-        combined_text = ch["description"] + "\n" + "\n".join(v["description"][:400] for v in vids[:3])
+        combined_text = (
+            ch["description"] + "\n" + "\n".join(v["description"][:400] for v in vids[:3])
+        )
         agency_status, public_email = detect_agency_and_email(combined_text)
-        hook_archetype, hook_insight = classify_hook(top_vid["title"])
+        hook_archetype, hook_insight = classify_hook(
+            top_vid["title"], outlier_score, ch["niche"]
+        )
 
         handle = ch["customUrl"] if ch["customUrl"] else f"@{ch['channelId'][:10]}"
         channel_url = (
@@ -328,9 +423,34 @@ def main():
             else f"https://www.youtube.com/channel/{ch['channelId']}"
         )
 
-        # Composite scout rank prioritizing unsigned + high outlier + real engagement
-        unsigned_boost = 1.35 if agency_status == "unsigned_direct" else (1.15 if agency_status == "likely_unsigned" else 0.75)
-        scout_score = round(min(99, (math.log10(max(outlier_score, 1.1)) * 38 + min(views_to_subs, 8) * 5 + min(eng_rate, 8) * 3) * unsigned_boost), 1)
+        # Chronological recent video history (oldest -> newest) for 12-bar sparkline chart
+        recent_history = [
+            {
+                "id": v["id"],
+                "title": v["title"],
+                "views": v["views"],
+                "publishedAt": v["publishedAt"][:10],
+                "isShort": v["isShort"],
+                "isBreakout": v["id"] == top_vid["id"],
+            }
+            for v in reversed(vids[:12])
+        ]
+
+        unsigned_boost = 1.25 if agency_status != "managed" else 0.75
+        tier_boost = 1.15 if ch["country"] in TIER1 else 0.9
+        scout_score = round(
+            min(
+                99.5,
+                (
+                    math.log10(max(outlier_score, 1.1)) * 42
+                    + min(views_to_subs, 10) * 4.5
+                    + min(eng_rate, 8) * 2.8
+                )
+                * unsigned_boost
+                * tier_boost,
+            ),
+            1,
+        )
 
         records.append(
             {
@@ -342,6 +462,7 @@ def main():
                 "niche": ch["niche"],
                 "country": ch["country"] or "Global",
                 "platform": "YouTube",
+                "format": "Shorts" if top_vid["isShort"] else "Long-Form",
                 "subscribers": ch["subscribers"],
                 "medianViews": median_views,
                 "breakoutViews": top_vid["views"],
@@ -360,53 +481,135 @@ def main():
                     "views": top_vid["views"],
                     "likes": top_vid["likes"],
                     "comments": top_vid["comments"],
+                    "durationSec": top_vid["durationSec"],
+                    "isShort": top_vid["isShort"],
                 },
+                "recentHistory": recent_history,
                 "hookArchetype": hook_archetype,
                 "hookInsight": hook_insight,
             }
         )
 
-    records.sort(key=lambda r: (r["agencyStatus"] != "managed", r["outlierScore"], r["breakoutViews"]), reverse=True)
+    # Sort by composite scoutScore & outlierScore, take Daily Top 100!
+    records.sort(
+        key=lambda r: (
+            r["agencyStatus"] != "managed",
+            r["country"] in TIER1,
+            r["outlierScore"],
+            r["breakoutViews"],
+        ),
+        reverse=True,
+    )
+    top_100 = records[:100]
+    for idx, rec in enumerate(top_100, start=1):
+        rec["rank"] = idx
 
+    # Compute Daily Hook Formula leaderboard
+    hook_buckets: dict[str, list[float]] = {}
+    for r in top_100:
+        hook_buckets.setdefault(r["hookArchetype"], []).append(r["outlierScore"])
+    hook_trends = sorted(
+        [
+            {
+                "archetype": k,
+                "count": len(v),
+                "avgOutlier": round(sum(v) / len(v), 1),
+                "maxOutlier": round(max(v), 1),
+            }
+            for k, v in hook_buckets.items()
+        ],
+        key=lambda x: (x["count"], x["avgOutlier"]),
+        reverse=True,
+    )
+
+    today_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    history_dir = DATA_DIR / "history"
+    history_dir.mkdir(parents=True, exist_ok=True)
+
+    # Compare with most recent prior history file (if any) to compute 24h delta & NEW badge
+    prev_map = {}
+    prior_files = sorted(p for p in history_dir.glob("*.json") if p.stem < today_str)
+    if prior_files:
+        try:
+            prev_snap = json.loads(prior_files[-1].read_text())
+            prev_map = {c["id"]: c for c in prev_snap.get("creators", [])}
+        except Exception:
+            prev_map = {}
+
+    for rec in top_100:
+        prev = prev_map.get(rec["id"])
+        rec["isNewToday"] = prev is None if prev_map else True
+        rec["subsDelta"] = (rec["subscribers"] - prev["subscribers"]) if prev else None
+
+    duration_sec = round(time.time() - t0, 1)
     snapshot = {
+        "editionDate": today_str,
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "source": "YouTube Data API v3 (Live Public Snapshot)",
+        "source": "YouTube Data API v3 · Daily Automated Radar",
         "quotaUsed": QUOTA_USED,
-        "totalCreators": len(records),
-        "unsignedCount": sum(1 for r in records if r["agencyStatus"] != "managed"),
-        "directEmailCount": sum(1 for r in records if r["publicEmail"]),
-        "maxOutlier": max((r["outlierScore"] for r in records), default=0),
+        "durationSec": duration_sec,
+        "totalCreators": len(top_100),
+        "unsignedCount": sum(1 for r in top_100 if r["agencyStatus"] != "managed"),
+        "directEmailCount": sum(1 for r in top_100 if r["publicEmail"]),
+        "shortsCount": sum(1 for r in top_100 if r["format"] == "Shorts"),
+        "maxOutlier": max((r["outlierScore"] for r in top_100), default=0),
         "niches": list(NICHES.keys()),
-        "creators": records,
+        "hookTrends": hook_trends,
+        "creators": top_100,
     }
 
     json_path = DATA_DIR / "creators_snapshot.json"
     json_path.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False))
+    (history_dir / f"{today_str}.json").write_text(json.dumps(snapshot, indent=2, ensure_ascii=False))
+
+    metrics = {
+        "status": "ok",
+        "editionDate": today_str,
+        "lastRunAt": snapshot["generatedAt"],
+        "durationSec": duration_sec,
+        "quotaUsed": QUOTA_USED,
+        "quotaLimit": 10000,
+        "candidateChannels": len(all_cids),
+        "qualifyingChannels": len(qualifying),
+        "videosAnalyzed": len(vid_map),
+        "creatorsPublished": len(top_100),
+        "unsignedCount": snapshot["unsignedCount"],
+        "directEmailCount": snapshot["directEmailCount"],
+    }
+    (DATA_DIR / "pipeline_metrics.json").write_text(json.dumps(metrics, indent=2))
 
     csv_path = DATA_DIR / "creators_snapshot.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow([
-            "Name", "Handle", "Niche", "Country", "Subscribers", "Median Views",
-            "Breakout Views", "Outlier Score", "Views/Subs", "Engagement %",
-            "Agency Status", "Public Email", "Breakout Video Title", "Hook Archetype",
-            "Channel URL", "Video URL"
-        ])
-        for r in records:
-            w.writerow([
-                r["name"], r["handle"], r["niche"], r["country"], r["subscribers"],
-                r["medianViews"], r["breakoutViews"], f"{r['outlierScore']}x",
-                f"{r['viewsToSubs']}x", f"{r['engagementRate']}%",
-                r["agencyStatus"], r["publicEmail"] or "", r["breakoutVideo"]["title"],
-                r["hookArchetype"], r["channelUrl"], r["breakoutVideo"]["url"]
-            ])
+        w.writerow(
+            [
+                "Rank", "Name", "Handle", "Niche", "Format", "Country", "Subscribers",
+                "Median Views", "Breakout Views", "Outlier Score", "Views/Subs",
+                "Engagement %", "Agency Status", "Public Email", "Breakout Video Title",
+                "Hook Archetype", "Channel URL", "Video URL",
+            ]
+        )
+        for r in top_100:
+            w.writerow(
+                [
+                    r["rank"], r["name"], r["handle"], r["niche"], r["format"],
+                    r["country"], r["subscribers"], r["medianViews"], r["breakoutViews"],
+                    f"{r['outlierScore']}x", f"{r['viewsToSubs']}x", f"{r['engagementRate']}%",
+                    r["agencyStatus"], r["publicEmail"] or "", r["breakoutVideo"]["title"],
+                    r["hookArchetype"], r["channelUrl"], r["breakoutVideo"]["url"],
+                ]
+            )
 
-    print(f"\nDONE! Saved {len(records)} REAL rising creators to {json_path}")
-    print(f"  Unsigned: {snapshot['unsignedCount']} | Direct Emails: {snapshot['directEmailCount']} | Max Outlier: {snapshot['maxOutlier']}x | Quota Used: {QUOTA_USED}/10000")
-    print("\nTop 8 Sample Creators:")
-    for r in records[:8]:
-        print(f"  [{r['niche']}] {r['name']} ({r['subscribers']:,} subs) | {r['outlierScore']}x outlier ({r['breakoutViews']:,} vs {r['medianViews']:,} med) | {r['agencyStatus']} | email={r['publicEmail']} | '{r['breakoutVideo']['title'][:60]}'")
+    print(
+        f"\nDONE! Daily Top {len(top_100)} ({today_str}) saved -> {json_path}\n"
+        f"  Unsigned: {snapshot['unsignedCount']} | Emails: {snapshot['directEmailCount']} | Shorts: {snapshot['shortsCount']} | Max Outlier: {snapshot['maxOutlier']}x | Quota: {QUOTA_USED}/10000"
+    )
+    print("\nTop 8 Today:")
+    for r in top_100[:8]:
+        print(
+            f"  #{r['rank']:02d} [{r['niche']} · {r['format']}] {r['name']} ({r['country']}, {r['subscribers']:,}) | {r['outlierScore']}x ({r['breakoutViews']:,}/{r['medianViews']:,}) | {r['agencyStatus']} | {r['publicEmail']}"
+        )
 
 
 if __name__ == "__main__":

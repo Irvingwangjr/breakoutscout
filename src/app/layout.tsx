@@ -41,9 +41,9 @@ const JSON_LD = {
   description:
     "B2B Rising Creator & Viral Outlier Intelligence SaaS tracking 5k–85k creators with breakout video multiples (Outlier Score), unsigned agency detection, and public business email extraction.",
   offers: [
-    { "@type": "Offer", name: "Free Weekly Top 15", price: "0", priceCurrency: "USD" },
-    { "@type": "Offer", name: "Scout Pro", price: "49", priceCurrency: "USD" },
-    { "@type": "Offer", name: "Agency Team", price: "149", priceCurrency: "USD" },
+    { "@type": "Offer", name: "Daily Top 100 Free", price: "0", priceCurrency: "USD" },
+    { "@type": "Offer", name: "Early Bird Pro", price: "9", priceCurrency: "USD" },
+    { "@type": "Offer", name: "Today's Full CSV Pack", price: "19", priceCurrency: "USD" },
   ],
 };
 

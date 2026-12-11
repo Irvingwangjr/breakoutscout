@@ -1,19 +1,19 @@
 import crypto from "crypto";
 
 export const PLANS = {
-  scout_pro: {
-    id: "scout_pro",
-    name: "BreakoutScout Pro",
-    amountCents: 4900,
+  early_pro: {
+    id: "early_pro",
+    name: "Early Bird Pro",
+    amountCents: 900,
     currency: "USD",
     interval: "month",
   },
-  agency_team: {
-    id: "agency_team",
-    name: "Agency Team Radar",
-    amountCents: 14900,
+  full_csv_pack: {
+    id: "full_csv_pack",
+    name: "Today's Top 100 CSV + Emails Pack",
+    amountCents: 1900,
     currency: "USD",
-    interval: "month",
+    interval: "once",
   },
 } as const;
 

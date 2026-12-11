@@ -1,0 +1,48 @@
+name: Daily Top 100 Creator Radar
+
+on:
+  schedule:
+    # Runs daily at 06:00 UTC (14:00 BJT / 02:00 EST)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-daily-top-100:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run YouTube Daily Top 100 Scout Pipeline
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 scripts/scout_youtube.py
+
+      - name: Validate snapshot quality gate
+        run: node --test tests/*.test.mjs
+
+      - name: Commit & push updated Daily Top 100 snapshot
+        run: |
+          git config user.name "breakoutscout-bot"
+          git config user.email "bot@breakoutscout.local"
+          git add data/creators_snapshot.json data/creators_snapshot.csv data/pipeline_metrics.json data/history/
+          if git diff --cached --quiet; then
+            echo "No snapshot changes to commit."
+            exit 0
+          fi
+          DATE=$(date -u +%Y-%m-%d)
+          git commit -m "chore(data): daily Top 100 creator radar refresh (${DATE})"
+          git push
