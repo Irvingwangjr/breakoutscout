@@ -1,0 +1,5495 @@
+{
+  "editionDate": "2026-12-12",
+  "generatedAt": "2026-12-12T04:52:08.459299+00:00",
+  "source": "YouTube Data API v3 · Daily Automated Radar",
+  "quotaUsed": 866,
+  "durationSec": 8.7,
+  "totalCreators": 37,
+  "unsignedCount": 35,
+  "directEmailCount": 14,
+  "shortsCount": 15,
+  "maxOutlier": 80.1,
+  "niches": [
+    "AI & Tech Tools",
+    "Beauty & Skincare",
+    "Fitness & Running",
+    "Fashion & Try-On",
+    "Home & Desk Setup",
+    "Food & Cooking",
+    "Personal Finance",
+    "Indie Dev & SaaS"
+  ],
+  "hookTrends": [
+    {
+      "archetype": "Breakout Topic Hit",
+      "count": 25,
+      "avgOutlier": 16.7,
+      "maxOutlier": 56.4
+    },
+    {
+      "archetype": "Actionable Playbook",
+      "count": 4,
+      "avgOutlier": 25.9,
+      "maxOutlier": 80.1
+    },
+    {
+      "archetype": "Routine / Tour",
+      "count": 3,
+      "avgOutlier": 5.0,
+      "maxOutlier": 8.2
+    },
+    {
+      "archetype": "Buyer Verdict / Haul",
+      "count": 3,
+      "avgOutlier": 4.6,
+      "maxOutlier": 9.4
+    },
+    {
+      "archetype": "Experiment / Switch",
+      "count": 2,
+      "avgOutlier": 7.2,
+      "maxOutlier": 11.8
+    }
+  ],
+  "creators": [
+    {
+      "id": "UC3KCk2ymSU3cuD5TTpR-3ew",
+      "name": "Kenna McClellan",
+      "handle": "@kennarwood",
+      "channelUrl": "https://www.youtube.com/@kennarwood",
+      "avatar": "https://yt3.ggpht.com/MuCZVvo5-MBUelFDRJvWpPWCEsJN2VMwfIN5ZzpGED_RolcOJa8EfEucrD0tXJdwZNNU5sZ1JQ=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Beauty & Skincare",
+      "nicheZh": "美妆 & 护肤",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 109000,
+      "medianViews": 2019,
+      "breakoutViews": 161806,
+      "outlierScore": 80.1,
+      "viewsToSubs": 1.48,
+      "engagementRate": 0.74,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": "https://linktr.ee/ken_mcclellan_"
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "vg6Gr1ep2pI",
+        "title": "Just recreating for the holidays because this how is magic  #easyhairstyles #holidayhair",
+        "url": "https://www.youtube.com/watch?v=vg6Gr1ep2pI",
+        "thumbnail": "https://i.ytimg.com/vi/vg6Gr1ep2pI/hqdefault.jpg",
+        "publishedAt": "2026-12-10",
+        "views": 161806,
+        "likes": 1180,
+        "comments": 11,
+        "durationSec": 16,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "0clnPuEBRpM",
+          "title": "You won’t catch me out here with a basic bun when I can always spice it up 🙂‍↔️🤌🏻",
+          "views": 1573,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "KNPBdz-k1BU",
+          "title": "NEXT MONTH I PUSH A HUMAN OUT OF ME?!😅😅 guys im feeling all the emotions but love the holidays so",
+          "views": 2570,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "_57MIzGjc4E",
+          "title": "Complicates things for us but in a good way ;) sorry I had to 😂 #pregnancy #thirdtrimesterbelike",
+          "views": 11040,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "uKulH3-VttU",
+          "title": "This was a little bit trust the process and my first time trying out scarf curls, have you guys",
+          "views": 5939,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "MZ4ldYQZlJU",
+          "title": "The best facial for a dry skin girl especially as we’re getting in the cold weather 🤌🏻🤌🏻🤌🏻",
+          "views": 1341,
+          "publishedAt": "2026-12-10",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "zDe_1KPnQLA",
+          "title": "Part two of cute & easy ways to style your hair with fun accessories ❤️✨ which one is your",
+          "views": 9724,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "vg6Gr1ep2pI",
+          "title": "Just recreating for the holidays because this how is magic  #easyhairstyles #holidayhair",
+          "views": 161806,
+          "publishedAt": "2026-12-10",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "1yJ3QDZtDmQ",
+          "title": "I feel like I’m sooo nervous and excited but also so emo right now?? Please send all the tips and",
+          "views": 2507,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "q-0HG0I72N0",
+          "title": "Products I would even pay double for 👀 these are some of my FAVORITES!!!",
+          "views": 847,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "hHk0rA7TG8g",
+          "title": "One day too many when the press-ons start catching on everything😅 can’t afford anymore hair getting",
+          "views": 8922,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "FxH1vKSObvM",
+          "title": "I’ll take my “makeup” sunscreen bronzed & glowy please 🤌🏻🤌🏻 we love sunscreen that looks like",
+          "views": 2019,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "2rw4HyfT46Y",
+          "title": "LOOKS MORE COMPLICATED THAN IT IS!! Did you guys miss these? I think this one is so cool!!",
+          "views": 1621,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Actionable Playbook",
+      "hookInsight": "High-save utility playbook outperforming typical uploads by 80.1x with evergreen search tailwinds.",
+      "rank": 1,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UC7Yj6O_s51GrPDJ-qztq5hA",
+      "name": "Keifro",
+      "handle": "@keifro",
+      "channelUrl": "https://www.youtube.com/@keifro",
+      "avatar": "https://yt3.ggpht.com/ytc/AIdro_l7tFgsjmp2-ylOAXuKwepZXEstDRQIX9f_dZtJWbYe1BU=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "AU",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 12900,
+      "medianViews": 1966,
+      "breakoutViews": 110909,
+      "outlierScore": 56.4,
+      "viewsToSubs": 8.6,
+      "engagementRate": 0.65,
+      "uploadsLast30d": 5,
+      "estFairRate": {
+        "low": 100,
+        "high": 200,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": "https://www.instagram.com/keifro/",
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "Rt_BXDwpse8",
+        "title": "After Trying So Many Wallets, I Keep Choosing This One",
+        "url": "https://www.youtube.com/watch?v=Rt_BXDwpse8",
+        "thumbnail": "https://i.ytimg.com/vi/Rt_BXDwpse8/hqdefault.jpg",
+        "publishedAt": "2026-10-27",
+        "views": 110909,
+        "likes": 692,
+        "comments": 33,
+        "durationSec": 336,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "djRDelfjNH0",
+          "title": "BenQ MA320UP Monitor",
+          "views": 37589,
+          "publishedAt": "2026-08-14",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "O8WNoq24XOw",
+          "title": "Rethinking How I Work | August Debrief 2026",
+          "views": 2244,
+          "publishedAt": "2026-09-01",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "kpvBRLXO0IM",
+          "title": "My 5 Favourite Bag Brands Right Now and Here’s Why",
+          "views": 25276,
+          "publishedAt": "2026-09-30",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "p7UbdrDWn9g",
+          "title": "How I Shoot Watches | September Debrief 2026",
+          "views": 749,
+          "publishedAt": "2026-10-02",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "BCHar8xhft4",
+          "title": "Orico S15 SSD",
+          "views": 1480,
+          "publishedAt": "2026-10-06",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Rt_BXDwpse8",
+          "title": "After Trying So Many Wallets, I Keep Choosing This One",
+          "views": 110909,
+          "publishedAt": "2026-10-27",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "SNQ4j8oTpOA",
+          "title": "Old Things, New Stories | October Debrief 2026",
+          "views": 723,
+          "publishedAt": "2026-11-01",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "lsVfRTya2G0",
+          "title": "My Spring Essentials | My Everyday Carry 2026",
+          "views": 16931,
+          "publishedAt": "2026-11-18",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "QsrRBqJvBSg",
+          "title": "Gigabyte Aorus FO27Q28G",
+          "views": 1966,
+          "publishedAt": "2026-11-19",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "4k3_BRDcIZE",
+          "title": "PGY Tech Organiser Lite",
+          "views": 1253,
+          "publishedAt": "2026-11-24",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Jl4aHTfF8SI",
+          "title": "Finding Balance in the Busy Season | November Debrief 2026",
+          "views": 656,
+          "publishedAt": "2026-12-01",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "3XjJsnORS0c",
+          "title": "Razer Barracuda V2 Pro",
+          "views": 435,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 56.4x channel median views in Home & Desk Setup.",
+      "rank": 2,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UC1GJa8bW08tc_rHDv-TaTjQ",
+      "name": "Keto Diet Recipes ",
+      "handle": "@ketodietrecipes-o2s",
+      "channelUrl": "https://www.youtube.com/@ketodietrecipes-o2s",
+      "avatar": "https://yt3.ggpht.com/MyDyzyvUdG32RmehYUKfpi8_mEF6INARZxZlatEzZHEZNbNIrR5_7R5-tzudMv0PT-KCBx7KSiU=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Food & Cooking",
+      "nicheZh": "美食 & 料理",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 15000,
+      "medianViews": 852,
+      "breakoutViews": 37735,
+      "outlierScore": 44.3,
+      "viewsToSubs": 2.52,
+      "engagementRate": 0.96,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "j-Z-tWRu3eU",
+        "title": "No Flour Potato Avocado Buns! So Soft & Delicious 😍 #shorts",
+        "url": "https://www.youtube.com/watch?v=j-Z-tWRu3eU",
+        "thumbnail": "https://i.ytimg.com/vi/j-Z-tWRu3eU/hqdefault.jpg",
+        "publishedAt": "2026-12-09",
+        "views": 37735,
+        "likes": 357,
+        "comments": 4,
+        "durationSec": 24,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "WCcpEPHgt8I",
+          "title": "🍫 3-Ingredient Chocolate Coconut Truffles | Easy No-Bake Healthy Dessert! #shorts",
+          "views": 3351,
+          "publishedAt": "2026-12-08",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "vmtVQo9f8IA",
+          "title": "💜 Purple Cabbage Bread | Healthy High-Protein Seeded Loaf – Easy Recipe! #shorts",
+          "views": 4418,
+          "publishedAt": "2026-12-08",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "-uMvac0yN1w",
+          "title": "🫐 Blueberry Yogurt Chocolate Clusters 🍫 | Easy Frozen No-Bake Dessert! #shorts",
+          "views": 3337,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "j-Z-tWRu3eU",
+          "title": "No Flour Potato Avocado Buns! So Soft & Delicious 😍 #shorts",
+          "views": 37735,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "5YG4X-Ood0E",
+          "title": "🍌 Banana Oat Chocolate Chip Cake! Easy 3-Minute Prep 😍 | Healthy Dessert #shorts",
+          "views": 7398,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "R89deSbLJs4",
+          "title": "🍫 3 Ingredients Chocolate Mousse! The Secret Will Surprise You 😍 | Healthy Dessert #shorts",
+          "views": 786,
+          "publishedAt": "2026-12-10",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "ehHmBOF3xOY",
+          "title": "🥑 2 Eggs + Avocado = Amazing Oat Bread! #shorts",
+          "views": 988,
+          "publishedAt": "2026-12-10",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "nYrtJxUepcA",
+          "title": "Cheesy Cabbage Steaks with Ground Beef 😍 | Easy Low Carb Dinner Recipe! #shorts",
+          "views": 676,
+          "publishedAt": "2026-12-10",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "bo1CvE_fgoU",
+          "title": "No Flour Avocado Wrap! Easy, Healthy & Delicious Recipe 😍 #shorts",
+          "views": 852,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Xosn8I8QOnQ",
+          "title": "🍫 3 Ingredients Persimmon Chocolate Pudding! No Bake Dessert 😍 #shorts",
+          "views": 576,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "6P_myy3Ih4Y",
+          "title": "Healthy Banana Blueberry Oatmeal Bars 🍌🫐 | Easy 4-Ingredient Breakfast Recipe! #shorts",
+          "views": 42,
+          "publishedAt": "2026-12-12",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "1tLKbq5GxPY",
+          "title": "Broccoli Ricotta & Egg Bake 🥦🧀 | Easy Healthy High Protein Breakfast Recipe! #shorts",
+          "views": 12,
+          "publishedAt": "2026-12-12",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 44.3x channel median views in Food & Cooking.",
+      "rank": 3,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UClzbR1gaXhbgWo_eIavAaRw",
+      "name": "Paul Lee",
+      "handle": "@ipaullee",
+      "channelUrl": "https://www.youtube.com/@ipaullee",
+      "avatar": "https://yt3.ggpht.com/1daD_vRjgWUDwagNAM85IDLJbV9MSEmIScSO8pPwyrJVI8TQKR7aKZHHObtkWaA4UoxKloub2Q=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 100000,
+      "medianViews": 796,
+      "breakoutViews": 32150,
+      "outlierScore": 40.4,
+      "viewsToSubs": 0.32,
+      "engagementRate": 1.64,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 100,
+        "high": 200,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "4gBnortUTcA",
+        "title": "I've Lived in Thailand 5 Years. Here's What You Need to Earn",
+        "url": "https://www.youtube.com/watch?v=4gBnortUTcA",
+        "thumbnail": "https://i.ytimg.com/vi/4gBnortUTcA/hqdefault.jpg",
+        "publishedAt": "2026-12-03",
+        "views": 32150,
+        "likes": 476,
+        "comments": 50,
+        "durationSec": 945,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "h-uydNxm7SM",
+          "title": "This is Guangzhou: China's City of the Future",
+          "views": 6845,
+          "publishedAt": "2026-11-29",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "mtrp7N6ZJfg",
+          "title": "Buying every famous thing in Thailand",
+          "views": 1700,
+          "publishedAt": "2026-12-02",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "sAz-5zWVcMc",
+          "title": "CHINA’S 24 HOUR SPAS ARE CRAZY!",
+          "views": 3076,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "4gBnortUTcA",
+          "title": "I've Lived in Thailand 5 Years. Here's What You Need to Earn",
+          "views": 32150,
+          "publishedAt": "2026-12-03",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "ocWhjZe3JWY",
+          "title": "Do This Before You Visit China",
+          "views": 3633,
+          "publishedAt": "2026-12-04",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "6AuHlss0x-U",
+          "title": "Christmas Girls in Thailand 👀",
+          "views": 6973,
+          "publishedAt": "2026-12-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "vc4RLWU0TwM",
+          "title": "China's Banned Phone Company Makes LUXURY Cars",
+          "views": 7461,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "MbTWrlTEH-o",
+          "title": "China Has A Better Looking Europe",
+          "views": 1242,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "vQqT10BA4ig",
+          "title": "The Real Life Cyberpunk in Shenzhen China",
+          "views": 2406,
+          "publishedAt": "2026-12-10",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "2erSEgPkn1Y",
+          "title": "This Chinese Gym Is Made of Bread",
+          "views": 1223,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "U2-TXBGNySk",
+          "title": "Shanghai China is Living in the Future: Robots, EVs & Drones",
+          "views": 796,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "Mjynje9Q4ec",
+          "title": "The Craziest Tech I Found in Shenzhen, China",
+          "views": 697,
+          "publishedAt": "2026-12-12",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 40.4x channel median views in Home & Desk Setup.",
+      "rank": 4,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UC2LRtW0XMsBJuX0Qjk3pnow",
+      "name": "ark.curate",
+      "handle": "@ark.curate",
+      "channelUrl": "https://www.youtube.com/@ark.curate",
+      "avatar": "https://yt3.ggpht.com/kDbzqQyPLG87qJ5M36WNY61BDfRjKAw4juBPBZDtd1hpzsTelnL1LRPeBZXfL684lHHRr9WPeg=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 15500,
+      "medianViews": 1811,
+      "breakoutViews": 61310,
+      "outlierScore": 33.9,
+      "viewsToSubs": 3.96,
+      "engagementRate": 1.64,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "sxmI3sT8Yo4",
+        "title": "The Most Premium Tech Pouch I’ve Tried | Orbitkey 2-in-1 Pouch Leather Edition",
+        "url": "https://www.youtube.com/watch?v=sxmI3sT8Yo4",
+        "thumbnail": "https://i.ytimg.com/vi/sxmI3sT8Yo4/hqdefault.jpg",
+        "publishedAt": "2026-11-23",
+        "views": 61310,
+        "likes": 997,
+        "comments": 7,
+        "durationSec": 18,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "-AIHdw4C_MA",
+          "title": "My First 3D Printer Changed How I Design | Snapmaker U1",
+          "views": 8229,
+          "publishedAt": "2026-11-14",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "-9a1I6CEhcE",
+          "title": "My First 3D Printer as an Architect | Snapmaker U1",
+          "views": 7828,
+          "publishedAt": "2026-11-17",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "SCmRphwqVQU",
+          "title": "This Carry-On Luggage has a VACUUM | Black Voyage Air Cabin Pro",
+          "views": 1865,
+          "publishedAt": "2026-11-18",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "O6myJpdcmuc",
+          "title": "This iPhone 18 Pro Case Has NO business looking THIS GOOD | Unicraft No. 1 Special Edition Black",
+          "views": 3407,
+          "publishedAt": "2026-11-19",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "sxmI3sT8Yo4",
+          "title": "The Most Premium Tech Pouch I’ve Tried | Orbitkey 2-in-1 Pouch Leather Edition",
+          "views": 61310,
+          "publishedAt": "2026-11-23",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "1VzX0s6aT4M",
+          "title": "Turning my iPhone 18 Pro into a PRO Camera | Neewer Rig",
+          "views": 1107,
+          "publishedAt": "2026-11-23",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "pT6K_HdrFvM",
+          "title": "Tech Accessories That Look Like Works of Art",
+          "views": 26844,
+          "publishedAt": "2026-11-25",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "7Yo8868hKiI",
+          "title": "This Lens Unlocks 12x Optical Zoom on the iPhone 18 Pro | Neewer LS-89",
+          "views": 1600,
+          "publishedAt": "2026-11-26",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "H7srWE9tLps",
+          "title": "The Perfect Standing Desk for a Modern Home Office? | Vernal Executive Standing Desk",
+          "views": 2419,
+          "publishedAt": "2026-11-26",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "dmtY6dYPqxc",
+          "title": "10 EDC Rules That Changed How I Carry",
+          "views": 26450,
+          "publishedAt": "2026-11-29",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "y1RKYl4l46I",
+          "title": "The Best Holiday Gift for Music Lovers | Daisy One",
+          "views": 1745,
+          "publishedAt": "2026-12-01",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "6eWwnyLyi6g",
+          "title": "G-Shock Just Redesigned an Icon | G-Shock 2500",
+          "views": 1758,
+          "publishedAt": "2026-12-02",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 33.9x channel median views in Home & Desk Setup.",
+      "rank": 5,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCA3futlxV-wuFathrJCDjZQ",
+      "name": "food by designer soul ",
+      "handle": "@poojabajaj0211",
+      "channelUrl": "https://www.youtube.com/@poojabajaj0211",
+      "avatar": "https://yt3.ggpht.com/0mqyOT_2bXvgGTgGyPNvm0x4iwZEal-7Kc9pzosi_wj-a-yIg7_SHUVwhux1VRgRJJdPsNfQfRs=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Food & Cooking",
+      "nicheZh": "美食 & 料理",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 10700,
+      "medianViews": 30561,
+      "breakoutViews": 893019,
+      "outlierScore": 29.2,
+      "viewsToSubs": 83.46,
+      "engagementRate": 2.95,
+      "uploadsLast30d": 10,
+      "estFairRate": {
+        "low": 460,
+        "high": 920,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "j6h440YBXDs",
+        "title": "2 Days High Protein Vegetarian Meal Prep | 3 Easy Healthy Meals for Weight Loss",
+        "url": "https://www.youtube.com/watch?v=j6h440YBXDs",
+        "thumbnail": "https://i.ytimg.com/vi/j6h440YBXDs/hqdefault.jpg",
+        "publishedAt": "2026-11-30",
+        "views": 893019,
+        "likes": 26250,
+        "comments": 117,
+        "durationSec": 74,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "l3AVOojy744",
+          "title": "High Protein Paneer Sandwich | 40g Protein Vegetarian Sandwich for Weight Loss",
+          "views": 260327,
+          "publishedAt": "2026-10-07",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "d7aFZ8oUhZE",
+          "title": "High Protein Paneer Biryani Recipe | Easy One Pot Vegetarian Biryani with 80g protein",
+          "views": 7467,
+          "publishedAt": "2026-10-08",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "dJJuMg3ysk8",
+          "title": "High Protein Paneer Ravioli | Homemade Atta Pasta Recipe | Spinach Corn Stuffing",
+          "views": 305568,
+          "publishedAt": "2026-11-26",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "M88WUYLIHVs",
+          "title": "High Protein Paneer Sandwich | 38g Protein Veg Sandwich Recipe",
+          "views": 10897,
+          "publishedAt": "2026-11-26",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "QFNdAsm4JgQ",
+          "title": "10 Minute Veg Chowmein Recipe 😍 | Street Style Hakka Noodles at Home",
+          "views": 21991,
+          "publishedAt": "2026-11-27",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "eVa0PiaTdKQ",
+          "title": "80g Protein Broccoli Soup + Creamy Toast | Healthy Winter Recipes",
+          "views": 48376,
+          "publishedAt": "2026-11-29",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "j6h440YBXDs",
+          "title": "2 Days High Protein Vegetarian Meal Prep | 3 Easy Healthy Meals for Weight Loss",
+          "views": 893019,
+          "publishedAt": "2026-11-30",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "nyoJBQehJBk",
+          "title": "40g Protein Chocolate Orange Mousse 🍊 | Easy High Protein Breakfast | No Bake Dessert",
+          "views": 8048,
+          "publishedAt": "2026-12-02",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "fruGXvfYNAM",
+          "title": "25g Protein Feta Toast | 5-Minute Healthy Vegetarian Snack",
+          "views": 30561,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "RbFuL51J95c",
+          "title": "High Protein Creamy Pasta Recipe | 58g Protein Vegetarian Meal",
+          "views": 51300,
+          "publishedAt": "2026-12-04",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "heUd5_4e3n8",
+          "title": "High Protein Brownie Without Oven | 10 Min Healthy Dessert",
+          "views": 116806,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "QFpX6ESLpuI",
+          "title": "No Oven Chocolate Strawberry Cake 🍓 | High Protein Birthday Cake",
+          "views": 4875,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 29.2x channel median views in Food & Cooking.",
+      "rank": 6,
+      "isNewToday": false,
+      "subsDelta": 200
+    },
+    {
+      "id": "UCbIvh96M6zps5ZKO-8AvVsA",
+      "name": "Andrew Shpanchuk | Web3 & AI ",
+      "handle": "@remkaziev",
+      "channelUrl": "https://www.youtube.com/@remkaziev",
+      "avatar": "https://yt3.ggpht.com/efsD90fSi6OAW4_sYNCHvvzAlWvvsXzVX1AjnoPFzCLk75m3xXylN1x_L__T9Dl67fh_0adgNw=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "AI & Tech Tools",
+      "nicheZh": "AI & 科技工具",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 4920,
+      "medianViews": 1736,
+      "breakoutViews": 42377,
+      "outlierScore": 24.4,
+      "viewsToSubs": 8.61,
+      "engagementRate": 4.86,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 100,
+        "high": 200,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "6axFffTuH-g",
+        "title": "AI prompting techniques for clearer outputs #AI #PromptEngineering #Claude",
+        "url": "https://www.youtube.com/watch?v=6axFffTuH-g",
+        "thumbnail": "https://i.ytimg.com/vi/6axFffTuH-g/hqdefault.jpg",
+        "publishedAt": "2026-12-09",
+        "views": 42377,
+        "likes": 1823,
+        "comments": 238,
+        "durationSec": 119,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "2OOyfD_Ox5Y",
+          "title": "Claude skills simplify AI agent workflows #AI #AITools #Claude",
+          "views": 2582,
+          "publishedAt": "2026-11-29",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "5X-j3uQ4Xgw",
+          "title": "Claude skills simplify AI agent workflows #AI #AITools #Claude",
+          "views": 75,
+          "publishedAt": "2026-11-29",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "jHeAlLpiMmA",
+          "title": "Claude AI automated video creation workflow #AI #ClaudeAI #VideoEditing",
+          "views": 424,
+          "publishedAt": "2026-12-01",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "F9VeG4Pa7pA",
+          "title": "Impeccable improves AI-generated web design #AI #WebDesign #AITools",
+          "views": 1476,
+          "publishedAt": "2026-12-02",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "XwYjdmI1_3Y",
+          "title": "MIT's AI jet engine challenge: manufacturing #AI #Engineering #MIT",
+          "views": 17363,
+          "publishedAt": "2026-12-03",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "MPmUZ2_lvL8",
+          "title": "NVIDIA AI skills need real performance tests #AI #NVIDIA #Claude",
+          "views": 1081,
+          "publishedAt": "2026-12-04",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "jym3uQt6P3I",
+          "title": "AI English tutor app with live corrections #AI #AITools #LanguageLearning",
+          "views": 744,
+          "publishedAt": "2026-12-05",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "NmHDiziFYlI",
+          "title": "Claude Code skills expand AI workflows #AI #Claude #aitoolsforstudents",
+          "views": 2015,
+          "publishedAt": "2026-12-08",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "41S5vJKqJ6w",
+          "title": "Orion AI heat maps predict website attention #AI #UXDesign #WebDesign",
+          "views": 5273,
+          "publishedAt": "2026-12-08",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "6axFffTuH-g",
+          "title": "AI prompting techniques for clearer outputs #AI #PromptEngineering #Claude",
+          "views": 42377,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "7H658Hx2F8E",
+          "title": "Claude AI discount-code search automation #Claude #AI #Higgsfield",
+          "views": 1457,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "sfJv-Mis--E",
+          "title": "Agent Reach brings web research to Claude #AI #ClaudeAI #GitHub",
+          "views": 1301,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 24.4x channel median views in AI & Tech Tools.",
+      "rank": 7,
+      "isNewToday": false,
+      "subsDelta": 40
+    },
+    {
+      "id": "UCQip9qBl_9MC89-VqS3Bo8w",
+      "name": "Old World Skills",
+      "handle": "@oldworldskills",
+      "channelUrl": "https://www.youtube.com/@oldworldskills",
+      "avatar": "https://yt3.ggpht.com/XZoALmD_BzJfT0AyE75obwO4OIPnWjLEgIg8mnloXFUHCxh9WR-Qb9AJTcgkeJcfOgXeT6lWrg=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 11200,
+      "medianViews": 7366,
+      "breakoutViews": 163122,
+      "outlierScore": 22.1,
+      "viewsToSubs": 14.56,
+      "engagementRate": 1.12,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 110,
+        "high": 220,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "X_X0Nxxeqww",
+        "title": "15 Cheap Watches Navy SEALs Actually Wear That Beat $1,000 Tactical Watches",
+        "url": "https://www.youtube.com/watch?v=X_X0Nxxeqww",
+        "thumbnail": "https://i.ytimg.com/vi/X_X0Nxxeqww/hqdefault.jpg",
+        "publishedAt": "2026-12-02",
+        "views": 163122,
+        "likes": 1730,
+        "comments": 105,
+        "durationSec": 1553,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "64kCy9B7qXc",
+          "title": "15 Cheap EDC Items FBI Agents Secretly Carry Off Duty",
+          "views": 4524,
+          "publishedAt": "2026-11-30",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "EAPLStF9I3A",
+          "title": "15 Cheap Pocket Tools British SAS Soldiers Carry That Beat Expensive EDC Gear",
+          "views": 52635,
+          "publishedAt": "2026-12-01",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "X_X0Nxxeqww",
+          "title": "15 Cheap Watches Navy SEALs Actually Wear That Beat $1,000 Tactical Watches",
+          "views": 163122,
+          "publishedAt": "2026-12-02",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "cZ4Fzq0sMHE",
+          "title": "15 Cheap Pocket Tools Green Berets Carry That Beat Expensive EDC Gear",
+          "views": 14886,
+          "publishedAt": "2026-12-03",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "a5Q-toxfHeI",
+          "title": "15 Cheap Boots Special Forces Actually Wear That Beat $400 Tactical Boots",
+          "views": 29877,
+          "publishedAt": "2026-12-04",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "PafsT6yXi5k",
+          "title": "15 Cheap Watches Delta Force Operators Wear That Beat $1,000 Tactical Watches",
+          "views": 23943,
+          "publishedAt": "2026-12-05",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "Gln1hXCGjhQ",
+          "title": "15 Cheap Flashlights Special Forces Carry That Beat $200 Tactical Lights",
+          "views": 2101,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "EeRbgKUkQ28",
+          "title": "15 Cheap Winter Items Navy SEALs Actually Use in Alaska That Beat $1,000 Winter Gear",
+          "views": 7366,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "k4cgDvWZ0lw",
+          "title": "15 Cheap EDC Items SWAT Operators Secretly Carry in Their Pockets",
+          "views": 2536,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "fznuBj6kWAk",
+          "title": "10 Cheap Knives Navy SEALs Actually Carry That Beat $300 Tactical Knives",
+          "views": 90614,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "6az6GDTps70",
+          "title": "13 Cheap EDC Items Secret Service Agents Carry on Duty",
+          "views": 4728,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "5NO7VbrA904",
+          "title": "10 Knives Delta Force Operators Actually Carried (From $60 to $600)",
+          "views": 4054,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 22.1x channel median views in Home & Desk Setup.",
+      "rank": 8,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCw1JNNbmKkHLnLJcB6zN-GA",
+      "name": "Pau Berenguer",
+      "handle": "@pauberenguerai",
+      "channelUrl": "https://www.youtube.com/@pauberenguerai",
+      "avatar": "https://yt3.ggpht.com/KWPvlpwqWXIBUeaF0tl1Tx6FBEWK6GJUoybVFk4oc8CUueRUqmX4jmutdAo-8KIXZMRUgVOqNQ=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "AI & Tech Tools",
+      "nicheZh": "AI & 科技工具",
+      "country": "ES",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 16300,
+      "medianViews": 1136,
+      "breakoutViews": 22809,
+      "outlierScore": 20.1,
+      "viewsToSubs": 1.4,
+      "engagementRate": 0.88,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 100,
+        "high": 200,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 71.4,
+      "breakoutVideo": {
+        "id": "tHzZdgHd9yg",
+        "title": "Así Se Usa Claude Code AHORA (Las 5 Reglas Nuevas de Anthropic)",
+        "url": "https://www.youtube.com/watch?v=tHzZdgHd9yg",
+        "thumbnail": "https://i.ytimg.com/vi/tHzZdgHd9yg/hqdefault.jpg",
+        "publishedAt": "2026-12-05",
+        "views": 22809,
+        "likes": 191,
+        "comments": 10,
+        "durationSec": 1248,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "HRMnctcoIps",
+          "title": "💻 Crea tu App de Escritorio en 20 MINUTOS (Craft Anything) #claudecode #ia",
+          "views": 1061,
+          "publishedAt": "2026-12-04",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "tHzZdgHd9yg",
+          "title": "Así Se Usa Claude Code AHORA (Las 5 Reglas Nuevas de Anthropic)",
+          "views": 22809,
+          "publishedAt": "2026-12-05",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "UH8zNKyC4so",
+          "title": "🧠 5 Recomendaciones de Anthropic para Usar MEJOR Claude Code #claudecode #ia",
+          "views": 4254,
+          "publishedAt": "2026-12-05",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "mgqin6sIwBs",
+          "title": "🤖 Claude Code Ahora REPARTE el Trabajo Entre Varios Agentes #claudecode #ia",
+          "views": 1761,
+          "publishedAt": "2026-12-06",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "DOEsaPHphvk",
+          "title": "🧠 Las 3 NUEVAS Herramientas de Claude EXPLICADAS #claude #ia",
+          "views": 1507,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "8fEOCgc_YHs",
+          "title": "Así Funcionan las NUEVAS Herramientas de Claude (Pizarras, Hojas y Paneles)",
+          "views": 1136,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "uzm_SErG6cU",
+          "title": "📊 Claude Ahora Puede Crear HOJAS de Cálculo y Dashboards #claude #ia",
+          "views": 651,
+          "publishedAt": "2026-12-08",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "cjMTunAXNag",
+          "title": "Probé ContentSkills: Claude Code Crea y Edita tus Vídeos (Open Source)",
+          "views": 1274,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "ccoO8IaTtbk",
+          "title": "🎬 Claude Code Creó 3 VÍDEOS en 16 Minutos con ContentSkills #claudecode #ia",
+          "views": 1019,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "MY30hNDSneE",
+          "title": "🎬 Claude Code Editó mi VÍDEO Copiando el Estilo de Otro #claudecode #ia",
+          "views": 1460,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "-S5Vz3EePFY",
+          "title": "Las 9 Skills de Theo: Claude Code Revisa y Publica tu Código SOLO",
+          "views": 273,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "v0Oek9CBsFA",
+          "title": "🔥 Las 3 Skills de Theo que AUTOMATIZAN tu Código en Claude Code #claudecode #ia",
+          "views": 420,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 20.1x channel median views in AI & Tech Tools.",
+      "rank": 9,
+      "isNewToday": false,
+      "subsDelta": 0
+    },
+    {
+      "id": "UCIT4AmJfFrNQuGV8i8bIsuQ",
+      "name": "Salma",
+      "handle": "@salmaazoun",
+      "channelUrl": "https://www.youtube.com/@salmaazoun",
+      "avatar": "https://yt3.ggpht.com/ISbM-co9oVVnpYuSNHmFP_0HxnbW9e9HczrZTwh0GjuuERYoEkzpDJx4V-CypRR80_lRWEH-=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Beauty & Skincare",
+      "nicheZh": "美妆 & 护肤",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 69400,
+      "medianViews": 5962,
+      "breakoutViews": 90709,
+      "outlierScore": 15.2,
+      "viewsToSubs": 1.31,
+      "engagementRate": 2.27,
+      "uploadsLast30d": 11,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 89.0,
+      "breakoutVideo": {
+        "id": "Ox9PjStGAyE",
+        "title": "Reset My Room With Me… 🧹✨ Clean, Calm & Aesthetic Reset #cleaning.",
+        "url": "https://www.youtube.com/watch?v=Ox9PjStGAyE",
+        "thumbnail": "https://i.ytimg.com/vi/Ox9PjStGAyE/hqdefault.jpg",
+        "publishedAt": "2026-11-15",
+        "views": 90709,
+        "likes": 2049,
+        "comments": 10,
+        "durationSec": 19,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "DHHTVFbcgQY",
+          "title": "Cozy Girly Morning Routine 🎀☕️ | Pink Palm Puff Hoodie Unboxing 💗 @pinkpalmpuff",
+          "views": 4733,
+          "publishedAt": "2026-11-07",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "ms73mWJ8dHQ",
+          "title": "#ad Shop 👉Anewsta👈on SHEIN with the coupon \"ANST2610\" for exclusive savings,",
+          "views": 1276,
+          "publishedAt": "2026-11-12",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Ox9PjStGAyE",
+          "title": "Reset My Room With Me… 🧹✨ Clean, Calm & Aesthetic Reset #cleaning.",
+          "views": 90709,
+          "publishedAt": "2026-11-15",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "a2NpVER9tGM",
+          "title": "Caramel Iced Latte ASMR ☕🧊✨ cozy coffee routine & soft life mornings #coffee  #asmreating",
+          "views": 7637,
+          "publishedAt": "2026-11-15",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "OxvFS4fapdc",
+          "title": "Soft Night Routine ✨🌙 | Aesthetic, Calm & Girly Evening",
+          "views": 7686,
+          "publishedAt": "2026-11-15",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "lPipalEPZKw",
+          "title": "Get Ready With Me 🎀✨ | Clean Girl Makeup, Soft Glow & Feminine Aesthetic Morning 🤍",
+          "views": 5825,
+          "publishedAt": "2026-11-15",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "2m67r-Cku4I",
+          "title": "A Morning in My Life 🎀☕️ | Girly & Productive Morning Vlog  #morningroutine #aesthetic #cozygirl",
+          "views": 27443,
+          "publishedAt": "2026-11-15",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "NE0-nkXORBs",
+          "title": "AI made my aesthetic presentation in minutes 🎀📚 | Study Hack #ad",
+          "views": 1912,
+          "publishedAt": "2026-11-17",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "HkUAogo9P6I",
+          "title": "Restocking My Favorite Snacks 🍓🍫🎀 | Chocolate-Covered Frozen Fruit  #FOOD",
+          "views": 6837,
+          "publishedAt": "2026-11-22",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "6TdYMHm31YI",
+          "title": "A Day in My Life as a Pilates Instructor 🧘🏻‍♀️🎀 | Pilates Studio Vlog  #cozygirl",
+          "views": 5962,
+          "publishedAt": "2026-11-22",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "loGw6A2zk2k",
+          "title": "A Day in My Life as a Pilates Instructor 🧘🏻‍♀️🎀 | Pilates Studio Vlog",
+          "views": 8393,
+          "publishedAt": "2026-11-22",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "h_ttisrppyY",
+          "title": "Shein girly haul  #cozygirl #ad",
+          "views": 4587,
+          "publishedAt": "2026-11-26",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 15.2x channel median views in Beauty & Skincare.",
+      "rank": 10,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCh97UguoGjmZ8fLHRZwjuYA",
+      "name": "AI Stack Engineer",
+      "handle": "@aistackengineer",
+      "channelUrl": "https://www.youtube.com/@aistackengineer",
+      "avatar": "https://yt3.ggpht.com/I_sL78-22Z-053ouRT_BnBZgC-L5CD6P1rbLOEQzjZUNVo3_mpsmL7bhVCiLUMYN_IgtD-Dt=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "AI & Tech Tools",
+      "nicheZh": "AI & 科技工具",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 20000,
+      "medianViews": 1139,
+      "breakoutViews": 16850,
+      "outlierScore": 14.8,
+      "viewsToSubs": 0.84,
+      "engagementRate": 0.94,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 100,
+        "high": 200,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "amish.sohaill@gmail.com",
+      "scoutScore": 79.9,
+      "breakoutVideo": {
+        "id": "3x6zjoSudIg",
+        "title": "OpenUI: Open-Source Generative UI Framework for React & AI Agents",
+        "url": "https://www.youtube.com/watch?v=3x6zjoSudIg",
+        "thumbnail": "https://i.ytimg.com/vi/3x6zjoSudIg/hqdefault.jpg",
+        "publishedAt": "2026-12-02",
+        "views": 16850,
+        "likes": 157,
+        "comments": 1,
+        "durationSec": 556,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "lGYcTescEmY",
+          "title": "Amazon Ergo: 1.1T Open-Weights AI Coding Model, Pricing, Architecture & Benchmarks",
+          "views": 1243,
+          "publishedAt": "2026-12-02",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "3x6zjoSudIg",
+          "title": "OpenUI: Open-Source Generative UI Framework for React & AI Agents",
+          "views": 16850,
+          "publishedAt": "2026-12-02",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "HxVKYldvP9M",
+          "title": "Caveman V5 for Claude Code and OpenCode: 42.9% Cheaper Agent Sessions",
+          "views": 1054,
+          "publishedAt": "2026-12-03",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "XqJSPT6vBmE",
+          "title": "Google Modern Web Guidance: 200+ Expert Guides That Fix AI-Written Web Code",
+          "views": 1139,
+          "publishedAt": "2026-12-04",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "fxIulCu9vgQ",
+          "title": "MiniMax M4: 2.74T Open-Weight Model, Huawei Chips and 12 Cent Pricing",
+          "views": 836,
+          "publishedAt": "2026-12-04",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "ESgycf2_Xe4",
+          "title": "MedGemma 2: Gemma 4 Healthcare Model With Tool Calling and FHIR Access",
+          "views": 1046,
+          "publishedAt": "2026-12-05",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "fGApjQwynWk",
+          "title": "OpenMontage: 100% Free AI Video Production Inside Claude Code and OpenCode",
+          "views": 1247,
+          "publishedAt": "2026-12-06",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "yxFpcpZG3_Q",
+          "title": "100% FREE Claude Code: Run Claude Code on 61 Providers After Your Usage Limit Ends",
+          "views": 894,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "-uInP6T3Bt4",
+          "title": "Firstmate AI: Run a Crew of OpenCode & Claude Code Agents From One Chat",
+          "views": 1993,
+          "publishedAt": "2026-12-08",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "VpTGjtykbYs",
+          "title": "Floorplan: Understand an AI-Built Codebase Without Reading Code",
+          "views": 2016,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "mjV2TneSFIc",
+          "title": "Ladybird Browser Alpha: A New Web Engine Built From Scratch, Not From Chrome",
+          "views": 755,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "bjRyZBd_DUo",
+          "title": "OpenCode + 100x Engineer: Make Your AI Agent Prove Its Code Before It Says Done",
+          "views": 1626,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 14.8x channel median views in AI & Tech Tools.",
+      "rank": 11,
+      "isNewToday": false,
+      "subsDelta": 0
+    },
+    {
+      "id": "UCZ1tKB746YArK0Vbpvg9o7Q",
+      "name": "sagenferns",
+      "handle": "@sagenfenrs",
+      "channelUrl": "https://www.youtube.com/@sagenfenrs",
+      "avatar": "https://yt3.ggpht.com/1qba553Z56nbnO9mJvS627-SXo8ORdSEfKxIjOUWPW3MNlplM-i1mDOEaGWCl1xv2SkQ4P4FcXo=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 14800,
+      "medianViews": 3354,
+      "breakoutViews": 47785,
+      "outlierScore": 14.2,
+      "viewsToSubs": 3.23,
+      "engagementRate": 2.6,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "0IT0lRENknY",
+        "title": "Bathroom Christmas Decor🎄",
+        "url": "https://www.youtube.com/watch?v=0IT0lRENknY",
+        "thumbnail": "https://i.ytimg.com/vi/0IT0lRENknY/hqdefault.jpg",
+        "publishedAt": "2026-11-30",
+        "views": 47785,
+        "likes": 1223,
+        "comments": 21,
+        "durationSec": 36,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "a9LiSmG-wdc",
+          "title": "Gifts Even the Pickiest Will Love",
+          "views": 3615,
+          "publishedAt": "2026-11-30",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "0IT0lRENknY",
+          "title": "Bathroom Christmas Decor🎄",
+          "views": 47785,
+          "publishedAt": "2026-11-30",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "yKrVb5OToLs",
+          "title": "10 Amazon Home Finds You Loved in November! 🏆",
+          "views": 2255,
+          "publishedAt": "2026-12-01",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "FyFkUVcrvTE",
+          "title": "Baby’s First Christmas Gifts That Grow With Them 🎄",
+          "views": 1651,
+          "publishedAt": "2026-12-01",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "OfWwfUhmv9I",
+          "title": "The Cutest Christmas Gift Bags 🎁",
+          "views": 14655,
+          "publishedAt": "2026-12-02",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "A1dwH7LZsbo",
+          "title": "10 Things 10 Things to Clean Before 2027 ✨",
+          "views": 4985,
+          "publishedAt": "2026-12-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "9dnNvpCR8k0",
+          "title": "Can This Spot Cleaner Remove Red Wine Stains? 👀",
+          "views": 1457,
+          "publishedAt": "2026-12-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "GTJEXGwpjQA",
+          "title": "Gifts for People Who Are Impossible to Shop For 🎁 #amazonhome #amazonmusthaves #amazonfinds",
+          "views": 2794,
+          "publishedAt": "2026-12-06",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "V9f0AGmTJG0",
+          "title": "A Must-Have for High-Energy Toddlers! 🤍",
+          "views": 28470,
+          "publishedAt": "2026-12-07",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "XHaTw9atpNE",
+          "title": "A Very Burr-gundy Christmas Basket ❤️🎁",
+          "views": 17245,
+          "publishedAt": "2026-12-08",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Rq-i5eZD28c",
+          "title": "3 Spaces to Declutter Before 2027 ✨",
+          "views": 3354,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "NbcT8Ro8Kfo",
+          "title": "Practical Gifts Even the Pickiest Will Love 🎁",
+          "views": 1205,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 14.2x channel median views in Home & Desk Setup.",
+      "rank": 12,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UC-Qq4W_-PQ9uakLy0nQfD6w",
+      "name": "Nailed It",
+      "handle": "@nailed_it_guy",
+      "channelUrl": "https://www.youtube.com/@nailed_it_guy",
+      "avatar": "https://yt3.ggpht.com/DDETFTr9iE_Lls3ZKYE4K0kgtojXPDxHjW6kX1hjpl0yycRQksyfgGFgtGRMU-6v7ahmFZfj_w=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 5590,
+      "medianViews": 2925,
+      "breakoutViews": 41075,
+      "outlierScore": 14.0,
+      "viewsToSubs": 7.35,
+      "engagementRate": 0.97,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "naileditcommerce@gmail.com",
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "eFZ1lwcv698",
+        "title": "This TOUGHBUILT Tool Bag is STACKED",
+        "url": "https://www.youtube.com/watch?v=eFZ1lwcv698",
+        "thumbnail": "https://i.ytimg.com/vi/eFZ1lwcv698/hqdefault.jpg",
+        "publishedAt": "2026-11-26",
+        "views": 41075,
+        "likes": 393,
+        "comments": 7,
+        "durationSec": 18,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "q-5p-KdAM1Y",
+          "title": "What Makes This Wera Screwdriver SO EXPENSIVE?",
+          "views": 11711,
+          "publishedAt": "2026-11-23",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "_WI1gI-bEOY",
+          "title": "Wera Makes A Stainless Steel Screwdriver?",
+          "views": 3023,
+          "publishedAt": "2026-11-24",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "eFZ1lwcv698",
+          "title": "This TOUGHBUILT Tool Bag is STACKED",
+          "views": 41075,
+          "publishedAt": "2026-11-26",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "6s9JBojM-bg",
+          "title": "Kobalt 24V Impact Driver | Tools in 30 Seconds",
+          "views": 2828,
+          "publishedAt": "2026-11-30",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "f5qRS2sF44U",
+          "title": "Can a Thermal Camera Find a HIDDEN Leak?",
+          "views": 2330,
+          "publishedAt": "2026-11-30",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "EcsuwnRoCIE",
+          "title": "This Wera Tool BLOWS My Mind",
+          "views": 6619,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "GSN4-RJwMAc",
+          "title": "This Raythink Thermal Camera Can See EVERYTHING",
+          "views": 1453,
+          "publishedAt": "2026-12-04",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "HVTO3-xhxg0",
+          "title": "EVERYONE Should Have This Wera Tool",
+          "views": 4941,
+          "publishedAt": "2026-12-06",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "7PSMIsGvpR0",
+          "title": "I Tested Milwaukee PACKOUT Wall's WORST Reviews",
+          "views": 23307,
+          "publishedAt": "2026-12-06",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "tl6TazKv48k",
+          "title": "These PACKOUT Panels CAN’T Share Studs",
+          "views": 7494,
+          "publishedAt": "2026-12-07",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "bIeRjxsG_aI",
+          "title": "This Thermal Camera Solves a HUGE Problem",
+          "views": 733,
+          "publishedAt": "2026-12-08",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "fKDoWHPlDiI",
+          "title": "This PACKOUT Attachment DOESN’T Lock",
+          "views": 2314,
+          "publishedAt": "2026-12-10",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 14.0x channel median views in Home & Desk Setup.",
+      "rank": 13,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCE4PyAWiZ5gdPVFxDe4lLPQ",
+      "name": "Chong-U — AI Oriented Dev",
+      "handle": "@aioriented",
+      "channelUrl": "https://www.youtube.com/@aioriented",
+      "avatar": "https://yt3.ggpht.com/uNjM2ZryBCZ_5YtW95-9fJc-XZNV_n6gRxmLvjup9-JJ0O9DlkmPlEUdrjTt-QTWaGW0vanx5A=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "AI & Tech Tools",
+      "nicheZh": "AI & 科技工具",
+      "country": "GB",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 34100,
+      "medianViews": 1300,
+      "breakoutViews": 15930,
+      "outlierScore": 12.3,
+      "viewsToSubs": 0.47,
+      "engagementRate": 1.13,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 100,
+        "high": 200,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 73.4,
+      "breakoutVideo": {
+        "id": "QgOX-7XbINQ",
+        "title": "Making Games With Gemini 4 Neon, Unreal Engine 5.9 & Antigravity (Steal My Skill!)",
+        "url": "https://www.youtube.com/watch?v=QgOX-7XbINQ",
+        "thumbnail": "https://i.ytimg.com/vi/QgOX-7XbINQ/hqdefault.jpg",
+        "publishedAt": "2026-12-03",
+        "views": 15930,
+        "likes": 155,
+        "comments": 25,
+        "durationSec": 1127,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "aqiYy8EOdfI",
+          "title": "Gemini 4 Gave My Characters Mouths To Talk",
+          "views": 802,
+          "publishedAt": "2026-11-28",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "UXfz2HHck3E",
+          "title": "2D Sprites in a 3D World | Gemini 4 Neon",
+          "views": 1657,
+          "publishedAt": "2026-11-29",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "JxOiP-HOffY",
+          "title": "Improve Your Game's Look.| Gemini 4",
+          "views": 1332,
+          "publishedAt": "2026-11-30",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "QgOX-7XbINQ",
+          "title": "Making Games With Gemini 4 Neon, Unreal Engine 5.9 & Antigravity (Steal My Skill!)",
+          "views": 15930,
+          "publishedAt": "2026-12-03",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "xTKZ6Cfw6vk",
+          "title": "Unreal 5.9 with Gemini 4 Neon and Antigravity",
+          "views": 2651,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "bL1b4vGRZDQ",
+          "title": "Animate 3D For Unreal Engine With Gemini 4 Neon",
+          "views": 1716,
+          "publishedAt": "2026-12-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "LmyEqu03rMM",
+          "title": "Always Find The Fun First | Unreal Engine & Gemini 4 Neon",
+          "views": 1194,
+          "publishedAt": "2026-12-06",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "lbQ_XXbdAJI",
+          "title": "Making Unreal Engine 5.9 Look Great | Gemini 4 Neon",
+          "views": 1300,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "_ypeNCVUg8U",
+          "title": "My Unreal Game's Sweeping Needed Improvement | Gemini 4 Neon",
+          "views": 374,
+          "publishedAt": "2026-12-08",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "kwtP7Ss-82Y",
+          "title": "My Unreal Game's Watering Can Looked Bad... So Gemini 4 Neon Fixed It",
+          "views": 663,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "3K_fHL6gmEU",
+          "title": "I Built & Shipped (ANOTHER) Unreal Game Using Gemini 4 Neon in 3 Days...",
+          "views": 4335,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "3z7ydzUkoDo",
+          "title": "This Unreal Game Runs In Your Browser | Gemini 4 Neon",
+          "views": 119,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 12.3x channel median views in AI & Tech Tools.",
+      "rank": 14,
+      "isNewToday": false,
+      "subsDelta": 0
+    },
+    {
+      "id": "UCZecTQt76_GfNYl9CyvBDyg",
+      "name": "Airbazoo",
+      "handle": "@airbazoo",
+      "channelUrl": "https://www.youtube.com/@airbazoo",
+      "avatar": "https://yt3.ggpht.com/TB_lTy72xPnNr3EY3soiOsEbP5xSWlZyLqf2e_likZSriT0pD2AfBoZ_L0z16WE0y8OcUN4-RcI=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "CA",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 72600,
+      "medianViews": 3115,
+      "breakoutViews": 36907,
+      "outlierScore": 11.8,
+      "viewsToSubs": 0.51,
+      "engagementRate": 0.82,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 100,
+        "high": 200,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "hello@airbazoo.com",
+      "scoutScore": 71.3,
+      "breakoutVideo": {
+        "id": "j8z773Q4HOY",
+        "title": "I Tried Replacing Google Home With Apple HomeView.",
+        "url": "https://www.youtube.com/watch?v=j8z773Q4HOY",
+        "thumbnail": "https://i.ytimg.com/vi/j8z773Q4HOY/hqdefault.jpg",
+        "publishedAt": "2026-11-21",
+        "views": 36907,
+        "likes": 267,
+        "comments": 37,
+        "durationSec": 797,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "Fagv3jejQcc",
+          "title": "Edit Your Videos for FREE With Adobe Premiere on mobile",
+          "views": 1889,
+          "publishedAt": "2026-11-15",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "RhagaefC57E",
+          "title": "How to create a visual hook!",
+          "views": 1095,
+          "publishedAt": "2026-11-17",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "xhso2ynhRNs",
+          "title": "How to create 3D spatial scenes using an Insta360 X6 Camera 👀",
+          "views": 2791,
+          "publishedAt": "2026-11-19",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "nlD-RCQ6UQU",
+          "title": "The Ultimate 3-in-1 Charging Solution",
+          "views": 1585,
+          "publishedAt": "2026-11-20",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "j8z773Q4HOY",
+          "title": "I Tried Replacing Google Home With Apple HomeView.",
+          "views": 36907,
+          "publishedAt": "2026-11-21",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "LV_PKu2Z748",
+          "title": "The Insta360 Black Friday Sale Is Here!",
+          "views": 933,
+          "publishedAt": "2026-11-26",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "ERoq6d0vwRo",
+          "title": "I Tried Replacing My AirPods Max.",
+          "views": 4646,
+          "publishedAt": "2026-11-27",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "Y5nlO-nCSY0",
+          "title": "I Lived With the Even G2 Smart Glasses for 2 Weeks.",
+          "views": 23417,
+          "publishedAt": "2026-11-29",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "MCnjclLyCb0",
+          "title": "Folding Phones VS Regular Phones 🤔",
+          "views": 1402,
+          "publishedAt": "2026-12-02",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "eIZ4knHx6ZM",
+          "title": "This Harry Potter Insta360 X6 Collaboration Is INSANE 🧙‍♂️",
+          "views": 491,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "IihrWRQfrXY",
+          "title": "One of my favourite video effects 👀",
+          "views": 981,
+          "publishedAt": "2026-12-08",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "2fAsKl3L5TI",
+          "title": "I Tested 6 AI Models to Turn Photos Into Videos (2026)",
+          "views": 508,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Experiment / Switch",
+      "hookInsight": "First-person test/switch narrative driving 11.8x baseline views—strong organic slot for Home & Desk Setup sponsors.",
+      "rank": 15,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCefZ3Wv94n-PRfp-X_W2QQw",
+      "name": "Rob Dryburgh",
+      "handle": "@rob.dryburgh",
+      "channelUrl": "https://www.youtube.com/@rob.dryburgh",
+      "avatar": "https://yt3.ggpht.com/ET3KiTBDnXifhn4RBqQgwnPQrbw2WIoVAFTTcjGszlJcq3VSlYyNDzfu_IPD9cKqw-gkeGFQmvI=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "CA",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 7870,
+      "medianViews": 1556,
+      "breakoutViews": 18242,
+      "outlierScore": 11.7,
+      "viewsToSubs": 2.32,
+      "engagementRate": 2.3,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "info@robdryburgh.com",
+      "scoutScore": 88.8,
+      "breakoutVideo": {
+        "id": "zm1HgdpVIAg",
+        "title": "Protect your iPad from AI hackers!",
+        "url": "https://www.youtube.com/watch?v=zm1HgdpVIAg",
+        "thumbnail": "https://i.ytimg.com/vi/zm1HgdpVIAg/hqdefault.jpg",
+        "publishedAt": "2026-12-02",
+        "views": 18242,
+        "likes": 413,
+        "comments": 6,
+        "durationSec": 34,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "GE9lZgxQQQg",
+          "title": "If you have someone who refuses to put a case on their iPhone, get them this.",
+          "views": 1556,
+          "publishedAt": "2026-11-28",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "ZX5o56TqGxU",
+          "title": "I put these earbuds through the loudest test!",
+          "views": 1886,
+          "publishedAt": "2026-11-29",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "pNdcPYGFVsg",
+          "title": "I have been running the Latercase on my iPhone and half the time I forget it is even on there.",
+          "views": 1451,
+          "publishedAt": "2026-11-29",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "GoNxe1cLstE",
+          "title": "I put these earbuds through the loudest test I own.",
+          "views": 478,
+          "publishedAt": "2026-11-30",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Am3GPZZuF4s",
+          "title": "4 settings for your new MacBook!",
+          "views": 7020,
+          "publishedAt": "2026-11-30",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "zm1HgdpVIAg",
+          "title": "Protect your iPad from AI hackers!",
+          "views": 18242,
+          "publishedAt": "2026-12-02",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "3rNJW7KcWjo",
+          "title": "Have to pay respect to the desk setup today.",
+          "views": 1565,
+          "publishedAt": "2026-12-04",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "rtu1X8wv_rY",
+          "title": "These keyboard tricks will completely change how you use your iPad!",
+          "views": 4651,
+          "publishedAt": "2026-12-07",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "fn240P3QbgU",
+          "title": "Let’s turn your iPad into a productivity powerhouse! 💪",
+          "views": 8919,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "iAx4fMrlDUw",
+          "title": "Stop filling up your MacBook with screenshots!",
+          "views": 1323,
+          "publishedAt": "2026-12-10",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "xUKPG8Ssddk",
+          "title": "Desk Setup Essentials: What You Need and How to Set It Up",
+          "views": 3588,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "4FCh5Jqlg5I",
+          "title": "Stripped the whole desk setup down to show you how you can go about build your own dream setup.",
+          "views": 519,
+          "publishedAt": "2026-12-10",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 11.7x channel median views in Home & Desk Setup.",
+      "rank": 16,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCKDvUU3dHT3FuoGfDB3iphw",
+      "name": "Sumi_Mhatre",
+      "handle": "@sumi_mhatre",
+      "channelUrl": "https://www.youtube.com/@sumi_mhatre",
+      "avatar": "https://yt3.ggpht.com/yhbSEtIdcnZMqm3vCLrrujl8PSanCYJuJ8d32Av-nVTjiR1Yzxe-1Qe6KKCh4Hc74bSYIgTHyOw=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Food & Cooking",
+      "nicheZh": "美食 & 料理",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 54000,
+      "medianViews": 83515,
+      "breakoutViews": 877594,
+      "outlierScore": 10.5,
+      "viewsToSubs": 16.25,
+      "engagementRate": 2.19,
+      "uploadsLast30d": 9,
+      "estFairRate": {
+        "low": 250,
+        "high": 670,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "8GT4Iv9BA-M",
+        "title": "9 Hours Job & 6 High-Protein Tiffins! 🍱🔥 | Full Day Office Fat Loss Diet",
+        "url": "https://www.youtube.com/watch?v=8GT4Iv9BA-M",
+        "thumbnail": "https://i.ytimg.com/vi/8GT4Iv9BA-M/hqdefault.jpg",
+        "publishedAt": "2026-11-19",
+        "views": 877594,
+        "likes": 19174,
+        "comments": 86,
+        "durationSec": 40,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "4TZfYuPU-9E",
+          "title": "High Protein Paneer Cheese Toast 😍 | Easy Post Workout Meal #shorts",
+          "views": 27539,
+          "publishedAt": "2026-11-04",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "AG8pV39gIFQ",
+          "title": "Diwali Faral Calories vs Reality 🪔 #shorts",
+          "views": 19825,
+          "publishedAt": "2026-11-08",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "CoojsK5yOhs",
+          "title": "Healthy Snacks Under ₹500? 💪🔥 | Flipkart Minutes Fitness Haul #shorts",
+          "views": 83515,
+          "publishedAt": "2026-11-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "FHC6-NRHt3w",
+          "title": "Fat to Fit Without Giving Up Taste 🍠🍗 | High Protein Meal",
+          "views": 144843,
+          "publishedAt": "2026-11-13",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "8GT4Iv9BA-M",
+          "title": "9 Hours Job & 6 High-Protein Tiffins! 🍱🔥 | Full Day Office Fat Loss Diet",
+          "views": 877594,
+          "publishedAt": "2026-11-19",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "JjJe1NydJvM",
+          "title": "Have You Ever Tried a Sweet Potato Waffle? 🍠🧇",
+          "views": 12281,
+          "publishedAt": "2026-11-23",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "lOOPkP88Sjg",
+          "title": "iPhone 11 to iPhone 18 Pro After 6 Years 📱 | Dreams First, Phone Later #appleiphone",
+          "views": 144710,
+          "publishedAt": "2026-11-24",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "cXPEnGice9M",
+          "title": "Old Coke vs New Coke 🖤🥤 | Which One Is Your Favourite? #Shorts",
+          "views": 37588,
+          "publishedAt": "2026-11-29",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "9RB1Yp5sAoY",
+          "title": "Would You Dare Eat This? 🧠🔥 Desi Bheja Fry Recipe",
+          "views": 549917,
+          "publishedAt": "2026-11-30",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "_9Y5MAIhAaY",
+          "title": "180KG DEADLIFT 🔥 | Stronger Than Yesterday 💪",
+          "views": 7128,
+          "publishedAt": "2026-11-30",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Tuvj4CTOj38",
+          "title": "Mutton Paya Recipe in Pressure Cooker 🔥 Grandma's Secret Winter Strength Food #shorts",
+          "views": 136361,
+          "publishedAt": "2026-12-04",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "K7iXGsbxcds",
+          "title": "6 Tiffins on a Desk Job 🥚💪 | High Protein Egg Diet for Fitness #shorts",
+          "views": 177759,
+          "publishedAt": "2026-12-08",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 10.5x channel median views in Food & Cooking.",
+      "rank": 17,
+      "isNewToday": false,
+      "subsDelta": 0
+    },
+    {
+      "id": "UCHvHCkxp6hhUzYfjISgCXJg",
+      "name": "yeahitsmera",
+      "handle": "@yeahitsmera",
+      "channelUrl": "https://www.youtube.com/@yeahitsmera",
+      "avatar": "https://yt3.ggpht.com/vyP7F0_H_4xx1yPjeo5ufv1lHWcUlVlzk4JvWCgsWA77hH5J_nl48Ob-Z5wFNpEtSQ-WlvRziak=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 6580,
+      "medianViews": 723,
+      "breakoutViews": 7476,
+      "outlierScore": 10.3,
+      "viewsToSubs": 1.14,
+      "engagementRate": 2.26,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 100,
+        "high": 200,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 77.6,
+      "breakoutVideo": {
+        "id": "zeeEQej6B0o",
+        "title": "My EVERYDAY Tech Essentials of 2026 That I ACTUALLY Use (EDC)",
+        "url": "https://www.youtube.com/watch?v=zeeEQej6B0o",
+        "thumbnail": "https://i.ytimg.com/vi/zeeEQej6B0o/hqdefault.jpg",
+        "publishedAt": "2026-11-23",
+        "views": 7476,
+        "likes": 151,
+        "comments": 18,
+        "durationSec": 907,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "R1N-yTuo6R4",
+          "title": "Chii The Drama #zeldaocarinaoftime #zelda #nintendo",
+          "views": 1367,
+          "publishedAt": "2026-11-18",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "pMY0yYiFJuc",
+          "title": "Disney Dreamlight Valley’s Keepsake Sea FIRST LOOK!",
+          "views": 679,
+          "publishedAt": "2026-11-19",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "Xy2TA0pVKU0",
+          "title": "MOVEEEE! #zelda",
+          "views": 57,
+          "publishedAt": "2026-11-20",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "92TK7XFUZLk",
+          "title": "what in the jump scare #zelda",
+          "views": 83,
+          "publishedAt": "2026-11-20",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "YPowA7GIs_Q",
+          "title": "Who can parry? not me... #zeldaocarinaoftime",
+          "views": 946,
+          "publishedAt": "2026-11-21",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "zeeEQej6B0o",
+          "title": "My EVERYDAY Tech Essentials of 2026 That I ACTUALLY Use (EDC)",
+          "views": 7476,
+          "publishedAt": "2026-11-23",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "2S544CX0q80",
+          "title": "The Beginning of A Great Era #zelda",
+          "views": 1157,
+          "publishedAt": "2026-11-24",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "auCCISamOls",
+          "title": "I know he DID not just DO THAT! #zelda",
+          "views": 1242,
+          "publishedAt": "2026-11-24",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "58Prc0pHGLg",
+          "title": "I Know You Lying... #zelda",
+          "views": 601,
+          "publishedAt": "2026-11-25",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "3HJykg7keDY",
+          "title": "Its Not The Sword I Thought It Was... #zelda",
+          "views": 50,
+          "publishedAt": "2026-11-26",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "WSB9ew90Td0",
+          "title": "Playing GTA 6 As A BUSY Adult",
+          "views": 723,
+          "publishedAt": "2026-11-30",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "4zJf7eY182E",
+          "title": "Why I Keep Playing Games I Never Finish",
+          "views": 7338,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 10.3x channel median views in Home & Desk Setup.",
+      "rank": 18,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UC8L6EV01fAJ2A0sDpsQ-T5g",
+      "name": "InsiderForce",
+      "handle": "@insiderforce",
+      "channelUrl": "https://www.youtube.com/@insiderforce",
+      "avatar": "https://yt3.ggpht.com/jNjH5aurflHZRBuhGoJUJ9BERtQPPb7jF69EiMsu-roN5MIH8Th7CVNQVrgfTYqcLsZHN4F5xQ=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "AI & Tech Tools",
+      "nicheZh": "AI & 科技工具",
+      "country": "CA",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 101000,
+      "medianViews": 12829,
+      "breakoutViews": 128571,
+      "outlierScore": 10.0,
+      "viewsToSubs": 1.27,
+      "engagementRate": 5.1,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 190,
+        "high": 380,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "contact.insiderforce@gmail.com",
+      "scoutScore": 89.1,
+      "breakoutVideo": {
+        "id": "iL7T0P48i-A",
+        "title": "How to Build and Sell Full Apps With AI Agents Running Your Business 24/7, No Code Needed",
+        "url": "https://www.youtube.com/watch?v=iL7T0P48i-A",
+        "thumbnail": "https://i.ytimg.com/vi/iL7T0P48i-A/hqdefault.jpg",
+        "publishedAt": "2026-11-18",
+        "views": 128571,
+        "likes": 5267,
+        "comments": 1295,
+        "durationSec": 86,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "jlPVufdNQm4",
+          "title": "ChatGPT Can Now Create and Run a Professional AI Influencer Using CapCut",
+          "views": 18145,
+          "publishedAt": "2026-11-16",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "iL7T0P48i-A",
+          "title": "How to Build and Sell Full Apps With AI Agents Running Your Business 24/7, No Code Needed",
+          "views": 128571,
+          "publishedAt": "2026-11-18",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "Tjkk7rFqYPQ",
+          "title": "Cursor, Codex, Claude Code Users : How to Get Your Whole Team on One AI Agent With Shared Skills",
+          "views": 10419,
+          "publishedAt": "2026-11-20",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "XHWAKh-aU8Q",
+          "title": "Turn Any Book You Own Into a Permanent Claude Code Agent Skill for Free",
+          "views": 23846,
+          "publishedAt": "2026-11-23",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "4R8oNlUX6_A",
+          "title": "Local AI Agent Device With Built-In 8B Model That Controls Your Mouse and Keyboard - Violoop",
+          "views": 48080,
+          "publishedAt": "2026-11-25",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "yI5Toq7IbMI",
+          "title": "Claude, Codex, Cursor, Grok Are Useless Without Context - This Free AI Tool Fixes It - HeyNock",
+          "views": 12829,
+          "publishedAt": "2026-11-27",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "YEmmW48V7tk",
+          "title": "This Free Tool Turns Multiple Google Accounts Into One Massive Cloud Storage",
+          "views": 6334,
+          "publishedAt": "2026-11-30",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "GSYlkcNTIAo",
+          "title": "3 Free Claude Code Plugins That Scrape Any Website and Any Platform",
+          "views": 14735,
+          "publishedAt": "2026-12-02",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "zHXjQbSvxXA",
+          "title": "5 Free GitHub Tools That Replace Expensive Paid Software",
+          "views": 56574,
+          "publishedAt": "2026-12-04",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "MKFMl_MxdT4",
+          "title": "Your Claude Code Agent Can Now Control Every App on Your Computer for Free",
+          "views": 9306,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "HMYQqZfFsBQ",
+          "title": "3 Claude Code Commands That Stop You Hitting Your Usage Limits Every Day",
+          "views": 5402,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "jCPqOB9sZuE",
+          "title": "Local AI Agent Device That Watches How You Work and Takes Over Your Repetitive Admin Work - Violoop",
+          "views": 1350,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Actionable Playbook",
+      "hookInsight": "High-save utility playbook outperforming typical uploads by 10.0x with evergreen search tailwinds.",
+      "rank": 19,
+      "isNewToday": false,
+      "subsDelta": 0
+    },
+    {
+      "id": "UCP5kzvp_AUuNLdCFWoQjLFw",
+      "name": "Evan Burger",
+      "handle": "@evanburgeraisystems",
+      "channelUrl": "https://www.youtube.com/@evanburgeraisystems",
+      "avatar": "https://yt3.ggpht.com/jJbSFeYZdg9KuPf4uYNhCRYt_T-U9jECLfhposAx3n4JB4fxq62xLTFG6F-AwiZPWrYDICeX-Ds=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "AI & Tech Tools",
+      "nicheZh": "AI & 科技工具",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 10900,
+      "medianViews": 29209,
+      "breakoutViews": 289085,
+      "outlierScore": 9.9,
+      "viewsToSubs": 26.52,
+      "engagementRate": 1.38,
+      "uploadsLast30d": 11,
+      "estFairRate": {
+        "low": 440,
+        "high": 880,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "evan@evanburger.com",
+      "scoutScore": 99.5,
+      "breakoutVideo": {
+        "id": "Sb5IzEUFqso",
+        "title": "Google Antigravity Just Dropped 10 MASSIVE Features (Master in 9 mins)",
+        "url": "https://www.youtube.com/watch?v=Sb5IzEUFqso",
+        "thumbnail": "https://i.ytimg.com/vi/Sb5IzEUFqso/hqdefault.jpg",
+        "publishedAt": "2026-11-30",
+        "views": 289085,
+        "likes": 3702,
+        "comments": 278,
+        "durationSec": 567,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "gY3WXRBLm0s",
+          "title": "Fable 5.2 is INSANE! (500M Tokens Burned)",
+          "views": 8906,
+          "publishedAt": "2026-11-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "5gH3SCNCyX4",
+          "title": "I Tested Gemini 4 Carbon vs Fable 5.2: Google's Back?",
+          "views": 18131,
+          "publishedAt": "2026-11-12",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "0RwAYYpjU1A",
+          "title": "Gemini 4 Carbon is FINALLY Here!",
+          "views": 683,
+          "publishedAt": "2026-11-15",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "2GIluVUC2Rw",
+          "title": "I Gave GPT-6.2 Astra vs Fable 5.2: Same 3 Tests",
+          "views": 718,
+          "publishedAt": "2026-11-18",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "-XVmfFoA_AM",
+          "title": "I Tested Gemini 4 Neon vs Opus 5.5 vs Sol 6.2 (REAL Games)",
+          "views": 19431,
+          "publishedAt": "2026-11-20",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "G8V_J-GdSEs",
+          "title": "I Made GLM 5.4 and Claude Build the Same Apps ($18 vs $100)",
+          "views": 30148,
+          "publishedAt": "2026-11-23",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "7OVjG3eDY7c",
+          "title": "Every Gemini Model & Plan Explained: Don't Waste Your Money!",
+          "views": 87376,
+          "publishedAt": "2026-11-25",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "PoMxmufeBSo",
+          "title": "Gemini's Free Agent is SO UNDERRATED! (vs Grok Bot, Claude, Muse)",
+          "views": 81824,
+          "publishedAt": "2026-11-27",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "Sb5IzEUFqso",
+          "title": "Google Antigravity Just Dropped 10 MASSIVE Features (Master in 9 mins)",
+          "views": 289085,
+          "publishedAt": "2026-11-30",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "NdunZMAhUZs",
+          "title": "Amazon Just Dropped an Open-Source AI 10x Faster Than Opus",
+          "views": 28271,
+          "publishedAt": "2026-12-01",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "9Vp5TUE1v5s",
+          "title": "I Built a 100% FREE AI Video Editor with Antigravity (No Subscription)",
+          "views": 159151,
+          "publishedAt": "2026-12-02",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "ktlaZsDKN1o",
+          "title": "People Are Using Google Antigravity For WILD Things",
+          "views": 142416,
+          "publishedAt": "2026-12-06",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 9.9x channel median views in AI & Tech Tools.",
+      "rank": 20,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCsVgseBnKuyIGaH54XVoK3Q",
+      "name": "Rob Shocks - Switch Dimension",
+      "handle": "@robshocks",
+      "channelUrl": "https://www.youtube.com/@robshocks",
+      "avatar": "https://yt3.ggpht.com/VdQjSQN8vT2xbKV68-b0GM7Ks5HZ2xRl1Y0VT1T6vTcRXXZkwiP-tNmEkjtnWHjOhUoGkvhUYuw=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "AI & Tech Tools",
+      "nicheZh": "AI & 科技工具",
+      "country": "IE",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 67700,
+      "medianViews": 16461,
+      "breakoutViews": 155434,
+      "outlierScore": 9.4,
+      "viewsToSubs": 2.3,
+      "engagementRate": 1.0,
+      "uploadsLast30d": 7,
+      "estFairRate": {
+        "low": 250,
+        "high": 490,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "info@switchdimension.com",
+      "scoutScore": 77.7,
+      "breakoutVideo": {
+        "id": "73DrNNvEKH0",
+        "title": "The Best Way to Run Claude Code in 2026",
+        "url": "https://www.youtube.com/watch?v=73DrNNvEKH0",
+        "thumbnail": "https://i.ytimg.com/vi/73DrNNvEKH0/hqdefault.jpg",
+        "publishedAt": "2026-11-14",
+        "views": 155434,
+        "likes": 1406,
+        "comments": 152,
+        "durationSec": 625,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "6qCB5CSDZlk",
+          "title": "Why Claude Code gets dumber as the chat fills up. Keep agents in the Smart Zone — stop, hand off, st",
+          "views": 2320,
+          "publishedAt": "2026-11-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Gh9698kF5VE",
+          "title": "AI will rewrite everything. Here's the catch.",
+          "views": 478,
+          "publishedAt": "2026-11-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "ORcBUZWXIEo",
+          "title": "METR, an independent evaluator, got inside Anthropic to check whether AI is speeding up AI developme",
+          "views": 2199,
+          "publishedAt": "2026-11-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "SM0F74IzAUA",
+          "title": "Self Improving Agents Are Here, And it's not what we thought",
+          "views": 16461,
+          "publishedAt": "2026-11-06",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "ha1Iu9YWMtw",
+          "title": "How to Prompt Claude Fable 5.2 [Anthropic's Own Guide]",
+          "views": 14894,
+          "publishedAt": "2026-11-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "73DrNNvEKH0",
+          "title": "The Best Way to Run Claude Code in 2026",
+          "views": 155434,
+          "publishedAt": "2026-11-14",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "i4B0969zYDs",
+          "title": "Is Claude's New /Ship Worth Turning On?",
+          "views": 18146,
+          "publishedAt": "2026-11-24",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "eQparZNB1g4",
+          "title": "2027 - Stop Building App Agents Claude Says Do This",
+          "views": 60569,
+          "publishedAt": "2026-11-27",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "TpQQXLCioDg",
+          "title": "Claude Code Left a Hole in Your App (How to Secure It)",
+          "views": 4125,
+          "publishedAt": "2026-12-03",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "iBax1KDsQcc",
+          "title": "Claude Just Changed the Rules Again",
+          "views": 8277,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "EFBh2WjlsSI",
+          "title": "Did Local AI Just Beat Claude? Qwen 4 Uncensored and Edge0 Tested",
+          "views": 23308,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "88k6Lh76Z0s",
+          "title": "Local AI just became actually useful with recent new models. However, it's not free, and in many cas",
+          "views": 656,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Buyer Verdict / Haul",
+      "hookInsight": "High-purchase-intent verdict/haul format (9.4x lift)—prime affiliate & DTC sponsorship vehicle.",
+      "rank": 21,
+      "isNewToday": false,
+      "subsDelta": 200
+    },
+    {
+      "id": "UCu60QPOTkglrzOMx5-018dg",
+      "name": "Epic Robs",
+      "handle": "@epic_robs",
+      "channelUrl": "https://www.youtube.com/@epic_robs",
+      "avatar": "https://yt3.ggpht.com/8Dw919lrhfGcLK6hJNEJBKcY8FomcBHtXI9nWy50ewIEdQ2VCCPnHbHpqEd3wdqrRjSXYQv0=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 24000,
+      "medianViews": 10613,
+      "breakoutViews": 97372,
+      "outlierScore": 9.2,
+      "viewsToSubs": 4.06,
+      "engagementRate": 1.62,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 91.0,
+      "breakoutVideo": {
+        "id": "2O2EWA5H90w",
+        "title": "How I display & protect my cards",
+        "url": "https://www.youtube.com/watch?v=2O2EWA5H90w",
+        "thumbnail": "https://i.ytimg.com/vi/2O2EWA5H90w/hqdefault.jpg",
+        "publishedAt": "2026-12-08",
+        "views": 97372,
+        "likes": 1561,
+        "comments": 12,
+        "durationSec": 22,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "TY-frUwQXus",
+          "title": "How I play Zelda",
+          "views": 26680,
+          "publishedAt": "2026-12-01",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "y1BmjFBo0M4",
+          "title": "Pokemon Center ETB opening - Delta Reign 🐉",
+          "views": 6521,
+          "publishedAt": "2026-12-02",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "kCazShcfg-w",
+          "title": "Whats your coffee ritual? ☕️",
+          "views": 9156,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "uebBwpAIv6w",
+          "title": "Peak sounds",
+          "views": 6736,
+          "publishedAt": "2026-12-04",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "BM8_miEnC68",
+          "title": "Vibe coding my own collection hub",
+          "views": 7138,
+          "publishedAt": "2026-12-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "_5J5FQmIG54",
+          "title": "Is this even real?",
+          "views": 26519,
+          "publishedAt": "2026-12-06",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "nkp1vX3Rg8I",
+          "title": "So baut ihr eure eigene Sammelkarten App mit KI 🤖",
+          "views": 1817,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "TW1oApKX7xE",
+          "title": "aesthetic desk upgrades",
+          "views": 11135,
+          "publishedAt": "2026-12-07",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "2O2EWA5H90w",
+          "title": "How I display & protect my cards",
+          "views": 97372,
+          "publishedAt": "2026-12-08",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "Kx-BNBMyDAY",
+          "title": "I collect all 151 Gen 1 Pokemon - Part 22",
+          "views": 10091,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "GOi9A-EboDY",
+          "title": "First look at Aura Seeker - new Pokemon Set 😍🔥",
+          "views": 47227,
+          "publishedAt": "2026-12-10",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "5FqX1AR7c3w",
+          "title": "Lets set up my Nest V2 by Orbitkey",
+          "views": 11523,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Actionable Playbook",
+      "hookInsight": "High-save utility playbook outperforming typical uploads by 9.2x with evergreen search tailwinds.",
+      "rank": 22,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCqQyx4yKMuNCuFuF42WwmEQ",
+      "name": "Chrustal",
+      "handle": "@chrustal",
+      "channelUrl": "https://www.youtube.com/@chrustal",
+      "avatar": "https://yt3.ggpht.com/sZC_UG_ygKflQdpKOGyENYtFT7B6WWJZTD1yjIdsJHCJxM6ZXGGO6lWWBtH2OOtPgGBeiOivkA=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Beauty & Skincare",
+      "nicheZh": "美妆 & 护肤",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 57200,
+      "medianViews": 14054,
+      "breakoutViews": 115901,
+      "outlierScore": 8.2,
+      "viewsToSubs": 2.03,
+      "engagementRate": 3.26,
+      "uploadsLast30d": 7,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "managed",
+      "publicEmail": "chrustal@reachtalent.biz",
+      "scoutScore": 48.9,
+      "breakoutVideo": {
+        "id": "SV1vkB6ShBU",
+        "title": "hair care routine with Gisou 🤍🍯✨ #hairtok #haircare #blondehair #healthyhair #gisou",
+        "url": "https://www.youtube.com/watch?v=SV1vkB6ShBU",
+        "thumbnail": "https://i.ytimg.com/vi/SV1vkB6ShBU/hqdefault.jpg",
+        "publishedAt": "2026-12-02",
+        "views": 115901,
+        "likes": 3762,
+        "comments": 13,
+        "durationSec": 34,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "WzhVvJNDaVs",
+          "title": "cozy night routine 🩰🤍✨ #cozynight #SelfCare #pinkaesthetic #skincare #nightroutine",
+          "views": 9055,
+          "publishedAt": "2026-10-25",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "RezVyq7P9Cg",
+          "title": "skincare routine ✨🤍🪽🎀 #cleangirl #skincare #pink #SelfCare #glowskin",
+          "views": 10434,
+          "publishedAt": "2026-10-29",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "ZcrVI3aJC80",
+          "title": "pov: it’s nail day ✨🩰🍂 #skincare #nailvlog #selfcare #morningroutine #cleangirl",
+          "views": 12794,
+          "publishedAt": "2026-10-31",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "8HirEtqzNCc",
+          "title": "slow morning routine 🪽🤍✨❄️ #skincare #cozymorning #cleangirl #selfcare",
+          "views": 35084,
+          "publishedAt": "2026-11-07",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "a8ZKAG1Vbh8",
+          "title": "GRWM: Makeup Edition ✨🤍 #grwm #makeup #beauty #cleangirl #girlygirl",
+          "views": 14157,
+          "publishedAt": "2026-11-10",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "GMasbbdUZdw",
+          "title": "night routine ✨🪽🧸#unwindwithme #cleangirl #pinkaesthetic #skincare #nightroutine",
+          "views": 89464,
+          "publishedAt": "2026-11-16",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "vjM4REao4HI",
+          "title": "Cold girl makeup routine ❄️🪽✨#coldgirlmakeup #skincare #wintervibe #cleangirl #wintermakeup",
+          "views": 12364,
+          "publishedAt": "2026-11-21",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "UuwCMCvX5_w",
+          "title": "pov: it’s nail day ❄️🎀🤍✨#naildayvlog #morningdiaries #selfcareroutine  #winter #nails",
+          "views": 39718,
+          "publishedAt": "2026-11-24",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "SV1vkB6ShBU",
+          "title": "hair care routine with Gisou 🤍🍯✨ #hairtok #haircare #blondehair #healthyhair #gisou",
+          "views": 115901,
+          "publishedAt": "2026-12-02",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "f_Y5AgNpJUY",
+          "title": "a cozy december morning 🎄☕️🎀  #morningroutine #Vlogmas #timestamps #december #christmastiktok",
+          "views": 14054,
+          "publishedAt": "2026-12-04",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "5iUAzh_b4d8",
+          "title": "the hair vs the products ✨🍯🤍#hairtok #haircare #haircareroutine #blondehair #hairgoals",
+          "views": 25533,
+          "publishedAt": "2026-12-08",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "MuuT26kcnEQ",
+          "title": "spend the morning with me ✨🩰🤍#morningvlog #cleangirl #aesthetic #pilates #skincare",
+          "views": 5821,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Routine / Tour",
+      "hookInsight": "Aspirational lifestyle/routine format (8.2x median) with natural mid-roll product placement.",
+      "rank": 23,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UC6VbOFwYx91ur_Az4QWQ1Pw",
+      "name": "Jimbob's EDC",
+      "handle": "@jimbobsedc",
+      "channelUrl": "https://www.youtube.com/@jimbobsedc",
+      "avatar": "https://yt3.ggpht.com/mOZRVV8O-y-ZDkVFRWGh-6XyZuqJUZseA0rVMVuHkKZqX-6PQtexA84s_3b0Kw9vpSMyBmL7FA=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "GB",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 4080,
+      "medianViews": 1331,
+      "breakoutViews": 9680,
+      "outlierScore": 7.3,
+      "viewsToSubs": 2.37,
+      "engagementRate": 1.84,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 100,
+        "high": 200,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 74.9,
+      "breakoutVideo": {
+        "id": "6_QNe9oWFFM",
+        "title": "10 Brilliant EDC Gifts Under £25/$25",
+        "url": "https://www.youtube.com/watch?v=6_QNe9oWFFM",
+        "thumbnail": "https://i.ytimg.com/vi/6_QNe9oWFFM/hqdefault.jpg",
+        "publishedAt": "2026-11-21",
+        "views": 9680,
+        "likes": 171,
+        "comments": 7,
+        "durationSec": 735,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "6_QNe9oWFFM",
+          "title": "10 Brilliant EDC Gifts Under £25/$25",
+          "views": 9680,
+          "publishedAt": "2026-11-21",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "fc511_gINZE",
+          "title": "The “Best” Pocket Knife Gifts — But Do They Make Sense in the UK?",
+          "views": 4091,
+          "publishedAt": "2026-11-22",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "775B3K6XkI4",
+          "title": "5 Premium Flashlights For Brilliant Gifts",
+          "views": 1379,
+          "publishedAt": "2026-11-23",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "utBcwTnYLMQ",
+          "title": "5 Sling Bags for 5 Different People | EDC Gift Guide",
+          "views": 1515,
+          "publishedAt": "2026-11-24",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "jZCFGkG6B9Q",
+          "title": "8 Premium EDC Gifts Actually Worth the Money",
+          "views": 6801,
+          "publishedAt": "2026-11-25",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "KjAi4x2YWoM",
+          "title": "5 FANTASTIC Backpack Gifts (+ Budget Pick)",
+          "views": 1223,
+          "publishedAt": "2026-11-26",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "XZyvKvk47kA",
+          "title": "tomtoc T66: The One-Bag Setup for Gifting AND Travel",
+          "views": 1042,
+          "publishedAt": "2026-11-27",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "fHO73VJSrhg",
+          "title": "Can the SAGE Fyro Citta 18L Handle a Weekend Away?",
+          "views": 1331,
+          "publishedAt": "2026-11-28",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "yjIWhJh2IUg",
+          "title": "Final EDC Gear Haul of 2026: AI, Pocket Gear & Travel Kit",
+          "views": 4204,
+          "publishedAt": "2026-12-02",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "wlp3YT4-uIw",
+          "title": "A Modern Classic!! Heinnie Haynes Jack Wolf Eureka Red Edition",
+          "views": 972,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "nlWR8evEzPA",
+          "title": "Hazard 4 Bandoleer: Too Tactical for Everyday Carry?",
+          "views": 619,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "4_JXRs7hAnw",
+          "title": "NEW Oknife MK – In BLACK! Three EDC Tools in One",
+          "views": 610,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 7.3x channel median views in Home & Desk Setup.",
+      "rank": 24,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCKEfAChD3FKvtWyqHI3XvgA",
+      "name": "Meghan Kay",
+      "handle": "@itsmeghankay",
+      "channelUrl": "https://www.youtube.com/@itsmeghankay",
+      "avatar": "https://yt3.ggpht.com/FiSJOp9XjXp1IUm6XDr5AqBrl1TaCWLb1ryZnPwqpU4msUPHxTKCzeNGuWOvuhZjg6YvagXqpw=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Food & Cooking",
+      "nicheZh": "美食 & 料理",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 37500,
+      "medianViews": 9621,
+      "breakoutViews": 49733,
+      "outlierScore": 5.2,
+      "viewsToSubs": 1.33,
+      "engagementRate": 2.07,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "managed",
+      "publicEmail": "meghankay@notedtalent.co",
+      "scoutScore": 36.1,
+      "breakoutVideo": {
+        "id": "h26FFQZ7jo8",
+        "title": "Will be making these all holiday season! ❄️🎄 #dessert #easyrecipe #nobake #christmas",
+        "url": "https://www.youtube.com/watch?v=h26FFQZ7jo8",
+        "thumbnail": "https://i.ytimg.com/vi/h26FFQZ7jo8/hqdefault.jpg",
+        "publishedAt": "2026-12-02",
+        "views": 49733,
+        "likes": 1015,
+        "comments": 13,
+        "durationSec": 20,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "WiUOJz8BUfc",
+          "title": "VLOGMAS Day 1 ❄️ 🎄#vlogmas #momlife #morningvlog",
+          "views": 9437,
+          "publishedAt": "2026-12-01",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "KJS3Li-YIS8",
+          "title": "Quick and Easy No Bake Christmas Dessert My Family Always Asks For",
+          "views": 1421,
+          "publishedAt": "2026-12-02",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "h26FFQZ7jo8",
+          "title": "Will be making these all holiday season! ❄️🎄 #dessert #easyrecipe #nobake #christmas",
+          "views": 49733,
+          "publishedAt": "2026-12-02",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "F2lEAyqOAQQ",
+          "title": "VLOGMAS day 2! ❄️ #vlogmas #momlife #dayinmylife",
+          "views": 5966,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "iPOmwJlcGrw",
+          "title": "Might be my favorite slow cooker dinner ever! 🫑 #dinnerideas #recipe #easyrecipe",
+          "views": 17605,
+          "publishedAt": "2026-12-04",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "nzFG2IBLdVM",
+          "title": "VLOGMAS day 3 ❄️🎄 a very realistic solo parenting vlog #vlogmas #morningroutine #momlife",
+          "views": 6329,
+          "publishedAt": "2026-12-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "EncuLX7bz50",
+          "title": "Vlogmas day 6 ❄️🎄 spend the day with me Christmas shopping! #vlogmas #momlife #dayinmylife",
+          "views": 5718,
+          "publishedAt": "2026-12-06",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Fg0JZ-oWG-w",
+          "title": "15 minute weeknight dinner #dinner #meals #easyrecipe",
+          "views": 21920,
+          "publishedAt": "2026-12-07",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "JWCsPUWdEQw",
+          "title": "A much needed nighttime cleaning reset! #closingshift #nightroutine #toddlermom #cleanwithme",
+          "views": 19569,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "OZBTox2ckgg",
+          "title": "#KelloggsPartner Kellog’s Holiday Cornflakes Crunch Bars #easyrecipe",
+          "views": 9806,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "5I5PUYLyjxA",
+          "title": "This is my favorite meal I’ve made this week! #dinner #recipe #dinnerideas r",
+          "views": 21005,
+          "publishedAt": "2026-12-10",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "z8F8QbwwVUs",
+          "title": "Easy Sausage Alfredo Ravioli Bake | My Most Requested Family Dinner",
+          "views": 410,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 5.2x channel median views in Food & Cooking.",
+      "rank": 25,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCH_Wi8MidUKGlQvep9T7t4g",
+      "name": "EmbarkX | Real Engineering | Faisal Memon",
+      "handle": "@embarkx",
+      "channelUrl": "https://www.youtube.com/@embarkx",
+      "avatar": "https://yt3.ggpht.com/0c9CLRlq4Zuw5C1Es-Rb_AEmoJp_10QQnffvN_ZaZqESnfAUvnREgIflIgqZNXFwTvmFrXMkTw=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "AI & Tech Tools",
+      "nicheZh": "AI & 科技工具",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 82400,
+      "medianViews": 3024,
+      "breakoutViews": 14616,
+      "outlierScore": 4.8,
+      "viewsToSubs": 0.18,
+      "engagementRate": 1.9,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 100,
+        "high": 200,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "partnerships@embarkx.com",
+      "scoutScore": 49.9,
+      "breakoutVideo": {
+        "id": "H9ofr8JsuQs",
+        "title": "Build a Team of AI Agents in Java from Scratch | Agentic AI Course 2027",
+        "url": "https://www.youtube.com/watch?v=H9ofr8JsuQs",
+        "thumbnail": "https://i.ytimg.com/vi/H9ofr8JsuQs/hqdefault.jpg",
+        "publishedAt": "2026-12-09",
+        "views": 14616,
+        "likes": 263,
+        "comments": 15,
+        "durationSec": 18281,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "MDc7OzWUIO4",
+          "title": "Can You Solve This Google Coding Interview Question?",
+          "views": 2650,
+          "publishedAt": "2026-11-20",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "ypuA6earN30",
+          "title": "Are Developers COOKED? I Tested GPT-6 Astra!",
+          "views": 3313,
+          "publishedAt": "2026-11-24",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "M7Tl8e61HH4",
+          "title": "This AI Can Control Multiple Apps Without You",
+          "views": 1425,
+          "publishedAt": "2026-11-25",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "UmQZ8sK05gM",
+          "title": "Java's Biggest Developer Update? A New Built-in JSON API",
+          "views": 3484,
+          "publishedAt": "2026-11-25",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "BsZTJWgE1TM",
+          "title": "This Is How Websites Identify Bots Behind the Scenes",
+          "views": 1395,
+          "publishedAt": "2026-11-27",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "oxMqpG8n_a0",
+          "title": "Cursor Is Dead? Here's What Developers Need to Know",
+          "views": 2101,
+          "publishedAt": "2026-11-30",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "O9mO8u6-OiI",
+          "title": "Get ₹45 LPA Tech Job with This AI Engineer Roadmap in 2027",
+          "views": 12646,
+          "publishedAt": "2026-12-01",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "cuEl1L8iyhQ",
+          "title": "Spring Boot 4 Changed Java Development Forever",
+          "views": 9851,
+          "publishedAt": "2026-12-04",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "29b_1S2PCno",
+          "title": "Job Switch Roadmap 2027 | Service to Product-Based | Crack ₹65 LPA in 2027",
+          "views": 10303,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "H9ofr8JsuQs",
+          "title": "Build a Team of AI Agents in Java from Scratch | Agentic AI Course 2027",
+          "views": 14616,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "UN9xdFxtKCw",
+          "title": "Never Delete a Leaked API Key Without Doing This",
+          "views": 3024,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "8v8va3TeJyM",
+          "title": "Is Claude Code Is Better Than Cursor and Copilot?",
+          "views": 1327,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 4.8x channel median views in AI & Tech Tools.",
+      "rank": 26,
+      "isNewToday": false,
+      "subsDelta": 0
+    },
+    {
+      "id": "UCey3eW7uPzjN0zxFw-QlR5g",
+      "name": "nuvias Live ",
+      "handle": "@nuvias_live",
+      "channelUrl": "https://www.youtube.com/@nuvias_live",
+      "avatar": "https://yt3.ggpht.com/oxhrhYO83Em6zko2yMBbtXoBIPuQ7vIknYoGjrSocePwV8QgUKPMa0MLCiPVm5FRAIRUlge93GQ=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 25600,
+      "medianViews": 2398,
+      "breakoutViews": 11080,
+      "outlierScore": 4.6,
+      "viewsToSubs": 0.43,
+      "engagementRate": 1.96,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": "https://www.instagram.com/nuvias_live/",
+        "tiktok": "https://www.tiktok.com/@nuvias_live",
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 50.7,
+      "breakoutVideo": {
+        "id": "zwyk5RoVv4k",
+        "title": "Thanksgiving Tablescape | Home Decor inspo 🍂🤎💫 #HomeDecorinspo #tablescapeideas",
+        "url": "https://www.youtube.com/watch?v=zwyk5RoVv4k",
+        "thumbnail": "https://i.ytimg.com/vi/zwyk5RoVv4k/hqdefault.jpg",
+        "publishedAt": "2026-11-27",
+        "views": 11080,
+        "likes": 201,
+        "comments": 16,
+        "durationSec": 21,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "xNIDPeVTADo",
+          "title": "Dining Room Makeover | Home Vlog Part 4 ❤️ ✨ ¡Seguimos con la remodelación del comedor! 🥹 #homevlog",
+          "views": 6958,
+          "publishedAt": "2026-11-18",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "D5qJ-ek-EAs",
+          "title": "Gallery Wall | Home Decor inspo ❤️💫 #decoration #homedecor",
+          "views": 2164,
+          "publishedAt": "2026-11-21",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "DniSKzIYvdA",
+          "title": "Dining Room Update | Home Vlog Part 5 💕🙌 #homevlog",
+          "views": 5603,
+          "publishedAt": "2026-11-25",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "zwyk5RoVv4k",
+          "title": "Thanksgiving Tablescape | Home Decor inspo 🍂🤎💫 #HomeDecorinspo #tablescapeideas",
+          "views": 11080,
+          "publishedAt": "2026-11-27",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "bhu7IHyQ2Ws",
+          "title": "Home Decor Inspo | Neutral Home Styling ❤️💫 #christmas #cristmasdecor",
+          "views": 3946,
+          "publishedAt": "2026-11-28",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "AVM1sO_pPv4",
+          "title": "Floor Cleaning Hacks |  Tineco S9 Scientist Pro ❤️💫  #cleaninghacks",
+          "views": 3448,
+          "publishedAt": "2026-11-29",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "EhScegj3Zn8",
+          "title": "New Home Project | Home decor inspo ❤️🙌 #decoration #homevlog",
+          "views": 2197,
+          "publishedAt": "2026-12-01",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "SzbSpfwrgi0",
+          "title": "Jewelry Organization | Jewelry Storage Ideas 💝💍💫 @HerQorner  #JewelryOrganization",
+          "views": 1105,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "B8aWzD_m74s",
+          "title": "Cordless Table Lamp | Cozy Home Lighting 🎀💫 #decoration #homedecor",
+          "views": 2049,
+          "publishedAt": "2026-12-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "G_u2O-bmAdg",
+          "title": "Christmas Home Decor | Cozy Holiday Inspo ❤️💫🎄 #cristmasdecor #homevlog",
+          "views": 1400,
+          "publishedAt": "2026-12-06",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "2PJYdwmZW4U",
+          "title": "Bathroom Upgrade |  Smart Toilet Find 🎀💫💝  #smarttoilet #smarthome  @leftonhome",
+          "views": 2600,
+          "publishedAt": "2026-12-07",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "5m-dw2pC6rw",
+          "title": "Christmas Decor | Cozy Holiday Bedroom ❤️✨ #decoration #cristmasdecor",
+          "views": 7368,
+          "publishedAt": "2026-12-08",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 4.6x channel median views in Home & Desk Setup.",
+      "rank": 27,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCBr0--jDfwP3Dfmzd3qpuyw",
+      "name": "outen the lights",
+      "handle": "@outenthelights",
+      "channelUrl": "https://www.youtube.com/@outenthelights",
+      "avatar": "https://yt3.ggpht.com/aFzsY1dcHZ0jU-2OHGgwM1a_rYohTqlTxV3GhX5xFsRtB6NMkwF42dBcq1JHANjlG7WZGYBalGc=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 10300,
+      "medianViews": 12107,
+      "breakoutViews": 54560,
+      "outlierScore": 4.5,
+      "viewsToSubs": 5.3,
+      "engagementRate": 0.83,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 180,
+        "high": 360,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "outenthelightsllc@gmail.com",
+      "scoutScore": 77.1,
+      "breakoutVideo": {
+        "id": "pDzz8azEfic",
+        "title": "How I Travel With Just a 12L Bag | Alpaka Bravo Tote V2",
+        "url": "https://www.youtube.com/watch?v=pDzz8azEfic",
+        "thumbnail": "https://i.ytimg.com/vi/pDzz8azEfic/hqdefault.jpg",
+        "publishedAt": "2026-11-21",
+        "views": 54560,
+        "likes": 432,
+        "comments": 23,
+        "durationSec": 946,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "dagPDDJtOxE",
+          "title": "How I Travel With Just a 17L Bag | Tortuga Daily Carry Pro Slim",
+          "views": 25071,
+          "publishedAt": "2026-11-12",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "W1WySNBlI4k",
+          "title": "How I Travel With Just a 2L Bag | Nutsac Speed Sling",
+          "views": 15288,
+          "publishedAt": "2026-11-14",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "HyQn7UBa4zo",
+          "title": "Travel Forever With This One Bag Setup",
+          "views": 29308,
+          "publishedAt": "2026-11-18",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "WnbfG5rnMS0",
+          "title": "Essential EDC (everyday carry) Travel Wallet Setup",
+          "views": 25412,
+          "publishedAt": "2026-11-20",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "pDzz8azEfic",
+          "title": "How I Travel With Just a 12L Bag | Alpaka Bravo Tote V2",
+          "views": 54560,
+          "publishedAt": "2026-11-21",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "JYAS51_zne4",
+          "title": "Black Friday EDC and Travel Gear Deals",
+          "views": 5254,
+          "publishedAt": "2026-11-25",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "l1_JM5_wU50",
+          "title": "Pocket EDC (everyday carry) Sling Setup",
+          "views": 7821,
+          "publishedAt": "2026-11-26",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "JpIUZhOkl_M",
+          "title": "EDC Totes and Cozy Winter Essentials",
+          "views": 3914,
+          "publishedAt": "2026-11-29",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "GanAjyC6yp8",
+          "title": "Travel Forever With One Bag | Aer Travel Pack 4 Remix",
+          "views": 14792,
+          "publishedAt": "2026-12-02",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "qDRUrntrlOQ",
+          "title": "Field Notes EDC (everyday carry) Pocket Planner",
+          "views": 4601,
+          "publishedAt": "2026-12-05",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "FbmAwWSczCY",
+          "title": "How I Travel With Just a 9L Bag | Alpaka Elements Tote",
+          "views": 12107,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "--EowsqF7mE",
+          "title": "My Favorite EDC and Travel Bags of 2026",
+          "views": 4917,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Actionable Playbook",
+      "hookInsight": "High-save utility playbook outperforming typical uploads by 4.5x with evergreen search tailwinds.",
+      "rank": 28,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UC1A36hOgd-sF4vJYxM13jdQ",
+      "name": "Arty | AI Tools",
+      "handle": "@arty.freestack",
+      "channelUrl": "https://www.youtube.com/@arty.freestack",
+      "avatar": "https://yt3.ggpht.com/kvdRRW3FXVeieTnvpQH19fT8mKT00oXy6JlGpm_a5jniKlefxRKPoJEDSN4kQnxuxiK0zA5ZZQ=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "AI & Tech Tools",
+      "nicheZh": "AI & 科技工具",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 4020,
+      "medianViews": 1504,
+      "breakoutViews": 6162,
+      "outlierScore": 4.1,
+      "viewsToSubs": 1.53,
+      "engagementRate": 3.21,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 59.8,
+      "breakoutVideo": {
+        "id": "gyIkosKVBa0",
+        "title": "ChatGPT automates data broker opt-outs #AI #Privacy #ChatGPT",
+        "url": "https://www.youtube.com/watch?v=gyIkosKVBa0",
+        "thumbnail": "https://i.ytimg.com/vi/gyIkosKVBa0/hqdefault.jpg",
+        "publishedAt": "2026-12-01",
+        "views": 6162,
+        "likes": 195,
+        "comments": 3,
+        "durationSec": 47,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "gyIkosKVBa0",
+          "title": "ChatGPT automates data broker opt-outs #AI #Privacy #ChatGPT",
+          "views": 6162,
+          "publishedAt": "2026-12-01",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "f9cwL00hQ1U",
+          "title": "Train wheels use conical geometry #Engineering #Trains #Physics",
+          "views": 2216,
+          "publishedAt": "2026-12-02",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "hkHVYhvSOIQ",
+          "title": "Spruce Pine quartz supports AI chip supply chains #AI #Semiconductors #Quartz",
+          "views": 1236,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "7LpQHSpi3fc",
+          "title": "GitHub's 25 free Claude Code plugins improve coding #AI #GitHub #ClaudeCode",
+          "views": 1773,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "shufIq-z7Eo",
+          "title": "Robotic hands balance grip force #Robotics #Automation #Engineering",
+          "views": 3235,
+          "publishedAt": "2026-12-04",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "DEP35wKtBQM",
+          "title": "Topview generates AI product video drafts #AI #AITools #ProductPhotography",
+          "views": 902,
+          "publishedAt": "2026-12-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "oGre2myaBhs",
+          "title": "SpaceX caught Super Heavy booster in recovery breakthrough #SpaceX #Starship #Spaceflight",
+          "views": 3590,
+          "publishedAt": "2026-12-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "zCqSSgxpBIM",
+          "title": "Microduck tests sim-to-real robot learning #Robotics #MachineLearning #OpenSource",
+          "views": 3859,
+          "publishedAt": "2026-12-06",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "3oawAZh5dV4",
+          "title": "Luma Agents connect AI creative workflows #AI #AITools #CreativeAI",
+          "views": 424,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "At42e_sJtYw",
+          "title": "Harness 2 enables self-improving AI agents #AI #AITools #GoogleResearch",
+          "views": 4060,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "H6GTJ32N4VI",
+          "title": "AI tools unite models in shared chats #AI #AITools #ChatGPT",
+          "views": 965,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Dqal8ZM-bXY",
+          "title": "Gemini 4 Neon vs Claude Opus 5.5 cost test #AI #AITools #Gemini",
+          "views": 978,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 4.1x channel median views in AI & Tech Tools.",
+      "rank": 29,
+      "isNewToday": false,
+      "subsDelta": 60
+    },
+    {
+      "id": "UCvE9pzrwJZnQ4J_e4LZmM1Q",
+      "name": "Eemanxrx",
+      "handle": "@eemanxrx",
+      "channelUrl": "https://www.youtube.com/@eemanxrx",
+      "avatar": "https://yt3.ggpht.com/z7maxTb0g9cAVKZ9EUAFZyc2Q5GGWqZdeb-YS63mCOnw_tdioImn_lzgbFCE9Ejmixkz6AJh73c=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Beauty & Skincare",
+      "nicheZh": "美妆 & 护肤",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 21100,
+      "medianViews": 17498,
+      "breakoutViews": 60883,
+      "outlierScore": 3.5,
+      "viewsToSubs": 2.89,
+      "engagementRate": 1.67,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 260,
+        "high": 520,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 58.3,
+      "breakoutVideo": {
+        "id": "ROFAqq2gYMI",
+        "title": "#InfluencerMorningShed #parody #satire #joke",
+        "url": "https://www.youtube.com/watch?v=ROFAqq2gYMI",
+        "thumbnail": "https://i.ytimg.com/vi/ROFAqq2gYMI/hqdefault.jpg",
+        "publishedAt": "2026-12-09",
+        "views": 60883,
+        "likes": 985,
+        "comments": 30,
+        "durationSec": 73,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "-ttP3YMQeRM",
+          "title": "teenager-friendly makeup look #makeuptutorial #makeup #desicreator",
+          "views": 25209,
+          "publishedAt": "2026-11-22",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "V0Xx5v5Zzhs",
+          "title": "#OliveGreenOutfit #OutfitInspo #StyleWithMe #WinterFashion #OOTD",
+          "views": 5823,
+          "publishedAt": "2026-11-24",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "jTuJ82nGV90",
+          "title": "How to blush for chiseled face #MakeupMonday #BlushPlacement #ChiseledFace #MakeupTips",
+          "views": 9850,
+          "publishedAt": "2026-11-24",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "BO3sOepg05E",
+          "title": "Green eyes makeup look brown tutorial #makeup #desicreator #makeuptutorial #grwm #pakistanibeauty",
+          "views": 10146,
+          "publishedAt": "2026-11-29",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "4MXcQ2UOVi4",
+          "title": "Shaadi talks: unspoken rules of marriage #desicreator",
+          "views": 17498,
+          "publishedAt": "2026-11-29",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "9hQ-EToHICY",
+          "title": "how to adjust a dark foundation #makeup #desicreator #makeuptutorial #desifashion",
+          "views": 47328,
+          "publishedAt": "2026-11-30",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "K0qO-fgVTpI",
+          "title": "#BrownLipCombo #WinterMakeup #LipCombo #BrownLips #MakeupInspo",
+          "views": 11796,
+          "publishedAt": "2026-12-01",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "j-pYG_yEw8k",
+          "title": "#GRWM #LifeUpdate #GetReadyWithMe #CreatorLife #LifeLately",
+          "views": 6309,
+          "publishedAt": "2026-12-01",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "nHg6ybgWd5I",
+          "title": "December 2, 2026",
+          "views": 14626,
+          "publishedAt": "2026-12-02",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "brn9B2ziAzE",
+          "title": "#HealthyNails #NaturalNails #NailCareRoutine #NailGrowthTips #BeautySecrets",
+          "views": 18549,
+          "publishedAt": "2026-12-06",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "2LWhwG6ivOg",
+          "title": "#MakeupMonday #ClusterLashes #LashTutorial #UrduMakeupTutorial #MakeupTips #desicreator",
+          "views": 14363,
+          "publishedAt": "2026-12-08",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "ROFAqq2gYMI",
+          "title": "#InfluencerMorningShed #parody #satire #joke",
+          "views": 60883,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": true
+        }
+      ],
+      "hookArchetype": "Routine / Tour",
+      "hookInsight": "Aspirational lifestyle/routine format (3.5x median) with natural mid-roll product placement.",
+      "rank": 30,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UC6QEYT533jxqRO_Ku75A8-w",
+      "name": "Natalie's Home",
+      "handle": "@natalieshome5480",
+      "channelUrl": "https://www.youtube.com/@natalieshome5480",
+      "avatar": "https://yt3.ggpht.com/Ze4ggXvttFjTPtXzZAfr7bzgwuxT5k1zPhAhNaRDX9pJBNINYHC66ILnnOnWjH3ZQr3Gbs7fW0E=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 108000,
+      "medianViews": 64478,
+      "breakoutViews": 207281,
+      "outlierScore": 3.2,
+      "viewsToSubs": 1.92,
+      "engagementRate": 1.07,
+      "uploadsLast30d": 4,
+      "estFairRate": {
+        "low": 970,
+        "high": 1930,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "natalies4home@gmail.com",
+      "scoutScore": 47.2,
+      "breakoutVideo": {
+        "id": "Px9XqYy2th8",
+        "title": "Getting My Home Ready for Christmas | Deep Cleaning Routine & Ultimate Home Reset | ASMR VLOG",
+        "url": "https://www.youtube.com/watch?v=Px9XqYy2th8",
+        "thumbnail": "https://i.ytimg.com/vi/Px9XqYy2th8/hqdefault.jpg",
+        "publishedAt": "2026-11-08",
+        "views": 207281,
+        "likes": 2145,
+        "comments": 72,
+        "durationSec": 1276,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "_SdHyy141SY",
+          "title": "Getting Cozy For Fall 🍂Seasonal Cooking & Baking | Fall Decorating & Home Reset [SILENT VLOG]",
+          "views": 148245,
+          "publishedAt": "2026-09-17",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "gRu3FKlld0g",
+          "title": "RESET ROUTUNE | Deep Cleaning, Organizing & Decluttering | Productive Day At Home | Cozy Baking",
+          "views": 64478,
+          "publishedAt": "2026-09-28",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "-hbZXaIjQTE",
+          "title": "Cozy Autumn Days | 5AM Morning Routine | Cozy Baking On A Rainy Day | Fall Shopping | Home Refresh",
+          "views": 90836,
+          "publishedAt": "2026-10-04",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "LQmctY9cxOE",
+          "title": "A Cozy Rainy Day at Home 🍂Morning Routines, Self-Care, Seasonal Baking & Cooking | Slow Living Vlog",
+          "views": 51634,
+          "publishedAt": "2026-10-11",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "dIevZxvYrSM",
+          "title": "Slow Autumn Days | Solo Breakfast, Coffee, Home Routine, Healthy Recipes 🍂Cozy Fall Diaries",
+          "views": 54943,
+          "publishedAt": "2026-10-18",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "VFf6bjgLzYk",
+          "title": "Cozy Autumn Morning Routine 🍂5 AM DIARIES  | Life In My 40s, Healthy Habits, Self-Care, Fall Baking",
+          "views": 50621,
+          "publishedAt": "2026-10-26",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "JZvwtmssDYg",
+          "title": "Cozy Fall Vlog 🍂 Pumpkin Gnocchi, Fall Baking & Slow Living at Home [SILENT VLOG]",
+          "views": 105543,
+          "publishedAt": "2026-11-01",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "Px9XqYy2th8",
+          "title": "Getting My Home Ready for Christmas | Deep Cleaning Routine & Ultimate Home Reset | ASMR VLOG",
+          "views": 207281,
+          "publishedAt": "2026-11-08",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "Q-nuCVtVoqA",
+          "title": "Spend A Cozy Day With Me | Preparing For Christmas🎄shopping, decorating, home finds & festive baking",
+          "views": 58188,
+          "publishedAt": "2026-11-15",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "KGw5yi8TZKc",
+          "title": "A Cozy November Vlog | Home Theater Set Up | Rainy Morning, Christmas Haul & Comfort Food",
+          "views": 48894,
+          "publishedAt": "2026-11-22",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "H2_TxaymmPo",
+          "title": "A Cozy Night Routine | Preparing for Christmas | New Standing Desk Setup | Baking & Cooking",
+          "views": 71078,
+          "publishedAt": "2026-11-29",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "933-XV6cwR0",
+          "title": "Сhristmas Decorate With Me 2026🎄Simple & Elegant Decor Ideas | Getting Cozy For Christmas",
+          "views": 142923,
+          "publishedAt": "2026-12-06",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Routine / Tour",
+      "hookInsight": "Aspirational lifestyle/routine format (3.2x median) with natural mid-roll product placement.",
+      "rank": 31,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCNZEktrsM5oJZ-MK4jKPMOQ",
+      "name": "The Next New Thing",
+      "handle": "@thenextnewthingai",
+      "channelUrl": "https://www.youtube.com/@thenextnewthingai",
+      "avatar": "https://yt3.ggpht.com/ubw-qu3I8u2GG27Cw8TRwCshGU6YdB2bL2oBKMvXEiWs58-ziD8SYXaw180RTsV7vGQ7lF4o8A=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "AI & Tech Tools",
+      "nicheZh": "AI & 科技工具",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 78600,
+      "medianViews": 17229,
+      "breakoutViews": 51979,
+      "outlierScore": 3.0,
+      "viewsToSubs": 0.66,
+      "engagementRate": 1.59,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 260,
+        "high": 520,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 39.5,
+      "breakoutVideo": {
+        "id": "55DdYzVJrdg",
+        "title": "Free local AI, Google design, email with your agent, and the top 10 repos of the week",
+        "url": "https://www.youtube.com/watch?v=55DdYzVJrdg",
+        "thumbnail": "https://i.ytimg.com/vi/55DdYzVJrdg/hqdefault.jpg",
+        "publishedAt": "2026-12-04",
+        "views": 51979,
+        "likes": 751,
+        "comments": 74,
+        "durationSec": 1993,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "1wPkJWjJ8fI",
+          "title": "Gemini can see, Claude on your wrist, and all the top ai launches",
+          "views": 22855,
+          "publishedAt": "2026-12-03",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "55DdYzVJrdg",
+          "title": "Free local AI, Google design, email with your agent, and the top 10 repos of the week",
+          "views": 51979,
+          "publishedAt": "2026-12-04",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "xbZtRbHrXos",
+          "title": "AI Memory  — One Shared Memory for Claude Code, Codex, and Cursor",
+          "views": 2455,
+          "publishedAt": "2026-12-04",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "JVWAYSl7fKI",
+          "title": "Gateway X Fellowship Launch",
+          "views": 5619,
+          "publishedAt": "2026-12-05",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "2kmRvpY4jHg",
+          "title": "Gemini Neon can do this?!",
+          "views": 18782,
+          "publishedAt": "2026-12-05",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "m5K7lzHuTRw",
+          "title": "VoiceStudio  — Clone Your Voice for Free on Your Own Computer",
+          "views": 1367,
+          "publishedAt": "2026-12-07",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "f1bPC1MCRWY",
+          "title": "This agent will grow your business",
+          "views": 18906,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "NPpauGVSdVg",
+          "title": "Atlas  — Find Out Which AI Agent Broke Your Code",
+          "views": 545,
+          "publishedAt": "2026-12-08",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "g019p6TKQEk",
+          "title": "Playbook: Profit from Open Source",
+          "views": 33112,
+          "publishedAt": "2026-12-08",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "sZQ-hpnrBQw",
+          "title": "7 killer examples",
+          "views": 7648,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "ShKiG5yIlos",
+          "title": "Claude’s new free app store, free Grok, copy any video, and more",
+          "views": 15676,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "bDYtjHJbGGo",
+          "title": "Easy local AI on any computer",
+          "views": 6056,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 3.0x channel median views in AI & Tech Tools.",
+      "rank": 32,
+      "isNewToday": false,
+      "subsDelta": 100
+    },
+    {
+      "id": "UC20nHQPeoT2g2MYIhkdFQug",
+      "name": "The Novel Crown",
+      "handle": "@thenovelcrown",
+      "channelUrl": "https://www.youtube.com/@thenovelcrown",
+      "avatar": "https://yt3.ggpht.com/GBstJ5_H3ZObHWIw_1zytYr8vlbIEYP0z4LuMp0vXQWBZQr9MaIUq2cmpJKaH-Xh5RPgyCnJ1_Y=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "Global",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 16800,
+      "medianViews": 7464,
+      "breakoutViews": 20699,
+      "outlierScore": 2.8,
+      "viewsToSubs": 1.23,
+      "engagementRate": 3.77,
+      "uploadsLast30d": 5,
+      "estFairRate": {
+        "low": 110,
+        "high": 220,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "contact@thenovelcrown.com",
+      "scoutScore": 50.1,
+      "breakoutVideo": {
+        "id": "LMNj49_5nCE",
+        "title": "What’s in my Ultra Pink mini EDC Pouch?! 💕 Everyday carry mini Essentials! WIMB!? 🎒",
+        "url": "https://www.youtube.com/watch?v=LMNj49_5nCE",
+        "thumbnail": "https://i.ytimg.com/vi/LMNj49_5nCE/hqdefault.jpg",
+        "publishedAt": "2026-10-01",
+        "views": 20699,
+        "likes": 674,
+        "comments": 107,
+        "durationSec": 656,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "LMNj49_5nCE",
+          "title": "What’s in my Ultra Pink mini EDC Pouch?! 💕 Everyday carry mini Essentials! WIMB!? 🎒",
+          "views": 20699,
+          "publishedAt": "2026-10-01",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "DofupMKXsdA",
+          "title": "What’s in my Traveler’s EDC essentials Pouch?! 💕 Medieval Fantasy Everyday Carry! WIMB!? 🎒",
+          "views": 6195,
+          "publishedAt": "2026-10-08",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "Q-anaApRwCI",
+          "title": "The Traveler’s Everyday carry EDC Medieval Fantasy Pouch ⚔️ #edc #everdaycarry #medieval #renfaire",
+          "views": 3139,
+          "publishedAt": "2026-10-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "h1hI3DSu6Qc",
+          "title": "What’s in my small Leather EDC Pouch?! 💕 Everyday carry for Renn events! WIMB!? 🎒",
+          "views": 7464,
+          "publishedAt": "2026-10-15",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "Roi8OO6MUM4",
+          "title": "What’s in my walking Pharmacy Bag?! 💕 Health essentials for small emergencies! WIMB!? 🎒",
+          "views": 19854,
+          "publishedAt": "2026-10-22",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "DB6xD3s9Nrs",
+          "title": "What’s in my small Muji Pouch?! 💕 Mini everyday carry essentials for little emergencies! WIMB!? 🎒",
+          "views": 7414,
+          "publishedAt": "2026-10-29",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "LniL3iTIq2I",
+          "title": "What’s in my Dinner party Survival Pouch?! 💕 Everyday essentials kit for get togethers! WIMB!? 🎒",
+          "views": 10661,
+          "publishedAt": "2026-11-05",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "sakvhtxGuMI",
+          "title": "What’s in my Pocket Everyday Carry Pouch?! 💕 Mini EDC essentials kit! WIMB!? 🎒",
+          "views": 15707,
+          "publishedAt": "2026-11-12",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "gBJDadR8w9o",
+          "title": "What’s in my Travel Pouch?! 💕 Mini travel size essentials kit! WIMB!? 🎒",
+          "views": 6275,
+          "publishedAt": "2026-11-19",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "x0UH0XQSPIU",
+          "title": "Small Everday Carry Items that have Saved Me Countless Times! 🙌 For Mini EDC pouches!🎒",
+          "views": 13389,
+          "publishedAt": "2026-12-03",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "jcTwM6VpUQc",
+          "title": "Water Drop Ambient Player! Retro! 🎶✨💧🎧 #gadgets #tech #coolgadgets",
+          "views": 1914,
+          "publishedAt": "2026-12-04",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "KeoNZAFm0-0",
+          "title": "Small Everyday carry Gift finds! 🎁 New EDC Gift ideas! 💕🎒",
+          "views": 4666,
+          "publishedAt": "2026-12-10",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 2.8x channel median views in Home & Desk Setup.",
+      "rank": 33,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UC3lgfGlws-Cd-QdQ8mv3LLw",
+      "name": "Danny Packs",
+      "handle": "@dannypacks",
+      "channelUrl": "https://www.youtube.com/@dannypacks",
+      "avatar": "https://yt3.ggpht.com/hKjnCSKvZEx_i-pXJ_EdKjgvJ9H24nD54UV3OhkGd0bRW_Xme0K2C906vInEekI4aIPqh90l=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 53900,
+      "medianViews": 6302,
+      "breakoutViews": 16197,
+      "outlierScore": 2.6,
+      "viewsToSubs": 0.3,
+      "engagementRate": 1.9,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 100,
+        "high": 200,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 34.6,
+      "breakoutVideo": {
+        "id": "OlnuyAraX4Q",
+        "title": "Best Everyday Carry Backpacks (2026)",
+        "url": "https://www.youtube.com/watch?v=OlnuyAraX4Q",
+        "thumbnail": "https://i.ytimg.com/vi/OlnuyAraX4Q/hqdefault.jpg",
+        "publishedAt": "2026-12-06",
+        "views": 16197,
+        "likes": 262,
+        "comments": 45,
+        "durationSec": 2728,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "_r8_uHYlJCQ",
+          "title": "Awesome backpacks to pair with a carry on!",
+          "views": 5817,
+          "publishedAt": "2026-11-13",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "pDiO78_tkck",
+          "title": "5.11 Rush 12 2.0 Long Term Review - Still Worth It?",
+          "views": 4720,
+          "publishedAt": "2026-11-18",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "4JmuiL4WH2Q",
+          "title": "Best Tech and EDC Desk Caddy / Organizers (2026)",
+          "views": 11280,
+          "publishedAt": "2026-11-20",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "GR8pBvAeBYY",
+          "title": "Thule Chasm 26L Laptop Backpack Review",
+          "views": 6302,
+          "publishedAt": "2026-11-22",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "duHkNW8ceWM",
+          "title": "North Face Surge Pack Long Term Review - Does it Hold Up?",
+          "views": 4251,
+          "publishedAt": "2026-11-25",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "w9b8q_dB3pw",
+          "title": "Troubadour Neo V2! Lightweight and Minimal EDC / Tech Pack",
+          "views": 2234,
+          "publishedAt": "2026-11-27",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "7VYyYWfSAp8",
+          "title": "Fjallraven Raven 28 Long Term Review - How Does it Hold Up?",
+          "views": 6468,
+          "publishedAt": "2026-11-29",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "wdgSbJrAHx8",
+          "title": "Aer Travel Pack 4 Remix (Gryffin Collab) - A Peek at the Future?",
+          "views": 8264,
+          "publishedAt": "2026-12-01",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "DpDdDwwetoc",
+          "title": "What I Carry to Work as a Tech Product Manager | Real-world EDC",
+          "views": 8803,
+          "publishedAt": "2026-12-04",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "OlnuyAraX4Q",
+          "title": "Best Everyday Carry Backpacks (2026)",
+          "views": 16197,
+          "publishedAt": "2026-12-06",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "8slUZZqA5Bo",
+          "title": "Osprey Daylite 26+6 Long Term Review - Still Unbeatable?",
+          "views": 7599,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "TSkH2VxsobM",
+          "title": "Imbaru Corvus Pack - EPIC Minimalist Everyday Carry Bag!",
+          "views": 4027,
+          "publishedAt": "2026-12-11",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Buyer Verdict / Haul",
+      "hookInsight": "High-purchase-intent verdict/haul format (2.6x lift)—prime affiliate & DTC sponsorship vehicle.",
+      "rank": 34,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCSWVxEOZuFImeCHM1yd4sUA",
+      "name": "Murch Flautt",
+      "handle": "@murchflautt",
+      "channelUrl": "https://www.youtube.com/@murchflautt",
+      "avatar": "https://yt3.ggpht.com/ytc/AIdro_kexSU46w6cYLAw7n2skj-kjy6uv4tRLz7Q3K1rsh5kWb6z0DWyfRdUElppkPxsBgt36Q=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Food & Cooking",
+      "nicheZh": "美食 & 料理",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 3770,
+      "medianViews": 3799,
+      "breakoutViews": 9314,
+      "outlierScore": 2.5,
+      "viewsToSubs": 2.47,
+      "engagementRate": 0.68,
+      "uploadsLast30d": 12,
+      "estFairRate": {
+        "low": 50,
+        "high": 120,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 42.7,
+      "breakoutVideo": {
+        "id": "MDxWDDpp5T8",
+        "title": "Challenge one yuan to eat for a day Bring meals to work on a daily basis",
+        "url": "https://www.youtube.com/watch?v=MDxWDDpp5T8",
+        "thumbnail": "https://i.ytimg.com/vi/MDxWDDpp5T8/hqdefault.jpg",
+        "publishedAt": "2026-11-30",
+        "views": 9314,
+        "likes": 63,
+        "comments": 0,
+        "durationSec": 21,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "MDxWDDpp5T8",
+          "title": "Challenge one yuan to eat for a day Bring meals to work on a daily basis",
+          "views": 9314,
+          "publishedAt": "2026-11-30",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "-_XWiPaS1mc",
+          "title": "Title: 1 Yuan a Day Eating Challenge! Mini Lunchbox Meal Prep for Work",
+          "views": 7628,
+          "publishedAt": "2026-12-01",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Q_e-Y0ATF5U",
+          "title": "Title: Eating on $0.15 a Day for Weight Loss! Mini Lunch Box Meal Prep",
+          "views": 3339,
+          "publishedAt": "2026-12-03",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "4VrH0rkuoeA",
+          "title": "Murch Flautt Live Stream",
+          "views": 4863,
+          "publishedAt": "2026-12-03",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "CUEKXR3OG7I",
+          "title": "Murch Flautt Live Stream",
+          "views": 5464,
+          "publishedAt": "2026-12-03",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "0_4VVifieVc",
+          "title": "Murch Flautt Live Stream",
+          "views": 27,
+          "publishedAt": "2026-12-06",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "q_XwBs1jMfc",
+          "title": "Murch Flautt Live Stream",
+          "views": 20,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "z_WtGPCp6bk",
+          "title": "Murch Flautt Live Stream",
+          "views": 87,
+          "publishedAt": "2026-12-07",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "EJK2xaWuYDo",
+          "title": "Murch Flautt Live Stream",
+          "views": 1421,
+          "publishedAt": "2026-12-08",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "AqFA9p6dEBw",
+          "title": "Title: Eating for 1 Yuan a Day? My Mini Lunch Box Meal Prep Challenge",
+          "views": 4259,
+          "publishedAt": "2026-12-09",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "3ndc5LklmNc",
+          "title": "Murch Flautt Live Stream",
+          "views": 3162,
+          "publishedAt": "2026-12-09",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "tLAPIX4VcvA",
+          "title": "Challenge: One Meal a Day. Bringing Lunch to Work Daily",
+          "views": 3241,
+          "publishedAt": "2026-12-11",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Experiment / Switch",
+      "hookInsight": "First-person test/switch narrative driving 2.5x baseline views—strong organic slot for Food & Cooking sponsors.",
+      "rank": 35,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCtCgzKFDG-9NWoLnUjG_ZRA",
+      "name": "Minco",
+      "handle": "@minco_7",
+      "channelUrl": "https://www.youtube.com/@minco_7",
+      "avatar": "https://yt3.ggpht.com/2M0C_Czd3Us2zf5Jqw9aGHAtFhCfREgh72f3T1Lc5i4zWij7SMI2sCPC49BT0T4fjnw_FkfEt_g=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Beauty & Skincare",
+      "nicheZh": "美妆 & 护肤",
+      "country": "US",
+      "platform": "YouTube",
+      "format": "Shorts",
+      "subscribers": 45100,
+      "medianViews": 81626,
+      "breakoutViews": 182079,
+      "outlierScore": 2.2,
+      "viewsToSubs": 4.04,
+      "engagementRate": 3.13,
+      "uploadsLast30d": 7,
+      "estFairRate": {
+        "low": 240,
+        "high": 650,
+        "cpmBasis": "$3–$8 RPM (Shorts)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "unsigned_direct",
+      "publicEmail": "Minco3051@gmail.com",
+      "scoutScore": 59.4,
+      "breakoutVideo": {
+        "id": "DIIyaPC2XcU",
+        "title": "🫧Clean Girl MAKEUP GRWM🫧#makeup #viral ",
+        "url": "https://www.youtube.com/watch?v=DIIyaPC2XcU",
+        "thumbnail": "https://i.ytimg.com/vi/DIIyaPC2XcU/hqdefault.jpg",
+        "publishedAt": "2026-11-25",
+        "views": 182079,
+        "likes": 5615,
+        "comments": 81,
+        "durationSec": 31,
+        "isShort": true
+      },
+      "recentHistory": [
+        {
+          "id": "jQKS9F3ix3o",
+          "title": "Aegyosal Tutorial from a Korean! 👀💖 #makeup #viral ",
+          "views": 139869,
+          "publishedAt": "2026-10-25",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "sHKuihcAOJw",
+          "title": "Viral skincare ASMR 💅🌿🫧#skincare #viral ",
+          "views": 121141,
+          "publishedAt": "2026-10-28",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "2eW4OVbiVeQ",
+          "title": "POV: Doing my makeup like I did 2 years ago…💄🤢 #makeup #viral ",
+          "views": 144298,
+          "publishedAt": "2026-11-02",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "JcFXuoK6oSA",
+          "title": "My Daily Skincare ASMR 💅🫧💖 #skincare #viral ",
+          "views": 83649,
+          "publishedAt": "2026-11-05",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "-l2GBifNACg",
+          "title": "POV: Pre-shower makeup be like…💄🚿#makeup #viral ",
+          "views": 178030,
+          "publishedAt": "2026-11-11",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "koNYbf8wgO4",
+          "title": "Nail Care w/ Pelcas Nail Drill #nails #viral ",
+          "views": 22706,
+          "publishedAt": "2026-11-15",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "YMVM_LR_LDk",
+          "title": "Less than $5 Lip Combo 💸💄💋#makeup #viral ",
+          "views": 79604,
+          "publishedAt": "2026-11-18",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "Q0b8m-UctXs",
+          "title": "Kawaii Bake Shop Lip Glosses 💄🍰🍓#makeup #viral ",
+          "views": 25221,
+          "publishedAt": "2026-11-22",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "DIIyaPC2XcU",
+          "title": "🫧Clean Girl MAKEUP GRWM🫧#makeup #viral ",
+          "views": 182079,
+          "publishedAt": "2026-11-25",
+          "isShort": true,
+          "isBreakout": true
+        },
+        {
+          "id": "FXlzE963jqI",
+          "title": "Viral Clear Flower Lipstick?!?💄💐#makeup #viral ",
+          "views": 49864,
+          "publishedAt": "2026-12-01",
+          "isShort": true,
+          "isBreakout": false
+        },
+        {
+          "id": "VWHw9zFPxzo",
+          "title": "$110 Judydoll Makeup HAUL 🎄🎁💄#makeup #haul #unboxing #viral ",
+          "views": 1391,
+          "publishedAt": "2026-12-06",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "UQOStwm-CEI",
+          "title": "Pink Collagen Jelly Cream?!?🌷🍬#skincare #viral ",
+          "views": 5621,
+          "publishedAt": "2026-12-08",
+          "isShort": true,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Breakout Topic Hit",
+      "hookInsight": "Topic-market fit breakout achieving 2.2x channel median views in Beauty & Skincare.",
+      "rank": 36,
+      "isNewToday": true,
+      "subsDelta": null
+    },
+    {
+      "id": "UCCZL92wcAg1jaivtYjb_mpA",
+      "name": "Gear Up Your Life ",
+      "handle": "@gearupyourlife2025",
+      "channelUrl": "https://www.youtube.com/@gearupyourlife2025",
+      "avatar": "https://yt3.ggpht.com/IqRfNR0BgXUYuHu9MkQaqlT3gTIQzp6QstUFRsqU1-TogCn0Gre1UDEKNphpBH0IV7ArD0f_xA=s240-c-k-c0x00ffffff-no-rj",
+      "niche": "Home & Desk Setup",
+      "nicheZh": "家居 & 桌搭",
+      "country": "DE",
+      "platform": "YouTube",
+      "format": "Long-Form",
+      "subscribers": 23900,
+      "medianViews": 34975,
+      "breakoutViews": 61333,
+      "outlierScore": 1.8,
+      "viewsToSubs": 2.57,
+      "engagementRate": 1.41,
+      "uploadsLast30d": 5,
+      "estFairRate": {
+        "low": 520,
+        "high": 1050,
+        "cpmBasis": "$15–$30 RPM (Long-Form)"
+      },
+      "socials": {
+        "instagram": null,
+        "tiktok": null,
+        "linktree": null
+      },
+      "agencyStatus": "likely_unsigned",
+      "publicEmail": null,
+      "scoutScore": 37.7,
+      "breakoutVideo": {
+        "id": "ggvvP1lRSCQ",
+        "title": "12 Must-Have Travel Essentials (Under $10)",
+        "url": "https://www.youtube.com/watch?v=ggvvP1lRSCQ",
+        "thumbnail": "https://i.ytimg.com/vi/ggvvP1lRSCQ/hqdefault.jpg",
+        "publishedAt": "2026-11-04",
+        "views": 61333,
+        "likes": 852,
+        "comments": 14,
+        "durationSec": 729,
+        "isShort": false
+      },
+      "recentHistory": [
+        {
+          "id": "dgsf4qInpuE",
+          "title": "21 Carry-On Gadgets That Are Actually Worth Every Penny (2026)",
+          "views": 41949,
+          "publishedAt": "2026-08-29",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "fKNdjAkHSUc",
+          "title": "12 REAL Travel Essentials Worth Buying in 2026 (+ Bonus Picks)",
+          "views": 46255,
+          "publishedAt": "2026-09-18",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "NWuHJzT2dek",
+          "title": "12 Foldable Travel Gadgets You’ll Never Travel Without (2026)",
+          "views": 20329,
+          "publishedAt": "2026-09-29",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "7sOtAJRXjGI",
+          "title": "My Top 21 Travel Essentials of the Last 4 Years",
+          "views": 37729,
+          "publishedAt": "2026-10-14",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "JO9ksvDLvTM",
+          "title": "13 Minimalist Travel Essentials You’ll Actually Use (2026)",
+          "views": 34975,
+          "publishedAt": "2026-10-16",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "vtKM_Xh26c8",
+          "title": "8 Premium Travel Essentials You’ll NEVER Regret Buying (2026)",
+          "views": 59945,
+          "publishedAt": "2026-10-19",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "ggvvP1lRSCQ",
+          "title": "12 Must-Have Travel Essentials (Under $10)",
+          "views": 61333,
+          "publishedAt": "2026-11-04",
+          "isShort": false,
+          "isBreakout": true
+        },
+        {
+          "id": "XClG2gp0GBI",
+          "title": "Everything I Pack for a Long-Haul Flight (18L Personal Item)",
+          "views": 22633,
+          "publishedAt": "2026-11-13",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "ln30NqPC0aI",
+          "title": "21 One-Bag Essentials That Are Actually Worth Every Penny (2026)",
+          "views": 29152,
+          "publishedAt": "2026-11-17",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "Yq6oGs1N9aE",
+          "title": "21 Tiny Travel Essentials You’ll Be Glad You Packed (Just in Case)",
+          "views": 57275,
+          "publishedAt": "2026-11-20",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "90LeNB-6RS8",
+          "title": "12 TINY Travel Essentials That Will Replace Your Current Gear (Black Friday 2026)",
+          "views": 12404,
+          "publishedAt": "2026-11-23",
+          "isShort": false,
+          "isBreakout": false
+        },
+        {
+          "id": "oAHuxAnvL5g",
+          "title": "The BEST Travel Gear Worth Buying This Amazon Black Friday 2026",
+          "views": 14687,
+          "publishedAt": "2026-11-26",
+          "isShort": false,
+          "isBreakout": false
+        }
+      ],
+      "hookArchetype": "Buyer Verdict / Haul",
+      "hookInsight": "High-purchase-intent verdict/haul format (1.8x lift)—prime affiliate & DTC sponsorship vehicle.",
+      "rank": 37,
+      "isNewToday": true,
+      "subsDelta": null
+    }
+  ]
+}
