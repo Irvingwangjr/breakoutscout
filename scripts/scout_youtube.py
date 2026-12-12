@@ -15,6 +15,7 @@ import os
 import re
 import statistics
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -341,33 +342,39 @@ def main():
 
     def run_search(job):
         niche, q = job
-        time.sleep(0.25)
-        res = yt_get(
-            "search",
-            {
-                "part": "snippet",
-                "type": "video",
-                "q": q,
-                "publishedAfter": since,
-                "relevanceLanguage": "en",
-                "regionCode": region_code,
-                "order": "viewCount",
-                "maxResults": 35,
-            },
-            cost=100,
-        )
-        return niche, [it["snippet"]["channelId"] for it in res.get("items", [])]
-
-    with ThreadPoolExecutor(max_workers=3) as ex:
-        futs = [ex.submit(run_search, job) for job in search_jobs]
-        for fut in as_completed(futs):
+        for attempt in range(3):
             try:
-                niche, cids = fut.result()
-                for cid in cids:
-                    if cid not in channel_niche:
-                        channel_niche[cid] = niche
-            except Exception as e:
-                print(f"  [warn] search failed: {e}")
+                res = yt_get(
+                    "search",
+                    {
+                        "part": "snippet",
+                        "type": "video",
+                        "q": q,
+                        "publishedAfter": since,
+                        "relevanceLanguage": "en",
+                        "regionCode": region_code,
+                        "order": "viewCount",
+                        "maxResults": 35,
+                    },
+                    cost=100,
+                )
+                return niche, [it["snippet"]["channelId"] for it in res.get("items", [])]
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt < 2:
+                    time.sleep(2.5 * (attempt + 1))
+                    continue
+                raise
+
+    # Run search.list serially with gentle pacing to avoid YouTube per-second 429 bursts on CI runners
+    for job in search_jobs:
+        try:
+            niche, cids = run_search(job)
+            for cid in cids:
+                if cid not in channel_niche:
+                    channel_niche[cid] = niche
+        except Exception as e:
+            print(f"  [warn] search failed: {e}")
+        time.sleep(0.7)
 
     all_cids = list(channel_niche.keys())
     print(f"Total unique candidate channels: {len(all_cids)} (quota used: {QUOTA_USED})")
