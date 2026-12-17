@@ -1,14 +1,14 @@
 {
   "status": "ok",
-  "editionDate": "2026-12-16",
-  "lastRunAt": "2026-12-16T16:37:01.407100+00:00",
-  "durationSec": 57.4,
-  "quotaUsed": 5013,
+  "editionDate": "2026-12-17",
+  "lastRunAt": "2026-12-17T12:14:45.181160+00:00",
+  "durationSec": 60.1,
+  "quotaUsed": 5034,
   "quotaLimit": 10000,
-  "candidateChannels": 869,
-  "qualifyingChannels": 204,
-  "videosAnalyzed": 1878,
+  "candidateChannels": 965,
+  "qualifyingChannels": 231,
+  "videosAnalyzed": 2054,
   "creatorsPublished": 100,
   "unsignedCount": 89,
-  "directEmailCount": 44
+  "directEmailCount": 40
 }
